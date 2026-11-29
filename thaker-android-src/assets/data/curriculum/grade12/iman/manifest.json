@@ -1,0 +1,13 @@
+{
+  "schema_version": "2.0.0",
+  "pack_id": "iman-g12-interactive-2026",
+  "subject": "iman",
+  "grade": 12,
+  "title": "كتاب الإيمان التفاعلي",
+  "subtitle": "الصف الثالث الثانوي",
+  "edition": "المنهج الرسمي — نسخة تفاعلية أوفلاين",
+  "language": "ar",
+  "source_type": "scanned_textbook_ocr",
+  "tanzil_verified": true,
+  "offline_audio": true
+}

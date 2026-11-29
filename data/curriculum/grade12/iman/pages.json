@@ -1,0 +1,792 @@
+[
+  {
+    "page_id": "im12-p002",
+    "pdf_page": 4,
+    "book_page": 2,
+    "unit_id": "im-u1",
+    "lesson_id": "im-d01",
+    "title": "الدين (ص 2)",
+    "image": "assets/curriculum/grade12/iman/pages/page_004_opt.jpg",
+    "image_full": "assets/curriculum/grade12/iman/pages/page_004.jpg"
+  },
+  {
+    "page_id": "im12-p003",
+    "pdf_page": 5,
+    "book_page": 3,
+    "unit_id": "im-u1",
+    "lesson_id": "im-d01",
+    "title": "الدين (ص 3)",
+    "image": "assets/curriculum/grade12/iman/pages/page_005_opt.jpg",
+    "image_full": "assets/curriculum/grade12/iman/pages/page_005.jpg"
+  },
+  {
+    "page_id": "im12-p004",
+    "pdf_page": 6,
+    "book_page": 4,
+    "unit_id": "im-u1",
+    "lesson_id": "im-d01",
+    "title": "الدين (ص 4)",
+    "image": "assets/curriculum/grade12/iman/pages/page_006_opt.jpg",
+    "image_full": "assets/curriculum/grade12/iman/pages/page_006.jpg"
+  },
+  {
+    "page_id": "im12-p005",
+    "pdf_page": 7,
+    "book_page": 5,
+    "unit_id": "im-u1",
+    "lesson_id": "im-d01",
+    "title": "الدين (ص 5)",
+    "image": "assets/curriculum/grade12/iman/pages/page_007_opt.jpg",
+    "image_full": "assets/curriculum/grade12/iman/pages/page_007.jpg"
+  },
+  {
+    "page_id": "im12-p006",
+    "pdf_page": 8,
+    "book_page": 6,
+    "unit_id": "im-u1",
+    "lesson_id": "im-d01",
+    "title": "الدين (ص 6)",
+    "image": "assets/curriculum/grade12/iman/pages/page_008_opt.jpg",
+    "image_full": "assets/curriculum/grade12/iman/pages/page_008.jpg"
+  },
+  {
+    "page_id": "im12-p007",
+    "pdf_page": 9,
+    "book_page": 7,
+    "unit_id": "im-u1",
+    "lesson_id": "im-d01",
+    "title": "الدين (ص 7)",
+    "image": "assets/curriculum/grade12/iman/pages/page_009_opt.jpg",
+    "image_full": "assets/curriculum/grade12/iman/pages/page_009.jpg"
+  },
+  {
+    "page_id": "im12-p008",
+    "pdf_page": 10,
+    "book_page": 8,
+    "unit_id": "im-u1",
+    "lesson_id": "im-d01",
+    "title": "الدين (ص 8)",
+    "image": "assets/curriculum/grade12/iman/pages/page_010_opt.jpg",
+    "image_full": "assets/curriculum/grade12/iman/pages/page_010.jpg"
+  },
+  {
+    "page_id": "im12-p009",
+    "pdf_page": 11,
+    "book_page": 9,
+    "unit_id": "im-u1",
+    "lesson_id": "im-d01",
+    "title": "الدين (ص 9)",
+    "image": "assets/curriculum/grade12/iman/pages/page_011_opt.jpg",
+    "image_full": "assets/curriculum/grade12/iman/pages/page_011.jpg"
+  },
+  {
+    "page_id": "im12-p010",
+    "pdf_page": 12,
+    "book_page": 10,
+    "unit_id": "im-u1",
+    "lesson_id": "im-d01",
+    "title": "الدين (ص 10)",
+    "image": "assets/curriculum/grade12/iman/pages/page_012_opt.jpg",
+    "image_full": "assets/curriculum/grade12/iman/pages/page_012.jpg"
+  },
+  {
+    "page_id": "im12-p011",
+    "pdf_page": 13,
+    "book_page": 11,
+    "unit_id": "im-u1",
+    "lesson_id": "im-d01",
+    "title": "الدين (ص 11)",
+    "image": "assets/curriculum/grade12/iman/pages/page_013_opt.jpg",
+    "image_full": "assets/curriculum/grade12/iman/pages/page_013.jpg"
+  },
+  {
+    "page_id": "im12-p012",
+    "pdf_page": 14,
+    "book_page": 12,
+    "unit_id": "im-u1",
+    "lesson_id": "im-d01",
+    "title": "الدين (ص 12)",
+    "image": "assets/curriculum/grade12/iman/pages/page_014_opt.jpg",
+    "image_full": "assets/curriculum/grade12/iman/pages/page_014.jpg"
+  },
+  {
+    "page_id": "im12-p013",
+    "pdf_page": 15,
+    "book_page": 13,
+    "unit_id": "im-u1",
+    "lesson_id": "im-d01",
+    "title": "الدين (ص 13)",
+    "image": "assets/curriculum/grade12/iman/pages/page_015_opt.jpg",
+    "image_full": "assets/curriculum/grade12/iman/pages/page_015.jpg"
+  },
+  {
+    "page_id": "im12-p014",
+    "pdf_page": 16,
+    "book_page": 14,
+    "unit_id": "im-u1",
+    "lesson_id": "im-d01",
+    "title": "الدين (ص 14)",
+    "image": "assets/curriculum/grade12/iman/pages/page_016_opt.jpg",
+    "image_full": "assets/curriculum/grade12/iman/pages/page_016.jpg"
+  },
+  {
+    "page_id": "im12-p015",
+    "pdf_page": 17,
+    "book_page": 15,
+    "unit_id": "im-u1",
+    "lesson_id": "im-d02",
+    "title": "الإيمان بالغيب (ص 15)",
+    "image": "assets/curriculum/grade12/iman/pages/page_017_opt.jpg",
+    "image_full": "assets/curriculum/grade12/iman/pages/page_017.jpg"
+  },
+  {
+    "page_id": "im12-p016",
+    "pdf_page": 18,
+    "book_page": 16,
+    "unit_id": "im-u1",
+    "lesson_id": "im-d02",
+    "title": "الإيمان بالغيب (ص 16)",
+    "image": "assets/curriculum/grade12/iman/pages/page_018_opt.jpg",
+    "image_full": "assets/curriculum/grade12/iman/pages/page_018.jpg"
+  },
+  {
+    "page_id": "im12-p017",
+    "pdf_page": 19,
+    "book_page": 17,
+    "unit_id": "im-u1",
+    "lesson_id": "im-d02",
+    "title": "الإيمان بالغيب (ص 17)",
+    "image": "assets/curriculum/grade12/iman/pages/page_019_opt.jpg",
+    "image_full": "assets/curriculum/grade12/iman/pages/page_019.jpg"
+  },
+  {
+    "page_id": "im12-p018",
+    "pdf_page": 20,
+    "book_page": 18,
+    "unit_id": "im-u1",
+    "lesson_id": "im-d02",
+    "title": "الإيمان بالغيب (ص 18)",
+    "image": "assets/curriculum/grade12/iman/pages/page_020_opt.jpg",
+    "image_full": "assets/curriculum/grade12/iman/pages/page_020.jpg"
+  },
+  {
+    "page_id": "im12-p019",
+    "pdf_page": 21,
+    "book_page": 19,
+    "unit_id": "im-u1",
+    "lesson_id": "im-d02",
+    "title": "الإيمان بالغيب (ص 19)",
+    "image": "assets/curriculum/grade12/iman/pages/page_021_opt.jpg",
+    "image_full": "assets/curriculum/grade12/iman/pages/page_021.jpg"
+  },
+  {
+    "page_id": "im12-p020",
+    "pdf_page": 22,
+    "book_page": 20,
+    "unit_id": "im-u1",
+    "lesson_id": "im-d03",
+    "title": "الألوهية (ص 20)",
+    "image": "assets/curriculum/grade12/iman/pages/page_022_opt.jpg",
+    "image_full": "assets/curriculum/grade12/iman/pages/page_022.jpg"
+  },
+  {
+    "page_id": "im12-p021",
+    "pdf_page": 23,
+    "book_page": 21,
+    "unit_id": "im-u1",
+    "lesson_id": "im-d03",
+    "title": "الألوهية (ص 21)",
+    "image": "assets/curriculum/grade12/iman/pages/page_023_opt.jpg",
+    "image_full": "assets/curriculum/grade12/iman/pages/page_023.jpg"
+  },
+  {
+    "page_id": "im12-p022",
+    "pdf_page": 24,
+    "book_page": 22,
+    "unit_id": "im-u1",
+    "lesson_id": "im-d03",
+    "title": "الألوهية (ص 22)",
+    "image": "assets/curriculum/grade12/iman/pages/page_024_opt.jpg",
+    "image_full": "assets/curriculum/grade12/iman/pages/page_024.jpg"
+  },
+  {
+    "page_id": "im12-p023",
+    "pdf_page": 25,
+    "book_page": 23,
+    "unit_id": "im-u1",
+    "lesson_id": "im-d03",
+    "title": "الألوهية (ص 23)",
+    "image": "assets/curriculum/grade12/iman/pages/page_025_opt.jpg",
+    "image_full": "assets/curriculum/grade12/iman/pages/page_025.jpg"
+  },
+  {
+    "page_id": "im12-p024",
+    "pdf_page": 26,
+    "book_page": 24,
+    "unit_id": "im-u1",
+    "lesson_id": "im-d03",
+    "title": "الألوهية (ص 24)",
+    "image": "assets/curriculum/grade12/iman/pages/page_026_opt.jpg",
+    "image_full": "assets/curriculum/grade12/iman/pages/page_026.jpg"
+  },
+  {
+    "page_id": "im12-p025",
+    "pdf_page": 27,
+    "book_page": 25,
+    "unit_id": "im-u1",
+    "lesson_id": "im-d03",
+    "title": "الألوهية (ص 25)",
+    "image": "assets/curriculum/grade12/iman/pages/page_027_opt.jpg",
+    "image_full": "assets/curriculum/grade12/iman/pages/page_027.jpg"
+  },
+  {
+    "page_id": "im12-p026",
+    "pdf_page": 28,
+    "book_page": 26,
+    "unit_id": "im-u1",
+    "lesson_id": "im-d04",
+    "title": "النبوة والرسالة (ص 26)",
+    "image": "assets/curriculum/grade12/iman/pages/page_028_opt.jpg",
+    "image_full": "assets/curriculum/grade12/iman/pages/page_028.jpg"
+  },
+  {
+    "page_id": "im12-p027",
+    "pdf_page": 29,
+    "book_page": 27,
+    "unit_id": "im-u1",
+    "lesson_id": "im-d04",
+    "title": "النبوة والرسالة (ص 27)",
+    "image": "assets/curriculum/grade12/iman/pages/page_029_opt.jpg",
+    "image_full": "assets/curriculum/grade12/iman/pages/page_029.jpg"
+  },
+  {
+    "page_id": "im12-p028",
+    "pdf_page": 30,
+    "book_page": 28,
+    "unit_id": "im-u1",
+    "lesson_id": "im-d04",
+    "title": "النبوة والرسالة (ص 28)",
+    "image": "assets/curriculum/grade12/iman/pages/page_030_opt.jpg",
+    "image_full": "assets/curriculum/grade12/iman/pages/page_030.jpg"
+  },
+  {
+    "page_id": "im12-p029",
+    "pdf_page": 31,
+    "book_page": 29,
+    "unit_id": "im-u1",
+    "lesson_id": "im-d04",
+    "title": "النبوة والرسالة (ص 29)",
+    "image": "assets/curriculum/grade12/iman/pages/page_031_opt.jpg",
+    "image_full": "assets/curriculum/grade12/iman/pages/page_031.jpg"
+  },
+  {
+    "page_id": "im12-p030",
+    "pdf_page": 32,
+    "book_page": 30,
+    "unit_id": "im-u1",
+    "lesson_id": "im-d04",
+    "title": "النبوة والرسالة (ص 30)",
+    "image": "assets/curriculum/grade12/iman/pages/page_032_opt.jpg",
+    "image_full": "assets/curriculum/grade12/iman/pages/page_032.jpg"
+  },
+  {
+    "page_id": "im12-p031",
+    "pdf_page": 33,
+    "book_page": 31,
+    "unit_id": "im-u1",
+    "lesson_id": "im-d04",
+    "title": "النبوة والرسالة (ص 31)",
+    "image": "assets/curriculum/grade12/iman/pages/page_033_opt.jpg",
+    "image_full": "assets/curriculum/grade12/iman/pages/page_033.jpg"
+  },
+  {
+    "page_id": "im12-p032",
+    "pdf_page": 34,
+    "book_page": 32,
+    "unit_id": "im-u1",
+    "lesson_id": "im-d04",
+    "title": "النبوة والرسالة (ص 32)",
+    "image": "assets/curriculum/grade12/iman/pages/page_034_opt.jpg",
+    "image_full": "assets/curriculum/grade12/iman/pages/page_034.jpg"
+  },
+  {
+    "page_id": "im12-p033",
+    "pdf_page": 35,
+    "book_page": 33,
+    "unit_id": "im-u1",
+    "lesson_id": "im-d05",
+    "title": "الوحي (ص 33)",
+    "image": "assets/curriculum/grade12/iman/pages/page_035_opt.jpg",
+    "image_full": "assets/curriculum/grade12/iman/pages/page_035.jpg"
+  },
+  {
+    "page_id": "im12-p034",
+    "pdf_page": 36,
+    "book_page": 34,
+    "unit_id": "im-u1",
+    "lesson_id": "im-d05",
+    "title": "الوحي (ص 34)",
+    "image": "assets/curriculum/grade12/iman/pages/page_036_opt.jpg",
+    "image_full": "assets/curriculum/grade12/iman/pages/page_036.jpg"
+  },
+  {
+    "page_id": "im12-p035",
+    "pdf_page": 37,
+    "book_page": 35,
+    "unit_id": "im-u1",
+    "lesson_id": "im-d05",
+    "title": "الوحي (ص 35)",
+    "image": "assets/curriculum/grade12/iman/pages/page_037_opt.jpg",
+    "image_full": "assets/curriculum/grade12/iman/pages/page_037.jpg"
+  },
+  {
+    "page_id": "im12-p036",
+    "pdf_page": 38,
+    "book_page": 36,
+    "unit_id": "im-u1",
+    "lesson_id": "im-d05",
+    "title": "الوحي (ص 36)",
+    "image": "assets/curriculum/grade12/iman/pages/page_038_opt.jpg",
+    "image_full": "assets/curriculum/grade12/iman/pages/page_038.jpg"
+  },
+  {
+    "page_id": "im12-p037",
+    "pdf_page": 39,
+    "book_page": 37,
+    "unit_id": "im-u1",
+    "lesson_id": "im-d05",
+    "title": "الوحي (ص 37)",
+    "image": "assets/curriculum/grade12/iman/pages/page_039_opt.jpg",
+    "image_full": "assets/curriculum/grade12/iman/pages/page_039.jpg"
+  },
+  {
+    "page_id": "im12-p038",
+    "pdf_page": 40,
+    "book_page": 38,
+    "unit_id": "im-u1",
+    "lesson_id": "im-d06",
+    "title": "الإعجاز العلمي في السنة النبوية (ص 38)",
+    "image": "assets/curriculum/grade12/iman/pages/page_040_opt.jpg",
+    "image_full": "assets/curriculum/grade12/iman/pages/page_040.jpg"
+  },
+  {
+    "page_id": "im12-p039",
+    "pdf_page": 41,
+    "book_page": 39,
+    "unit_id": "im-u1",
+    "lesson_id": "im-d06",
+    "title": "الإعجاز العلمي في السنة النبوية (ص 39)",
+    "image": "assets/curriculum/grade12/iman/pages/page_041_opt.jpg",
+    "image_full": "assets/curriculum/grade12/iman/pages/page_041.jpg"
+  },
+  {
+    "page_id": "im12-p040",
+    "pdf_page": 42,
+    "book_page": 40,
+    "unit_id": "im-u1",
+    "lesson_id": "im-d06",
+    "title": "الإعجاز العلمي في السنة النبوية (ص 40)",
+    "image": "assets/curriculum/grade12/iman/pages/page_042_opt.jpg",
+    "image_full": "assets/curriculum/grade12/iman/pages/page_042.jpg"
+  },
+  {
+    "page_id": "im12-p041",
+    "pdf_page": 43,
+    "book_page": 41,
+    "unit_id": "im-u1",
+    "lesson_id": "im-d06",
+    "title": "الإعجاز العلمي في السنة النبوية (ص 41)",
+    "image": "assets/curriculum/grade12/iman/pages/page_043_opt.jpg",
+    "image_full": "assets/curriculum/grade12/iman/pages/page_043.jpg"
+  },
+  {
+    "page_id": "im12-p042",
+    "pdf_page": 44,
+    "book_page": 42,
+    "unit_id": "im-u1",
+    "lesson_id": "im-d06",
+    "title": "الإعجاز العلمي في السنة النبوية (ص 42)",
+    "image": "assets/curriculum/grade12/iman/pages/page_044_opt.jpg",
+    "image_full": "assets/curriculum/grade12/iman/pages/page_044.jpg"
+  },
+  {
+    "page_id": "im12-p043",
+    "pdf_page": 45,
+    "book_page": 43,
+    "unit_id": "im-u2",
+    "lesson_id": "im-d07",
+    "title": "العلم والإيمان (ص 43)",
+    "image": "assets/curriculum/grade12/iman/pages/page_045_opt.jpg",
+    "image_full": "assets/curriculum/grade12/iman/pages/page_045.jpg"
+  },
+  {
+    "page_id": "im12-p044",
+    "pdf_page": 46,
+    "book_page": 44,
+    "unit_id": "im-u2",
+    "lesson_id": "im-d07",
+    "title": "العلم والإيمان (ص 44)",
+    "image": "assets/curriculum/grade12/iman/pages/page_046_opt.jpg",
+    "image_full": "assets/curriculum/grade12/iman/pages/page_046.jpg"
+  },
+  {
+    "page_id": "im12-p045",
+    "pdf_page": 47,
+    "book_page": 45,
+    "unit_id": "im-u2",
+    "lesson_id": "im-d07",
+    "title": "العلم والإيمان (ص 45)",
+    "image": "assets/curriculum/grade12/iman/pages/page_047_opt.jpg",
+    "image_full": "assets/curriculum/grade12/iman/pages/page_047.jpg"
+  },
+  {
+    "page_id": "im12-p046",
+    "pdf_page": 48,
+    "book_page": 46,
+    "unit_id": "im-u2",
+    "lesson_id": "im-d07",
+    "title": "العلم والإيمان (ص 46)",
+    "image": "assets/curriculum/grade12/iman/pages/page_048_opt.jpg",
+    "image_full": "assets/curriculum/grade12/iman/pages/page_048.jpg"
+  },
+  {
+    "page_id": "im12-p047",
+    "pdf_page": 49,
+    "book_page": 47,
+    "unit_id": "im-u2",
+    "lesson_id": "im-d07",
+    "title": "العلم والإيمان (ص 47)",
+    "image": "assets/curriculum/grade12/iman/pages/page_049_opt.jpg",
+    "image_full": "assets/curriculum/grade12/iman/pages/page_049.jpg"
+  },
+  {
+    "page_id": "im12-p048",
+    "pdf_page": 50,
+    "book_page": 48,
+    "unit_id": "im-u2",
+    "lesson_id": "im-d07",
+    "title": "العلم والإيمان (ص 48)",
+    "image": "assets/curriculum/grade12/iman/pages/page_050_opt.jpg",
+    "image_full": "assets/curriculum/grade12/iman/pages/page_050.jpg"
+  },
+  {
+    "page_id": "im12-p049",
+    "pdf_page": 51,
+    "book_page": 49,
+    "unit_id": "im-u2",
+    "lesson_id": "im-d08",
+    "title": "أثر الإيمان في حياة الفرد (ص 49)",
+    "image": "assets/curriculum/grade12/iman/pages/page_051_opt.jpg",
+    "image_full": "assets/curriculum/grade12/iman/pages/page_051.jpg"
+  },
+  {
+    "page_id": "im12-p050",
+    "pdf_page": 52,
+    "book_page": 50,
+    "unit_id": "im-u2",
+    "lesson_id": "im-d08",
+    "title": "أثر الإيمان في حياة الفرد (ص 50)",
+    "image": "assets/curriculum/grade12/iman/pages/page_052_opt.jpg",
+    "image_full": "assets/curriculum/grade12/iman/pages/page_052.jpg"
+  },
+  {
+    "page_id": "im12-p051",
+    "pdf_page": 53,
+    "book_page": 51,
+    "unit_id": "im-u2",
+    "lesson_id": "im-d08",
+    "title": "أثر الإيمان في حياة الفرد (ص 51)",
+    "image": "assets/curriculum/grade12/iman/pages/page_053_opt.jpg",
+    "image_full": "assets/curriculum/grade12/iman/pages/page_053.jpg"
+  },
+  {
+    "page_id": "im12-p052",
+    "pdf_page": 54,
+    "book_page": 52,
+    "unit_id": "im-u2",
+    "lesson_id": "im-d08",
+    "title": "أثر الإيمان في حياة الفرد (ص 52)",
+    "image": "assets/curriculum/grade12/iman/pages/page_054_opt.jpg",
+    "image_full": "assets/curriculum/grade12/iman/pages/page_054.jpg"
+  },
+  {
+    "page_id": "im12-p053",
+    "pdf_page": 55,
+    "book_page": 53,
+    "unit_id": "im-u2",
+    "lesson_id": "im-d08",
+    "title": "أثر الإيمان في حياة الفرد (ص 53)",
+    "image": "assets/curriculum/grade12/iman/pages/page_055_opt.jpg",
+    "image_full": "assets/curriculum/grade12/iman/pages/page_055.jpg"
+  },
+  {
+    "page_id": "im12-p054",
+    "pdf_page": 56,
+    "book_page": 54,
+    "unit_id": "im-u2",
+    "lesson_id": "im-d08",
+    "title": "أثر الإيمان في حياة الفرد (ص 54)",
+    "image": "assets/curriculum/grade12/iman/pages/page_056_opt.jpg",
+    "image_full": "assets/curriculum/grade12/iman/pages/page_056.jpg"
+  },
+  {
+    "page_id": "im12-p055",
+    "pdf_page": 57,
+    "book_page": 55,
+    "unit_id": "im-u2",
+    "lesson_id": "im-d09",
+    "title": "أثر الإيمان في حياة المجتمع (ص 55)",
+    "image": "assets/curriculum/grade12/iman/pages/page_057_opt.jpg",
+    "image_full": "assets/curriculum/grade12/iman/pages/page_057.jpg"
+  },
+  {
+    "page_id": "im12-p056",
+    "pdf_page": 58,
+    "book_page": 56,
+    "unit_id": "im-u2",
+    "lesson_id": "im-d09",
+    "title": "أثر الإيمان في حياة المجتمع (ص 56)",
+    "image": "assets/curriculum/grade12/iman/pages/page_058_opt.jpg",
+    "image_full": "assets/curriculum/grade12/iman/pages/page_058.jpg"
+  },
+  {
+    "page_id": "im12-p057",
+    "pdf_page": 59,
+    "book_page": 57,
+    "unit_id": "im-u2",
+    "lesson_id": "im-d09",
+    "title": "أثر الإيمان في حياة المجتمع (ص 57)",
+    "image": "assets/curriculum/grade12/iman/pages/page_059_opt.jpg",
+    "image_full": "assets/curriculum/grade12/iman/pages/page_059.jpg"
+  },
+  {
+    "page_id": "im12-p058",
+    "pdf_page": 60,
+    "book_page": 58,
+    "unit_id": "im-u2",
+    "lesson_id": "im-d09",
+    "title": "أثر الإيمان في حياة المجتمع (ص 58)",
+    "image": "assets/curriculum/grade12/iman/pages/page_060_opt.jpg",
+    "image_full": "assets/curriculum/grade12/iman/pages/page_060.jpg"
+  },
+  {
+    "page_id": "im12-p059",
+    "pdf_page": 61,
+    "book_page": 59,
+    "unit_id": "im-u2",
+    "lesson_id": "im-d09",
+    "title": "أثر الإيمان في حياة المجتمع (ص 59)",
+    "image": "assets/curriculum/grade12/iman/pages/page_061_opt.jpg",
+    "image_full": "assets/curriculum/grade12/iman/pages/page_061.jpg"
+  },
+  {
+    "page_id": "im12-p060",
+    "pdf_page": 62,
+    "book_page": 60,
+    "unit_id": "im-u2",
+    "lesson_id": "im-d10",
+    "title": "التوكل على الله (ص 60)",
+    "image": "assets/curriculum/grade12/iman/pages/page_062_opt.jpg",
+    "image_full": "assets/curriculum/grade12/iman/pages/page_062.jpg"
+  },
+  {
+    "page_id": "im12-p061",
+    "pdf_page": 63,
+    "book_page": 61,
+    "unit_id": "im-u2",
+    "lesson_id": "im-d10",
+    "title": "التوكل على الله (ص 61)",
+    "image": "assets/curriculum/grade12/iman/pages/page_063_opt.jpg",
+    "image_full": "assets/curriculum/grade12/iman/pages/page_063.jpg"
+  },
+  {
+    "page_id": "im12-p062",
+    "pdf_page": 64,
+    "book_page": 62,
+    "unit_id": "im-u2",
+    "lesson_id": "im-d10",
+    "title": "التوكل على الله (ص 62)",
+    "image": "assets/curriculum/grade12/iman/pages/page_064_opt.jpg",
+    "image_full": "assets/curriculum/grade12/iman/pages/page_064.jpg"
+  },
+  {
+    "page_id": "im12-p063",
+    "pdf_page": 65,
+    "book_page": 63,
+    "unit_id": "im-u2",
+    "lesson_id": "im-d10",
+    "title": "التوكل على الله (ص 63)",
+    "image": "assets/curriculum/grade12/iman/pages/page_065_opt.jpg",
+    "image_full": "assets/curriculum/grade12/iman/pages/page_065.jpg"
+  },
+  {
+    "page_id": "im12-p064",
+    "pdf_page": 66,
+    "book_page": 64,
+    "unit_id": "im-u2",
+    "lesson_id": "im-d11",
+    "title": "الإيمان باليوم الآخر (1) (ص 64)",
+    "image": "assets/curriculum/grade12/iman/pages/page_066_opt.jpg",
+    "image_full": "assets/curriculum/grade12/iman/pages/page_066.jpg"
+  },
+  {
+    "page_id": "im12-p065",
+    "pdf_page": 67,
+    "book_page": 65,
+    "unit_id": "im-u2",
+    "lesson_id": "im-d11",
+    "title": "الإيمان باليوم الآخر (1) (ص 65)",
+    "image": "assets/curriculum/grade12/iman/pages/page_067_opt.jpg",
+    "image_full": "assets/curriculum/grade12/iman/pages/page_067.jpg"
+  },
+  {
+    "page_id": "im12-p066",
+    "pdf_page": 68,
+    "book_page": 66,
+    "unit_id": "im-u2",
+    "lesson_id": "im-d11",
+    "title": "الإيمان باليوم الآخر (1) (ص 66)",
+    "image": "assets/curriculum/grade12/iman/pages/page_068_opt.jpg",
+    "image_full": "assets/curriculum/grade12/iman/pages/page_068.jpg"
+  },
+  {
+    "page_id": "im12-p067",
+    "pdf_page": 69,
+    "book_page": 67,
+    "unit_id": "im-u2",
+    "lesson_id": "im-d12",
+    "title": "الإيمان باليوم الآخر (2) (ص 67)",
+    "image": "assets/curriculum/grade12/iman/pages/page_069_opt.jpg",
+    "image_full": "assets/curriculum/grade12/iman/pages/page_069.jpg"
+  },
+  {
+    "page_id": "im12-p068",
+    "pdf_page": 70,
+    "book_page": 68,
+    "unit_id": "im-u2",
+    "lesson_id": "im-d12",
+    "title": "الإيمان باليوم الآخر (2) (ص 68)",
+    "image": "assets/curriculum/grade12/iman/pages/page_070_opt.jpg",
+    "image_full": "assets/curriculum/grade12/iman/pages/page_070.jpg"
+  },
+  {
+    "page_id": "im12-p069",
+    "pdf_page": 71,
+    "book_page": 69,
+    "unit_id": "im-u2",
+    "lesson_id": "im-d12",
+    "title": "الإيمان باليوم الآخر (2) (ص 69)",
+    "image": "assets/curriculum/grade12/iman/pages/page_071_opt.jpg",
+    "image_full": "assets/curriculum/grade12/iman/pages/page_071.jpg"
+  },
+  {
+    "page_id": "im12-p070",
+    "pdf_page": 72,
+    "book_page": 70,
+    "unit_id": "im-u2",
+    "lesson_id": "im-d12",
+    "title": "الإيمان باليوم الآخر (2) (ص 70)",
+    "image": "assets/curriculum/grade12/iman/pages/page_072_opt.jpg",
+    "image_full": "assets/curriculum/grade12/iman/pages/page_072.jpg"
+  },
+  {
+    "page_id": "im12-p071",
+    "pdf_page": 73,
+    "book_page": 71,
+    "unit_id": "im-u2",
+    "lesson_id": "im-d12",
+    "title": "الإيمان باليوم الآخر (2) (ص 71)",
+    "image": "assets/curriculum/grade12/iman/pages/page_073_opt.jpg",
+    "image_full": "assets/curriculum/grade12/iman/pages/page_073.jpg"
+  },
+  {
+    "page_id": "im12-p072",
+    "pdf_page": 74,
+    "book_page": 72,
+    "unit_id": "im-u2",
+    "lesson_id": "im-d12",
+    "title": "الإيمان باليوم الآخر (2) (ص 72)",
+    "image": "assets/curriculum/grade12/iman/pages/page_074_opt.jpg",
+    "image_full": "assets/curriculum/grade12/iman/pages/page_074.jpg"
+  },
+  {
+    "page_id": "im12-p073",
+    "pdf_page": 75,
+    "book_page": 73,
+    "unit_id": "im-u2",
+    "lesson_id": "im-d13",
+    "title": "الدعاء (ص 73)",
+    "image": "assets/curriculum/grade12/iman/pages/page_075_opt.jpg",
+    "image_full": "assets/curriculum/grade12/iman/pages/page_075.jpg"
+  },
+  {
+    "page_id": "im12-p074",
+    "pdf_page": 76,
+    "book_page": 74,
+    "unit_id": "im-u2",
+    "lesson_id": "im-d13",
+    "title": "الدعاء (ص 74)",
+    "image": "assets/curriculum/grade12/iman/pages/page_076_opt.jpg",
+    "image_full": "assets/curriculum/grade12/iman/pages/page_076.jpg"
+  },
+  {
+    "page_id": "im12-p075",
+    "pdf_page": 77,
+    "book_page": 75,
+    "unit_id": "im-u2",
+    "lesson_id": "im-d13",
+    "title": "الدعاء (ص 75)",
+    "image": "assets/curriculum/grade12/iman/pages/page_077_opt.jpg",
+    "image_full": "assets/curriculum/grade12/iman/pages/page_077.jpg"
+  },
+  {
+    "page_id": "im12-p076",
+    "pdf_page": 78,
+    "book_page": 76,
+    "unit_id": "im-u2",
+    "lesson_id": "im-d13",
+    "title": "الدعاء (ص 76)",
+    "image": "assets/curriculum/grade12/iman/pages/page_078_opt.jpg",
+    "image_full": "assets/curriculum/grade12/iman/pages/page_078.jpg"
+  },
+  {
+    "page_id": "im12-p077",
+    "pdf_page": 79,
+    "book_page": 77,
+    "unit_id": "im-u2",
+    "lesson_id": "im-d13",
+    "title": "الدعاء (ص 77)",
+    "image": "assets/curriculum/grade12/iman/pages/page_079_opt.jpg",
+    "image_full": "assets/curriculum/grade12/iman/pages/page_079.jpg"
+  },
+  {
+    "page_id": "im12-p078",
+    "pdf_page": 80,
+    "book_page": 78,
+    "unit_id": "im-u2",
+    "lesson_id": "im-d13",
+    "title": "الدعاء (ص 78)",
+    "image": "assets/curriculum/grade12/iman/pages/page_080_opt.jpg",
+    "image_full": "assets/curriculum/grade12/iman/pages/page_080.jpg"
+  },
+  {
+    "page_id": "im12-p079",
+    "pdf_page": 81,
+    "book_page": 79,
+    "unit_id": "im-u2",
+    "lesson_id": "im-d13",
+    "title": "الدعاء (ص 79)",
+    "image": "assets/curriculum/grade12/iman/pages/page_081_opt.jpg",
+    "image_full": "assets/curriculum/grade12/iman/pages/page_081.jpg"
+  },
+  {
+    "page_id": "im12-p080",
+    "pdf_page": 82,
+    "book_page": 80,
+    "unit_id": "im-u2",
+    "lesson_id": "im-d13",
+    "title": "الدعاء (ص 80)",
+    "image": "assets/curriculum/grade12/iman/pages/page_082_opt.jpg",
+    "image_full": "assets/curriculum/grade12/iman/pages/page_082.jpg"
+  }
+]

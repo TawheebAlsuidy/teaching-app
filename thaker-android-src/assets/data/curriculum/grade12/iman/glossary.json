@@ -1,0 +1,74 @@
+{
+  "img-001": {
+    "id": "img-001",
+    "term": "الدين",
+    "definition": "مجموعة العقائد والأعمال التي يدين بها الإنسان لله تعالى.",
+    "lessonId": "im-d01",
+    "ref": "51:56",
+    "page": 7,
+    "source": "curriculum"
+  },
+  "img-002": {
+    "id": "img-002",
+    "term": "الإيمان",
+    "definition": "التصديق بالله وملائكته وكتبه ورسله واليوم الآخر والقدر.",
+    "lessonId": "im-d02",
+    "ref": "2:3",
+    "page": 15,
+    "source": "curriculum"
+  },
+  "img-003": {
+    "id": "img-003",
+    "term": "الغيب",
+    "definition": "ما غاب عن حواس الإنسان وعلمه، وآمن به من طريق الوحي.",
+    "lessonId": "im-d03",
+    "ref": "21:22",
+    "page": 20,
+    "source": "curriculum"
+  },
+  "img-004": {
+    "id": "img-004",
+    "term": "الألوهية",
+    "definition": "انفراد الله تعالى بالخلق والتدبير واستحقاقه للعبادة وحده.",
+    "lessonId": "im-d04",
+    "ref": "4:163",
+    "page": 26,
+    "source": "curriculum"
+  },
+  "img-005": {
+    "id": "img-005",
+    "term": "النبوة",
+    "definition": "اصطفاء الله تعالى بعض عباده ليبلغوا وحيه للناس.",
+    "lessonId": "im-d05",
+    "ref": "53:3",
+    "page": 33,
+    "source": "curriculum"
+  },
+  "img-006": {
+    "id": "img-006",
+    "term": "الوحي",
+    "definition": "الإعلام الإلهي للأنبياء بما يريد الله تعالى إبلاغه.",
+    "lessonId": "im-d06",
+    "ref": "16:89",
+    "page": 38,
+    "source": "curriculum"
+  },
+  "img-007": {
+    "id": "img-007",
+    "term": "التوكل",
+    "definition": "الاعتماد على الله تعالى مع الأخذ بالأسباب.",
+    "lessonId": "im-d07",
+    "ref": "35:28",
+    "page": 43,
+    "source": "curriculum"
+  },
+  "img-008": {
+    "id": "img-008",
+    "term": "الدعاء",
+    "definition": "طلب العبد من ربه حاجةً مع الإيمان به والإنابة إليه.",
+    "lessonId": "im-d08",
+    "ref": "13:28",
+    "page": 49,
+    "source": "curriculum"
+  }
+}

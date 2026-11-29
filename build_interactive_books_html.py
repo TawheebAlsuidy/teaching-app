@@ -2540,5 +2540,56 @@ def main():
         default_diag=""
     )
 
+    build_book(
+        subject_key="quran",
+        title_main="كتاب الإيمان التفاعلي",
+        title_sub="الصف الثالث الثانوي",
+        primary_color="#047857",
+        primary_dark="#065F46",
+        primary_light="#ECFDF5",
+        accent_color="#B45309",
+        bundle_js_var="window.THAKER_CURRICULUM_G12_IMAN",
+        bundle_file="data/curriculum/grade12/iman/data_bundle.js",
+        out_filename="iman-12th-book.html",
+        eq_label="الأحكام والضوابط القرآنية المرتبطة:",
+        lab_html_file="",
+        lab_btn_label="",
+        default_diag=""
+    )
+
+    build_book(
+        subject_key="quran",
+        title_main="كتاب الحديث والتهذيب التفاعلي",
+        title_sub="الصف الثالث الثانوي",
+        primary_color="#1D4ED8",
+        primary_dark="#1E3A8A",
+        primary_light="#EFF6FF",
+        accent_color="#B45309",
+        bundle_js_var="window.THAKER_CURRICULUM_G12_HADITH",
+        bundle_file="data/curriculum/grade12/hadith/data_bundle.js",
+        out_filename="hadith-12th-book.html",
+        eq_label="الأحكام والضوابط القرآنية المرتبطة:",
+        lab_html_file="",
+        lab_btn_label="",
+        default_diag=""
+    )
+
+    build_book(
+        subject_key="quran",
+        title_main="كتاب الفقه التفاعلي",
+        title_sub="الصف الثالث الثانوي",
+        primary_color="#7C3AED",
+        primary_dark="#5B21B6",
+        primary_light="#F5F3FF",
+        accent_color="#B45309",
+        bundle_js_var="window.THAKER_CURRICULUM_G12_FIKH",
+        bundle_file="data/curriculum/grade12/fikh/data_bundle.js",
+        out_filename="fikh-12th-book.html",
+        eq_label="الأحكام والضوابط القرآنية المرتبطة:",
+        lab_html_file="",
+        lab_btn_label="",
+        default_diag=""
+    )
+
 if __name__ == "__main__":
     main()

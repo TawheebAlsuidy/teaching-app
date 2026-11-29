@@ -32,6 +32,8 @@ data:
 	python3 render_arabic_lit_hq.py
 	@echo "[*] Building Grade 12 Arabic Literature data pack..."
 	python3 build_arabic_lit_pack.py
+	@echo "[*] Building Grade 12 Islamic books data packs..."
+	python3 build_islamic_pack.py
 
 books:
 	@echo "[*] Building interactive HTML books..."

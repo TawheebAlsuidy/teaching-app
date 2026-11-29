@@ -1,0 +1,74 @@
+{
+  "hdg-001": {
+    "id": "hdg-001",
+    "term": "الحديث",
+    "definition": "ما نُسب إلى النبي ﷺ من قول أو فعل أو تقرير.",
+    "lessonId": "hd-d01",
+    "ref": "4:59",
+    "page": 11,
+    "source": "curriculum"
+  },
+  "hdg-002": {
+    "id": "hdg-002",
+    "term": "السنة",
+    "definition": "طريقة النبي ﷺ في القول والعمل والتقرير.",
+    "lessonId": "hd-d02",
+    "ref": "4:59",
+    "page": 19,
+    "source": "curriculum"
+  },
+  "hdg-003": {
+    "id": "hdg-003",
+    "term": "التسليم",
+    "definition": "الانقياد لأمر الله ورسوله دون اعتراض.",
+    "lessonId": "hd-d03",
+    "ref": "33:56",
+    "page": 23,
+    "source": "curriculum"
+  },
+  "hdg-004": {
+    "id": "hdg-004",
+    "term": "الاستقامة",
+    "definition": "الثبات على منهج الحق والعمل بمقتضاه.",
+    "lessonId": "hd-d04",
+    "ref": "5:82",
+    "page": 31,
+    "source": "curriculum"
+  },
+  "hdg-005": {
+    "id": "hdg-005",
+    "term": "الجهاد",
+    "definition": "بذل الجهد في سبيل الله لإعلاء كلمة الله.",
+    "lessonId": "hd-d05",
+    "ref": "1:6",
+    "page": 35,
+    "source": "curriculum"
+  },
+  "hdg-006": {
+    "id": "hdg-006",
+    "term": "الوهن",
+    "definition": "الضعف والخور الذي يصيب الأمة فتسهل السيطرة عليها.",
+    "lessonId": "hd-d06",
+    "ref": "4:95",
+    "page": 45,
+    "source": "curriculum"
+  },
+  "hdg-007": {
+    "id": "hdg-007",
+    "term": "الثقلان",
+    "definition": "كتاب الله تعالى وسنة رسوله ﷺ.",
+    "lessonId": "hd-d07",
+    "ref": "49:12",
+    "page": 49,
+    "source": "curriculum"
+  },
+  "hdg-008": {
+    "id": "hdg-008",
+    "term": "الأدب",
+    "definition": "ما يلزم المسلم من حسن الخلق والسلوك مع الناس.",
+    "lessonId": "hd-d08",
+    "ref": "49:10",
+    "page": 55,
+    "source": "curriculum"
+  }
+}

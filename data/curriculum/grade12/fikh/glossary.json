@@ -1,0 +1,74 @@
+{
+  "fig-001": {
+    "id": "fig-001",
+    "term": "الفقه",
+    "definition": "العلم بالأحكام الشرعية العملية المستفادة من أدلتها.",
+    "lessonId": "fi-d01",
+    "ref": "25:70",
+    "page": 9,
+    "source": "curriculum"
+  },
+  "fig-002": {
+    "id": "fig-002",
+    "term": "الحد",
+    "definition": "عقوبة مقدرة شرعاً لحق الله تعالى.",
+    "lessonId": "fi-d02",
+    "ref": "2:179",
+    "page": 15,
+    "source": "curriculum"
+  },
+  "fig-003": {
+    "id": "fig-003",
+    "term": "القصاص",
+    "definition": "المعاقبة بمثل الجني عليه في القتل العمد.",
+    "lessonId": "fi-d03",
+    "ref": "24:2",
+    "page": 21,
+    "source": "curriculum"
+  },
+  "fig-004": {
+    "id": "fig-004",
+    "term": "الدية",
+    "definition": "مالٌ يلزم الجاني أو عاقلته في القتل الخطأ.",
+    "lessonId": "fi-d04",
+    "ref": "24:4",
+    "page": 25,
+    "source": "curriculum"
+  },
+  "fig-005": {
+    "id": "fig-005",
+    "term": "الأرش",
+    "definition": "مالٌ يلزم في الجناية على ما دون النفس.",
+    "lessonId": "fi-d05",
+    "ref": "5:90",
+    "page": 31,
+    "source": "curriculum"
+  },
+  "fig-006": {
+    "id": "fig-006",
+    "term": "الحرابة",
+    "definition": "قطع الطريق وإخافة الناس بأخذ الأموال أو قتل النفس.",
+    "lessonId": "fi-d06",
+    "ref": "5:38",
+    "page": 35,
+    "source": "curriculum"
+  },
+  "fig-007": {
+    "id": "fig-007",
+    "term": "الميراث",
+    "definition": "انتقال أموال المتوفى إلى ورثته بعد وفاته.",
+    "lessonId": "fi-d07",
+    "ref": "5:33",
+    "page": 39,
+    "source": "curriculum"
+  },
+  "fig-008": {
+    "id": "fig-008",
+    "term": "الفرائض",
+    "definition": "الأنصبة المقدرة للورثة في كتاب الله تعالى.",
+    "lessonId": "fi-d08",
+    "ref": "2:179",
+    "page": 43,
+    "source": "curriculum"
+  }
+}
