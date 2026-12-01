@@ -1,0 +1,4646 @@
+{
+  "si12-p005": [
+    {
+      "id": "hs-si12-p005-recite",
+      "type": "quran_reader",
+      "lesson_ref": "si-d01",
+      "indicator_label": "🎧 استمع للشاهد القرآني",
+      "highlight_color": "rgba(5, 150, 105, 0.12)",
+      "bounds": {
+        "x": 0.03,
+        "y": 0.012,
+        "w": 0.3,
+        "h": 0.055
+      }
+    },
+    {
+      "id": "hs-si12-p005-explain",
+      "type": "explainable_text",
+      "explanation_ref": "exp-si-d01",
+      "indicator_label": "📖 الشرح والمعاني",
+      "highlight_color": "rgba(180, 83, 9, 0.12)",
+      "bounds": {
+        "x": 0.67,
+        "y": 0.012,
+        "w": 0.3,
+        "h": 0.055
+      }
+    },
+    {
+      "id": "hs-si12-p005-scene",
+      "type": "quran_scene",
+      "scene_ref": "scene-si-d01",
+      "indicator_label": "🕌 مشهد تفاعلي",
+      "highlight_color": "rgba(14, 165, 233, 0.12)",
+      "bounds": {
+        "x": 0.35,
+        "y": 0.012,
+        "w": 0.29,
+        "h": 0.055
+      }
+    },
+    {
+      "id": "hs-si12-p005-quiz",
+      "type": "assessment",
+      "assessment_ref": "quiz-sirah-si-u1",
+      "indicator_label": "✍️ تقويم الوحدة",
+      "highlight_color": "rgba(16, 185, 129, 0.12)",
+      "bounds": {
+        "x": 0.03,
+        "y": 0.915,
+        "w": 0.3,
+        "h": 0.055
+      }
+    }
+  ],
+  "si12-p006": [
+    {
+      "id": "hs-si12-p006-recite",
+      "type": "quran_reader",
+      "lesson_ref": "si-d01",
+      "indicator_label": "🎧 استمع للشاهد القرآني",
+      "highlight_color": "rgba(5, 150, 105, 0.12)",
+      "bounds": {
+        "x": 0.03,
+        "y": 0.012,
+        "w": 0.3,
+        "h": 0.055
+      }
+    },
+    {
+      "id": "hs-si12-p006-explain",
+      "type": "explainable_text",
+      "explanation_ref": "exp-si-d01",
+      "indicator_label": "📖 الشرح والمعاني",
+      "highlight_color": "rgba(180, 83, 9, 0.12)",
+      "bounds": {
+        "x": 0.67,
+        "y": 0.012,
+        "w": 0.3,
+        "h": 0.055
+      }
+    },
+    {
+      "id": "hs-si12-p006-scene",
+      "type": "quran_scene",
+      "scene_ref": "scene-si-d01",
+      "indicator_label": "🕌 مشهد تفاعلي",
+      "highlight_color": "rgba(14, 165, 233, 0.12)",
+      "bounds": {
+        "x": 0.35,
+        "y": 0.012,
+        "w": 0.29,
+        "h": 0.055
+      }
+    },
+    {
+      "id": "hs-si12-p006-quiz",
+      "type": "assessment",
+      "assessment_ref": "quiz-sirah-si-u1",
+      "indicator_label": "✍️ تقويم الوحدة",
+      "highlight_color": "rgba(16, 185, 129, 0.12)",
+      "bounds": {
+        "x": 0.03,
+        "y": 0.915,
+        "w": 0.3,
+        "h": 0.055
+      }
+    }
+  ],
+  "si12-p007": [
+    {
+      "id": "hs-si12-p007-recite",
+      "type": "quran_reader",
+      "lesson_ref": "si-d01",
+      "indicator_label": "🎧 استمع للشاهد القرآني",
+      "highlight_color": "rgba(5, 150, 105, 0.12)",
+      "bounds": {
+        "x": 0.03,
+        "y": 0.012,
+        "w": 0.3,
+        "h": 0.055
+      }
+    },
+    {
+      "id": "hs-si12-p007-explain",
+      "type": "explainable_text",
+      "explanation_ref": "exp-si-d01",
+      "indicator_label": "📖 الشرح والمعاني",
+      "highlight_color": "rgba(180, 83, 9, 0.12)",
+      "bounds": {
+        "x": 0.67,
+        "y": 0.012,
+        "w": 0.3,
+        "h": 0.055
+      }
+    },
+    {
+      "id": "hs-si12-p007-scene",
+      "type": "quran_scene",
+      "scene_ref": "scene-si-d01",
+      "indicator_label": "🕌 مشهد تفاعلي",
+      "highlight_color": "rgba(14, 165, 233, 0.12)",
+      "bounds": {
+        "x": 0.35,
+        "y": 0.012,
+        "w": 0.29,
+        "h": 0.055
+      }
+    },
+    {
+      "id": "hs-si12-p007-quiz",
+      "type": "assessment",
+      "assessment_ref": "quiz-sirah-si-u1",
+      "indicator_label": "✍️ تقويم الوحدة",
+      "highlight_color": "rgba(16, 185, 129, 0.12)",
+      "bounds": {
+        "x": 0.03,
+        "y": 0.915,
+        "w": 0.3,
+        "h": 0.055
+      }
+    }
+  ],
+  "si12-p008": [
+    {
+      "id": "hs-si12-p008-recite",
+      "type": "quran_reader",
+      "lesson_ref": "si-d01",
+      "indicator_label": "🎧 استمع للشاهد القرآني",
+      "highlight_color": "rgba(5, 150, 105, 0.12)",
+      "bounds": {
+        "x": 0.03,
+        "y": 0.012,
+        "w": 0.3,
+        "h": 0.055
+      }
+    },
+    {
+      "id": "hs-si12-p008-explain",
+      "type": "explainable_text",
+      "explanation_ref": "exp-si-d01",
+      "indicator_label": "📖 الشرح والمعاني",
+      "highlight_color": "rgba(180, 83, 9, 0.12)",
+      "bounds": {
+        "x": 0.67,
+        "y": 0.012,
+        "w": 0.3,
+        "h": 0.055
+      }
+    },
+    {
+      "id": "hs-si12-p008-scene",
+      "type": "quran_scene",
+      "scene_ref": "scene-si-d01",
+      "indicator_label": "🕌 مشهد تفاعلي",
+      "highlight_color": "rgba(14, 165, 233, 0.12)",
+      "bounds": {
+        "x": 0.35,
+        "y": 0.012,
+        "w": 0.29,
+        "h": 0.055
+      }
+    },
+    {
+      "id": "hs-si12-p008-quiz",
+      "type": "assessment",
+      "assessment_ref": "quiz-sirah-si-u1",
+      "indicator_label": "✍️ تقويم الوحدة",
+      "highlight_color": "rgba(16, 185, 129, 0.12)",
+      "bounds": {
+        "x": 0.03,
+        "y": 0.915,
+        "w": 0.3,
+        "h": 0.055
+      }
+    }
+  ],
+  "si12-p009": [
+    {
+      "id": "hs-si12-p009-recite",
+      "type": "quran_reader",
+      "lesson_ref": "si-d01",
+      "indicator_label": "🎧 استمع للشاهد القرآني",
+      "highlight_color": "rgba(5, 150, 105, 0.12)",
+      "bounds": {
+        "x": 0.03,
+        "y": 0.012,
+        "w": 0.3,
+        "h": 0.055
+      }
+    },
+    {
+      "id": "hs-si12-p009-explain",
+      "type": "explainable_text",
+      "explanation_ref": "exp-si-d01",
+      "indicator_label": "📖 الشرح والمعاني",
+      "highlight_color": "rgba(180, 83, 9, 0.12)",
+      "bounds": {
+        "x": 0.67,
+        "y": 0.012,
+        "w": 0.3,
+        "h": 0.055
+      }
+    },
+    {
+      "id": "hs-si12-p009-scene",
+      "type": "quran_scene",
+      "scene_ref": "scene-si-d01",
+      "indicator_label": "🕌 مشهد تفاعلي",
+      "highlight_color": "rgba(14, 165, 233, 0.12)",
+      "bounds": {
+        "x": 0.35,
+        "y": 0.012,
+        "w": 0.29,
+        "h": 0.055
+      }
+    },
+    {
+      "id": "hs-si12-p009-quiz",
+      "type": "assessment",
+      "assessment_ref": "quiz-sirah-si-u1",
+      "indicator_label": "✍️ تقويم الوحدة",
+      "highlight_color": "rgba(16, 185, 129, 0.12)",
+      "bounds": {
+        "x": 0.03,
+        "y": 0.915,
+        "w": 0.3,
+        "h": 0.055
+      }
+    }
+  ],
+  "si12-p010": [
+    {
+      "id": "hs-si12-p010-recite",
+      "type": "quran_reader",
+      "lesson_ref": "si-d01",
+      "indicator_label": "🎧 استمع للشاهد القرآني",
+      "highlight_color": "rgba(5, 150, 105, 0.12)",
+      "bounds": {
+        "x": 0.03,
+        "y": 0.012,
+        "w": 0.3,
+        "h": 0.055
+      }
+    },
+    {
+      "id": "hs-si12-p010-explain",
+      "type": "explainable_text",
+      "explanation_ref": "exp-si-d01",
+      "indicator_label": "📖 الشرح والمعاني",
+      "highlight_color": "rgba(180, 83, 9, 0.12)",
+      "bounds": {
+        "x": 0.67,
+        "y": 0.012,
+        "w": 0.3,
+        "h": 0.055
+      }
+    },
+    {
+      "id": "hs-si12-p010-scene",
+      "type": "quran_scene",
+      "scene_ref": "scene-si-d01",
+      "indicator_label": "🕌 مشهد تفاعلي",
+      "highlight_color": "rgba(14, 165, 233, 0.12)",
+      "bounds": {
+        "x": 0.35,
+        "y": 0.012,
+        "w": 0.29,
+        "h": 0.055
+      }
+    },
+    {
+      "id": "hs-si12-p010-quiz",
+      "type": "assessment",
+      "assessment_ref": "quiz-sirah-si-u1",
+      "indicator_label": "✍️ تقويم الوحدة",
+      "highlight_color": "rgba(16, 185, 129, 0.12)",
+      "bounds": {
+        "x": 0.03,
+        "y": 0.915,
+        "w": 0.3,
+        "h": 0.055
+      }
+    }
+  ],
+  "si12-p011": [
+    {
+      "id": "hs-si12-p011-recite",
+      "type": "quran_reader",
+      "lesson_ref": "si-d01",
+      "indicator_label": "🎧 استمع للشاهد القرآني",
+      "highlight_color": "rgba(5, 150, 105, 0.12)",
+      "bounds": {
+        "x": 0.03,
+        "y": 0.012,
+        "w": 0.3,
+        "h": 0.055
+      }
+    },
+    {
+      "id": "hs-si12-p011-explain",
+      "type": "explainable_text",
+      "explanation_ref": "exp-si-d01",
+      "indicator_label": "📖 الشرح والمعاني",
+      "highlight_color": "rgba(180, 83, 9, 0.12)",
+      "bounds": {
+        "x": 0.67,
+        "y": 0.012,
+        "w": 0.3,
+        "h": 0.055
+      }
+    },
+    {
+      "id": "hs-si12-p011-scene",
+      "type": "quran_scene",
+      "scene_ref": "scene-si-d01",
+      "indicator_label": "🕌 مشهد تفاعلي",
+      "highlight_color": "rgba(14, 165, 233, 0.12)",
+      "bounds": {
+        "x": 0.35,
+        "y": 0.012,
+        "w": 0.29,
+        "h": 0.055
+      }
+    },
+    {
+      "id": "hs-si12-p011-quiz",
+      "type": "assessment",
+      "assessment_ref": "quiz-sirah-si-u1",
+      "indicator_label": "✍️ تقويم الوحدة",
+      "highlight_color": "rgba(16, 185, 129, 0.12)",
+      "bounds": {
+        "x": 0.03,
+        "y": 0.915,
+        "w": 0.3,
+        "h": 0.055
+      }
+    }
+  ],
+  "si12-p012": [
+    {
+      "id": "hs-si12-p012-recite",
+      "type": "quran_reader",
+      "lesson_ref": "si-d01",
+      "indicator_label": "🎧 استمع للشاهد القرآني",
+      "highlight_color": "rgba(5, 150, 105, 0.12)",
+      "bounds": {
+        "x": 0.03,
+        "y": 0.012,
+        "w": 0.3,
+        "h": 0.055
+      }
+    },
+    {
+      "id": "hs-si12-p012-explain",
+      "type": "explainable_text",
+      "explanation_ref": "exp-si-d01",
+      "indicator_label": "📖 الشرح والمعاني",
+      "highlight_color": "rgba(180, 83, 9, 0.12)",
+      "bounds": {
+        "x": 0.67,
+        "y": 0.012,
+        "w": 0.3,
+        "h": 0.055
+      }
+    },
+    {
+      "id": "hs-si12-p012-scene",
+      "type": "quran_scene",
+      "scene_ref": "scene-si-d01",
+      "indicator_label": "🕌 مشهد تفاعلي",
+      "highlight_color": "rgba(14, 165, 233, 0.12)",
+      "bounds": {
+        "x": 0.35,
+        "y": 0.012,
+        "w": 0.29,
+        "h": 0.055
+      }
+    },
+    {
+      "id": "hs-si12-p012-quiz",
+      "type": "assessment",
+      "assessment_ref": "quiz-sirah-si-u1",
+      "indicator_label": "✍️ تقويم الوحدة",
+      "highlight_color": "rgba(16, 185, 129, 0.12)",
+      "bounds": {
+        "x": 0.03,
+        "y": 0.915,
+        "w": 0.3,
+        "h": 0.055
+      }
+    }
+  ],
+  "si12-p013": [
+    {
+      "id": "hs-si12-p013-recite",
+      "type": "quran_reader",
+      "lesson_ref": "si-d01",
+      "indicator_label": "🎧 استمع للشاهد القرآني",
+      "highlight_color": "rgba(5, 150, 105, 0.12)",
+      "bounds": {
+        "x": 0.03,
+        "y": 0.012,
+        "w": 0.3,
+        "h": 0.055
+      }
+    },
+    {
+      "id": "hs-si12-p013-explain",
+      "type": "explainable_text",
+      "explanation_ref": "exp-si-d01",
+      "indicator_label": "📖 الشرح والمعاني",
+      "highlight_color": "rgba(180, 83, 9, 0.12)",
+      "bounds": {
+        "x": 0.67,
+        "y": 0.012,
+        "w": 0.3,
+        "h": 0.055
+      }
+    },
+    {
+      "id": "hs-si12-p013-scene",
+      "type": "quran_scene",
+      "scene_ref": "scene-si-d01",
+      "indicator_label": "🕌 مشهد تفاعلي",
+      "highlight_color": "rgba(14, 165, 233, 0.12)",
+      "bounds": {
+        "x": 0.35,
+        "y": 0.012,
+        "w": 0.29,
+        "h": 0.055
+      }
+    },
+    {
+      "id": "hs-si12-p013-quiz",
+      "type": "assessment",
+      "assessment_ref": "quiz-sirah-si-u1",
+      "indicator_label": "✍️ تقويم الوحدة",
+      "highlight_color": "rgba(16, 185, 129, 0.12)",
+      "bounds": {
+        "x": 0.03,
+        "y": 0.915,
+        "w": 0.3,
+        "h": 0.055
+      }
+    }
+  ],
+  "si12-p014": [
+    {
+      "id": "hs-si12-p014-recite",
+      "type": "quran_reader",
+      "lesson_ref": "si-d01",
+      "indicator_label": "🎧 استمع للشاهد القرآني",
+      "highlight_color": "rgba(5, 150, 105, 0.12)",
+      "bounds": {
+        "x": 0.03,
+        "y": 0.012,
+        "w": 0.3,
+        "h": 0.055
+      }
+    },
+    {
+      "id": "hs-si12-p014-explain",
+      "type": "explainable_text",
+      "explanation_ref": "exp-si-d01",
+      "indicator_label": "📖 الشرح والمعاني",
+      "highlight_color": "rgba(180, 83, 9, 0.12)",
+      "bounds": {
+        "x": 0.67,
+        "y": 0.012,
+        "w": 0.3,
+        "h": 0.055
+      }
+    },
+    {
+      "id": "hs-si12-p014-scene",
+      "type": "quran_scene",
+      "scene_ref": "scene-si-d01",
+      "indicator_label": "🕌 مشهد تفاعلي",
+      "highlight_color": "rgba(14, 165, 233, 0.12)",
+      "bounds": {
+        "x": 0.35,
+        "y": 0.012,
+        "w": 0.29,
+        "h": 0.055
+      }
+    },
+    {
+      "id": "hs-si12-p014-quiz",
+      "type": "assessment",
+      "assessment_ref": "quiz-sirah-si-u1",
+      "indicator_label": "✍️ تقويم الوحدة",
+      "highlight_color": "rgba(16, 185, 129, 0.12)",
+      "bounds": {
+        "x": 0.03,
+        "y": 0.915,
+        "w": 0.3,
+        "h": 0.055
+      }
+    }
+  ],
+  "si12-p015": [
+    {
+      "id": "hs-si12-p015-recite",
+      "type": "quran_reader",
+      "lesson_ref": "si-d02",
+      "indicator_label": "🎧 استمع للشاهد القرآني",
+      "highlight_color": "rgba(5, 150, 105, 0.12)",
+      "bounds": {
+        "x": 0.03,
+        "y": 0.012,
+        "w": 0.3,
+        "h": 0.055
+      }
+    },
+    {
+      "id": "hs-si12-p015-explain",
+      "type": "explainable_text",
+      "explanation_ref": "exp-si-d02",
+      "indicator_label": "📖 الشرح والمعاني",
+      "highlight_color": "rgba(180, 83, 9, 0.12)",
+      "bounds": {
+        "x": 0.67,
+        "y": 0.012,
+        "w": 0.3,
+        "h": 0.055
+      }
+    },
+    {
+      "id": "hs-si12-p015-scene",
+      "type": "quran_scene",
+      "scene_ref": "scene-si-d02",
+      "indicator_label": "🕌 مشهد تفاعلي",
+      "highlight_color": "rgba(14, 165, 233, 0.12)",
+      "bounds": {
+        "x": 0.35,
+        "y": 0.012,
+        "w": 0.29,
+        "h": 0.055
+      }
+    },
+    {
+      "id": "hs-si12-p015-quiz",
+      "type": "assessment",
+      "assessment_ref": "quiz-sirah-si-u1",
+      "indicator_label": "✍️ تقويم الوحدة",
+      "highlight_color": "rgba(16, 185, 129, 0.12)",
+      "bounds": {
+        "x": 0.03,
+        "y": 0.915,
+        "w": 0.3,
+        "h": 0.055
+      }
+    }
+  ],
+  "si12-p016": [
+    {
+      "id": "hs-si12-p016-recite",
+      "type": "quran_reader",
+      "lesson_ref": "si-d02",
+      "indicator_label": "🎧 استمع للشاهد القرآني",
+      "highlight_color": "rgba(5, 150, 105, 0.12)",
+      "bounds": {
+        "x": 0.03,
+        "y": 0.012,
+        "w": 0.3,
+        "h": 0.055
+      }
+    },
+    {
+      "id": "hs-si12-p016-explain",
+      "type": "explainable_text",
+      "explanation_ref": "exp-si-d02",
+      "indicator_label": "📖 الشرح والمعاني",
+      "highlight_color": "rgba(180, 83, 9, 0.12)",
+      "bounds": {
+        "x": 0.67,
+        "y": 0.012,
+        "w": 0.3,
+        "h": 0.055
+      }
+    },
+    {
+      "id": "hs-si12-p016-scene",
+      "type": "quran_scene",
+      "scene_ref": "scene-si-d02",
+      "indicator_label": "🕌 مشهد تفاعلي",
+      "highlight_color": "rgba(14, 165, 233, 0.12)",
+      "bounds": {
+        "x": 0.35,
+        "y": 0.012,
+        "w": 0.29,
+        "h": 0.055
+      }
+    },
+    {
+      "id": "hs-si12-p016-quiz",
+      "type": "assessment",
+      "assessment_ref": "quiz-sirah-si-u1",
+      "indicator_label": "✍️ تقويم الوحدة",
+      "highlight_color": "rgba(16, 185, 129, 0.12)",
+      "bounds": {
+        "x": 0.03,
+        "y": 0.915,
+        "w": 0.3,
+        "h": 0.055
+      }
+    }
+  ],
+  "si12-p017": [
+    {
+      "id": "hs-si12-p017-recite",
+      "type": "quran_reader",
+      "lesson_ref": "si-d02",
+      "indicator_label": "🎧 استمع للشاهد القرآني",
+      "highlight_color": "rgba(5, 150, 105, 0.12)",
+      "bounds": {
+        "x": 0.03,
+        "y": 0.012,
+        "w": 0.3,
+        "h": 0.055
+      }
+    },
+    {
+      "id": "hs-si12-p017-explain",
+      "type": "explainable_text",
+      "explanation_ref": "exp-si-d02",
+      "indicator_label": "📖 الشرح والمعاني",
+      "highlight_color": "rgba(180, 83, 9, 0.12)",
+      "bounds": {
+        "x": 0.67,
+        "y": 0.012,
+        "w": 0.3,
+        "h": 0.055
+      }
+    },
+    {
+      "id": "hs-si12-p017-scene",
+      "type": "quran_scene",
+      "scene_ref": "scene-si-d02",
+      "indicator_label": "🕌 مشهد تفاعلي",
+      "highlight_color": "rgba(14, 165, 233, 0.12)",
+      "bounds": {
+        "x": 0.35,
+        "y": 0.012,
+        "w": 0.29,
+        "h": 0.055
+      }
+    },
+    {
+      "id": "hs-si12-p017-quiz",
+      "type": "assessment",
+      "assessment_ref": "quiz-sirah-si-u1",
+      "indicator_label": "✍️ تقويم الوحدة",
+      "highlight_color": "rgba(16, 185, 129, 0.12)",
+      "bounds": {
+        "x": 0.03,
+        "y": 0.915,
+        "w": 0.3,
+        "h": 0.055
+      }
+    }
+  ],
+  "si12-p018": [
+    {
+      "id": "hs-si12-p018-recite",
+      "type": "quran_reader",
+      "lesson_ref": "si-d02",
+      "indicator_label": "🎧 استمع للشاهد القرآني",
+      "highlight_color": "rgba(5, 150, 105, 0.12)",
+      "bounds": {
+        "x": 0.03,
+        "y": 0.012,
+        "w": 0.3,
+        "h": 0.055
+      }
+    },
+    {
+      "id": "hs-si12-p018-explain",
+      "type": "explainable_text",
+      "explanation_ref": "exp-si-d02",
+      "indicator_label": "📖 الشرح والمعاني",
+      "highlight_color": "rgba(180, 83, 9, 0.12)",
+      "bounds": {
+        "x": 0.67,
+        "y": 0.012,
+        "w": 0.3,
+        "h": 0.055
+      }
+    },
+    {
+      "id": "hs-si12-p018-scene",
+      "type": "quran_scene",
+      "scene_ref": "scene-si-d02",
+      "indicator_label": "🕌 مشهد تفاعلي",
+      "highlight_color": "rgba(14, 165, 233, 0.12)",
+      "bounds": {
+        "x": 0.35,
+        "y": 0.012,
+        "w": 0.29,
+        "h": 0.055
+      }
+    },
+    {
+      "id": "hs-si12-p018-quiz",
+      "type": "assessment",
+      "assessment_ref": "quiz-sirah-si-u1",
+      "indicator_label": "✍️ تقويم الوحدة",
+      "highlight_color": "rgba(16, 185, 129, 0.12)",
+      "bounds": {
+        "x": 0.03,
+        "y": 0.915,
+        "w": 0.3,
+        "h": 0.055
+      }
+    }
+  ],
+  "si12-p019": [
+    {
+      "id": "hs-si12-p019-recite",
+      "type": "quran_reader",
+      "lesson_ref": "si-d02",
+      "indicator_label": "🎧 استمع للشاهد القرآني",
+      "highlight_color": "rgba(5, 150, 105, 0.12)",
+      "bounds": {
+        "x": 0.03,
+        "y": 0.012,
+        "w": 0.3,
+        "h": 0.055
+      }
+    },
+    {
+      "id": "hs-si12-p019-explain",
+      "type": "explainable_text",
+      "explanation_ref": "exp-si-d02",
+      "indicator_label": "📖 الشرح والمعاني",
+      "highlight_color": "rgba(180, 83, 9, 0.12)",
+      "bounds": {
+        "x": 0.67,
+        "y": 0.012,
+        "w": 0.3,
+        "h": 0.055
+      }
+    },
+    {
+      "id": "hs-si12-p019-scene",
+      "type": "quran_scene",
+      "scene_ref": "scene-si-d02",
+      "indicator_label": "🕌 مشهد تفاعلي",
+      "highlight_color": "rgba(14, 165, 233, 0.12)",
+      "bounds": {
+        "x": 0.35,
+        "y": 0.012,
+        "w": 0.29,
+        "h": 0.055
+      }
+    },
+    {
+      "id": "hs-si12-p019-quiz",
+      "type": "assessment",
+      "assessment_ref": "quiz-sirah-si-u1",
+      "indicator_label": "✍️ تقويم الوحدة",
+      "highlight_color": "rgba(16, 185, 129, 0.12)",
+      "bounds": {
+        "x": 0.03,
+        "y": 0.915,
+        "w": 0.3,
+        "h": 0.055
+      }
+    }
+  ],
+  "si12-p020": [
+    {
+      "id": "hs-si12-p020-recite",
+      "type": "quran_reader",
+      "lesson_ref": "si-d02",
+      "indicator_label": "🎧 استمع للشاهد القرآني",
+      "highlight_color": "rgba(5, 150, 105, 0.12)",
+      "bounds": {
+        "x": 0.03,
+        "y": 0.012,
+        "w": 0.3,
+        "h": 0.055
+      }
+    },
+    {
+      "id": "hs-si12-p020-explain",
+      "type": "explainable_text",
+      "explanation_ref": "exp-si-d02",
+      "indicator_label": "📖 الشرح والمعاني",
+      "highlight_color": "rgba(180, 83, 9, 0.12)",
+      "bounds": {
+        "x": 0.67,
+        "y": 0.012,
+        "w": 0.3,
+        "h": 0.055
+      }
+    },
+    {
+      "id": "hs-si12-p020-scene",
+      "type": "quran_scene",
+      "scene_ref": "scene-si-d02",
+      "indicator_label": "🕌 مشهد تفاعلي",
+      "highlight_color": "rgba(14, 165, 233, 0.12)",
+      "bounds": {
+        "x": 0.35,
+        "y": 0.012,
+        "w": 0.29,
+        "h": 0.055
+      }
+    },
+    {
+      "id": "hs-si12-p020-quiz",
+      "type": "assessment",
+      "assessment_ref": "quiz-sirah-si-u1",
+      "indicator_label": "✍️ تقويم الوحدة",
+      "highlight_color": "rgba(16, 185, 129, 0.12)",
+      "bounds": {
+        "x": 0.03,
+        "y": 0.915,
+        "w": 0.3,
+        "h": 0.055
+      }
+    }
+  ],
+  "si12-p021": [
+    {
+      "id": "hs-si12-p021-recite",
+      "type": "quran_reader",
+      "lesson_ref": "si-d02",
+      "indicator_label": "🎧 استمع للشاهد القرآني",
+      "highlight_color": "rgba(5, 150, 105, 0.12)",
+      "bounds": {
+        "x": 0.03,
+        "y": 0.012,
+        "w": 0.3,
+        "h": 0.055
+      }
+    },
+    {
+      "id": "hs-si12-p021-explain",
+      "type": "explainable_text",
+      "explanation_ref": "exp-si-d02",
+      "indicator_label": "📖 الشرح والمعاني",
+      "highlight_color": "rgba(180, 83, 9, 0.12)",
+      "bounds": {
+        "x": 0.67,
+        "y": 0.012,
+        "w": 0.3,
+        "h": 0.055
+      }
+    },
+    {
+      "id": "hs-si12-p021-scene",
+      "type": "quran_scene",
+      "scene_ref": "scene-si-d02",
+      "indicator_label": "🕌 مشهد تفاعلي",
+      "highlight_color": "rgba(14, 165, 233, 0.12)",
+      "bounds": {
+        "x": 0.35,
+        "y": 0.012,
+        "w": 0.29,
+        "h": 0.055
+      }
+    },
+    {
+      "id": "hs-si12-p021-quiz",
+      "type": "assessment",
+      "assessment_ref": "quiz-sirah-si-u1",
+      "indicator_label": "✍️ تقويم الوحدة",
+      "highlight_color": "rgba(16, 185, 129, 0.12)",
+      "bounds": {
+        "x": 0.03,
+        "y": 0.915,
+        "w": 0.3,
+        "h": 0.055
+      }
+    }
+  ],
+  "si12-p022": [
+    {
+      "id": "hs-si12-p022-recite",
+      "type": "quran_reader",
+      "lesson_ref": "si-d03",
+      "indicator_label": "🎧 استمع للشاهد القرآني",
+      "highlight_color": "rgba(5, 150, 105, 0.12)",
+      "bounds": {
+        "x": 0.03,
+        "y": 0.012,
+        "w": 0.3,
+        "h": 0.055
+      }
+    },
+    {
+      "id": "hs-si12-p022-explain",
+      "type": "explainable_text",
+      "explanation_ref": "exp-si-d03",
+      "indicator_label": "📖 الشرح والمعاني",
+      "highlight_color": "rgba(180, 83, 9, 0.12)",
+      "bounds": {
+        "x": 0.67,
+        "y": 0.012,
+        "w": 0.3,
+        "h": 0.055
+      }
+    },
+    {
+      "id": "hs-si12-p022-scene",
+      "type": "quran_scene",
+      "scene_ref": "scene-si-d03",
+      "indicator_label": "🕌 مشهد تفاعلي",
+      "highlight_color": "rgba(14, 165, 233, 0.12)",
+      "bounds": {
+        "x": 0.35,
+        "y": 0.012,
+        "w": 0.29,
+        "h": 0.055
+      }
+    },
+    {
+      "id": "hs-si12-p022-quiz",
+      "type": "assessment",
+      "assessment_ref": "quiz-sirah-si-u1",
+      "indicator_label": "✍️ تقويم الوحدة",
+      "highlight_color": "rgba(16, 185, 129, 0.12)",
+      "bounds": {
+        "x": 0.03,
+        "y": 0.915,
+        "w": 0.3,
+        "h": 0.055
+      }
+    }
+  ],
+  "si12-p023": [
+    {
+      "id": "hs-si12-p023-recite",
+      "type": "quran_reader",
+      "lesson_ref": "si-d03",
+      "indicator_label": "🎧 استمع للشاهد القرآني",
+      "highlight_color": "rgba(5, 150, 105, 0.12)",
+      "bounds": {
+        "x": 0.03,
+        "y": 0.012,
+        "w": 0.3,
+        "h": 0.055
+      }
+    },
+    {
+      "id": "hs-si12-p023-explain",
+      "type": "explainable_text",
+      "explanation_ref": "exp-si-d03",
+      "indicator_label": "📖 الشرح والمعاني",
+      "highlight_color": "rgba(180, 83, 9, 0.12)",
+      "bounds": {
+        "x": 0.67,
+        "y": 0.012,
+        "w": 0.3,
+        "h": 0.055
+      }
+    },
+    {
+      "id": "hs-si12-p023-scene",
+      "type": "quran_scene",
+      "scene_ref": "scene-si-d03",
+      "indicator_label": "🕌 مشهد تفاعلي",
+      "highlight_color": "rgba(14, 165, 233, 0.12)",
+      "bounds": {
+        "x": 0.35,
+        "y": 0.012,
+        "w": 0.29,
+        "h": 0.055
+      }
+    },
+    {
+      "id": "hs-si12-p023-quiz",
+      "type": "assessment",
+      "assessment_ref": "quiz-sirah-si-u1",
+      "indicator_label": "✍️ تقويم الوحدة",
+      "highlight_color": "rgba(16, 185, 129, 0.12)",
+      "bounds": {
+        "x": 0.03,
+        "y": 0.915,
+        "w": 0.3,
+        "h": 0.055
+      }
+    }
+  ],
+  "si12-p024": [
+    {
+      "id": "hs-si12-p024-recite",
+      "type": "quran_reader",
+      "lesson_ref": "si-d03",
+      "indicator_label": "🎧 استمع للشاهد القرآني",
+      "highlight_color": "rgba(5, 150, 105, 0.12)",
+      "bounds": {
+        "x": 0.03,
+        "y": 0.012,
+        "w": 0.3,
+        "h": 0.055
+      }
+    },
+    {
+      "id": "hs-si12-p024-explain",
+      "type": "explainable_text",
+      "explanation_ref": "exp-si-d03",
+      "indicator_label": "📖 الشرح والمعاني",
+      "highlight_color": "rgba(180, 83, 9, 0.12)",
+      "bounds": {
+        "x": 0.67,
+        "y": 0.012,
+        "w": 0.3,
+        "h": 0.055
+      }
+    },
+    {
+      "id": "hs-si12-p024-scene",
+      "type": "quran_scene",
+      "scene_ref": "scene-si-d03",
+      "indicator_label": "🕌 مشهد تفاعلي",
+      "highlight_color": "rgba(14, 165, 233, 0.12)",
+      "bounds": {
+        "x": 0.35,
+        "y": 0.012,
+        "w": 0.29,
+        "h": 0.055
+      }
+    },
+    {
+      "id": "hs-si12-p024-quiz",
+      "type": "assessment",
+      "assessment_ref": "quiz-sirah-si-u1",
+      "indicator_label": "✍️ تقويم الوحدة",
+      "highlight_color": "rgba(16, 185, 129, 0.12)",
+      "bounds": {
+        "x": 0.03,
+        "y": 0.915,
+        "w": 0.3,
+        "h": 0.055
+      }
+    }
+  ],
+  "si12-p025": [
+    {
+      "id": "hs-si12-p025-recite",
+      "type": "quran_reader",
+      "lesson_ref": "si-d03",
+      "indicator_label": "🎧 استمع للشاهد القرآني",
+      "highlight_color": "rgba(5, 150, 105, 0.12)",
+      "bounds": {
+        "x": 0.03,
+        "y": 0.012,
+        "w": 0.3,
+        "h": 0.055
+      }
+    },
+    {
+      "id": "hs-si12-p025-explain",
+      "type": "explainable_text",
+      "explanation_ref": "exp-si-d03",
+      "indicator_label": "📖 الشرح والمعاني",
+      "highlight_color": "rgba(180, 83, 9, 0.12)",
+      "bounds": {
+        "x": 0.67,
+        "y": 0.012,
+        "w": 0.3,
+        "h": 0.055
+      }
+    },
+    {
+      "id": "hs-si12-p025-scene",
+      "type": "quran_scene",
+      "scene_ref": "scene-si-d03",
+      "indicator_label": "🕌 مشهد تفاعلي",
+      "highlight_color": "rgba(14, 165, 233, 0.12)",
+      "bounds": {
+        "x": 0.35,
+        "y": 0.012,
+        "w": 0.29,
+        "h": 0.055
+      }
+    },
+    {
+      "id": "hs-si12-p025-quiz",
+      "type": "assessment",
+      "assessment_ref": "quiz-sirah-si-u1",
+      "indicator_label": "✍️ تقويم الوحدة",
+      "highlight_color": "rgba(16, 185, 129, 0.12)",
+      "bounds": {
+        "x": 0.03,
+        "y": 0.915,
+        "w": 0.3,
+        "h": 0.055
+      }
+    }
+  ],
+  "si12-p026": [
+    {
+      "id": "hs-si12-p026-recite",
+      "type": "quran_reader",
+      "lesson_ref": "si-d03",
+      "indicator_label": "🎧 استمع للشاهد القرآني",
+      "highlight_color": "rgba(5, 150, 105, 0.12)",
+      "bounds": {
+        "x": 0.03,
+        "y": 0.012,
+        "w": 0.3,
+        "h": 0.055
+      }
+    },
+    {
+      "id": "hs-si12-p026-explain",
+      "type": "explainable_text",
+      "explanation_ref": "exp-si-d03",
+      "indicator_label": "📖 الشرح والمعاني",
+      "highlight_color": "rgba(180, 83, 9, 0.12)",
+      "bounds": {
+        "x": 0.67,
+        "y": 0.012,
+        "w": 0.3,
+        "h": 0.055
+      }
+    },
+    {
+      "id": "hs-si12-p026-scene",
+      "type": "quran_scene",
+      "scene_ref": "scene-si-d03",
+      "indicator_label": "🕌 مشهد تفاعلي",
+      "highlight_color": "rgba(14, 165, 233, 0.12)",
+      "bounds": {
+        "x": 0.35,
+        "y": 0.012,
+        "w": 0.29,
+        "h": 0.055
+      }
+    },
+    {
+      "id": "hs-si12-p026-quiz",
+      "type": "assessment",
+      "assessment_ref": "quiz-sirah-si-u1",
+      "indicator_label": "✍️ تقويم الوحدة",
+      "highlight_color": "rgba(16, 185, 129, 0.12)",
+      "bounds": {
+        "x": 0.03,
+        "y": 0.915,
+        "w": 0.3,
+        "h": 0.055
+      }
+    }
+  ],
+  "si12-p027": [
+    {
+      "id": "hs-si12-p027-recite",
+      "type": "quran_reader",
+      "lesson_ref": "si-d03",
+      "indicator_label": "🎧 استمع للشاهد القرآني",
+      "highlight_color": "rgba(5, 150, 105, 0.12)",
+      "bounds": {
+        "x": 0.03,
+        "y": 0.012,
+        "w": 0.3,
+        "h": 0.055
+      }
+    },
+    {
+      "id": "hs-si12-p027-explain",
+      "type": "explainable_text",
+      "explanation_ref": "exp-si-d03",
+      "indicator_label": "📖 الشرح والمعاني",
+      "highlight_color": "rgba(180, 83, 9, 0.12)",
+      "bounds": {
+        "x": 0.67,
+        "y": 0.012,
+        "w": 0.3,
+        "h": 0.055
+      }
+    },
+    {
+      "id": "hs-si12-p027-scene",
+      "type": "quran_scene",
+      "scene_ref": "scene-si-d03",
+      "indicator_label": "🕌 مشهد تفاعلي",
+      "highlight_color": "rgba(14, 165, 233, 0.12)",
+      "bounds": {
+        "x": 0.35,
+        "y": 0.012,
+        "w": 0.29,
+        "h": 0.055
+      }
+    },
+    {
+      "id": "hs-si12-p027-quiz",
+      "type": "assessment",
+      "assessment_ref": "quiz-sirah-si-u1",
+      "indicator_label": "✍️ تقويم الوحدة",
+      "highlight_color": "rgba(16, 185, 129, 0.12)",
+      "bounds": {
+        "x": 0.03,
+        "y": 0.915,
+        "w": 0.3,
+        "h": 0.055
+      }
+    }
+  ],
+  "si12-p028": [
+    {
+      "id": "hs-si12-p028-recite",
+      "type": "quran_reader",
+      "lesson_ref": "si-d03",
+      "indicator_label": "🎧 استمع للشاهد القرآني",
+      "highlight_color": "rgba(5, 150, 105, 0.12)",
+      "bounds": {
+        "x": 0.03,
+        "y": 0.012,
+        "w": 0.3,
+        "h": 0.055
+      }
+    },
+    {
+      "id": "hs-si12-p028-explain",
+      "type": "explainable_text",
+      "explanation_ref": "exp-si-d03",
+      "indicator_label": "📖 الشرح والمعاني",
+      "highlight_color": "rgba(180, 83, 9, 0.12)",
+      "bounds": {
+        "x": 0.67,
+        "y": 0.012,
+        "w": 0.3,
+        "h": 0.055
+      }
+    },
+    {
+      "id": "hs-si12-p028-scene",
+      "type": "quran_scene",
+      "scene_ref": "scene-si-d03",
+      "indicator_label": "🕌 مشهد تفاعلي",
+      "highlight_color": "rgba(14, 165, 233, 0.12)",
+      "bounds": {
+        "x": 0.35,
+        "y": 0.012,
+        "w": 0.29,
+        "h": 0.055
+      }
+    },
+    {
+      "id": "hs-si12-p028-quiz",
+      "type": "assessment",
+      "assessment_ref": "quiz-sirah-si-u1",
+      "indicator_label": "✍️ تقويم الوحدة",
+      "highlight_color": "rgba(16, 185, 129, 0.12)",
+      "bounds": {
+        "x": 0.03,
+        "y": 0.915,
+        "w": 0.3,
+        "h": 0.055
+      }
+    }
+  ],
+  "si12-p029": [
+    {
+      "id": "hs-si12-p029-recite",
+      "type": "quran_reader",
+      "lesson_ref": "si-d03",
+      "indicator_label": "🎧 استمع للشاهد القرآني",
+      "highlight_color": "rgba(5, 150, 105, 0.12)",
+      "bounds": {
+        "x": 0.03,
+        "y": 0.012,
+        "w": 0.3,
+        "h": 0.055
+      }
+    },
+    {
+      "id": "hs-si12-p029-explain",
+      "type": "explainable_text",
+      "explanation_ref": "exp-si-d03",
+      "indicator_label": "📖 الشرح والمعاني",
+      "highlight_color": "rgba(180, 83, 9, 0.12)",
+      "bounds": {
+        "x": 0.67,
+        "y": 0.012,
+        "w": 0.3,
+        "h": 0.055
+      }
+    },
+    {
+      "id": "hs-si12-p029-scene",
+      "type": "quran_scene",
+      "scene_ref": "scene-si-d03",
+      "indicator_label": "🕌 مشهد تفاعلي",
+      "highlight_color": "rgba(14, 165, 233, 0.12)",
+      "bounds": {
+        "x": 0.35,
+        "y": 0.012,
+        "w": 0.29,
+        "h": 0.055
+      }
+    },
+    {
+      "id": "hs-si12-p029-quiz",
+      "type": "assessment",
+      "assessment_ref": "quiz-sirah-si-u1",
+      "indicator_label": "✍️ تقويم الوحدة",
+      "highlight_color": "rgba(16, 185, 129, 0.12)",
+      "bounds": {
+        "x": 0.03,
+        "y": 0.915,
+        "w": 0.3,
+        "h": 0.055
+      }
+    }
+  ],
+  "si12-p030": [
+    {
+      "id": "hs-si12-p030-recite",
+      "type": "quran_reader",
+      "lesson_ref": "si-d03",
+      "indicator_label": "🎧 استمع للشاهد القرآني",
+      "highlight_color": "rgba(5, 150, 105, 0.12)",
+      "bounds": {
+        "x": 0.03,
+        "y": 0.012,
+        "w": 0.3,
+        "h": 0.055
+      }
+    },
+    {
+      "id": "hs-si12-p030-explain",
+      "type": "explainable_text",
+      "explanation_ref": "exp-si-d03",
+      "indicator_label": "📖 الشرح والمعاني",
+      "highlight_color": "rgba(180, 83, 9, 0.12)",
+      "bounds": {
+        "x": 0.67,
+        "y": 0.012,
+        "w": 0.3,
+        "h": 0.055
+      }
+    },
+    {
+      "id": "hs-si12-p030-scene",
+      "type": "quran_scene",
+      "scene_ref": "scene-si-d03",
+      "indicator_label": "🕌 مشهد تفاعلي",
+      "highlight_color": "rgba(14, 165, 233, 0.12)",
+      "bounds": {
+        "x": 0.35,
+        "y": 0.012,
+        "w": 0.29,
+        "h": 0.055
+      }
+    },
+    {
+      "id": "hs-si12-p030-quiz",
+      "type": "assessment",
+      "assessment_ref": "quiz-sirah-si-u1",
+      "indicator_label": "✍️ تقويم الوحدة",
+      "highlight_color": "rgba(16, 185, 129, 0.12)",
+      "bounds": {
+        "x": 0.03,
+        "y": 0.915,
+        "w": 0.3,
+        "h": 0.055
+      }
+    }
+  ],
+  "si12-p031": [
+    {
+      "id": "hs-si12-p031-recite",
+      "type": "quran_reader",
+      "lesson_ref": "si-d03",
+      "indicator_label": "🎧 استمع للشاهد القرآني",
+      "highlight_color": "rgba(5, 150, 105, 0.12)",
+      "bounds": {
+        "x": 0.03,
+        "y": 0.012,
+        "w": 0.3,
+        "h": 0.055
+      }
+    },
+    {
+      "id": "hs-si12-p031-explain",
+      "type": "explainable_text",
+      "explanation_ref": "exp-si-d03",
+      "indicator_label": "📖 الشرح والمعاني",
+      "highlight_color": "rgba(180, 83, 9, 0.12)",
+      "bounds": {
+        "x": 0.67,
+        "y": 0.012,
+        "w": 0.3,
+        "h": 0.055
+      }
+    },
+    {
+      "id": "hs-si12-p031-scene",
+      "type": "quran_scene",
+      "scene_ref": "scene-si-d03",
+      "indicator_label": "🕌 مشهد تفاعلي",
+      "highlight_color": "rgba(14, 165, 233, 0.12)",
+      "bounds": {
+        "x": 0.35,
+        "y": 0.012,
+        "w": 0.29,
+        "h": 0.055
+      }
+    },
+    {
+      "id": "hs-si12-p031-quiz",
+      "type": "assessment",
+      "assessment_ref": "quiz-sirah-si-u1",
+      "indicator_label": "✍️ تقويم الوحدة",
+      "highlight_color": "rgba(16, 185, 129, 0.12)",
+      "bounds": {
+        "x": 0.03,
+        "y": 0.915,
+        "w": 0.3,
+        "h": 0.055
+      }
+    }
+  ],
+  "si12-p032": [
+    {
+      "id": "hs-si12-p032-recite",
+      "type": "quran_reader",
+      "lesson_ref": "si-d03",
+      "indicator_label": "🎧 استمع للشاهد القرآني",
+      "highlight_color": "rgba(5, 150, 105, 0.12)",
+      "bounds": {
+        "x": 0.03,
+        "y": 0.012,
+        "w": 0.3,
+        "h": 0.055
+      }
+    },
+    {
+      "id": "hs-si12-p032-explain",
+      "type": "explainable_text",
+      "explanation_ref": "exp-si-d03",
+      "indicator_label": "📖 الشرح والمعاني",
+      "highlight_color": "rgba(180, 83, 9, 0.12)",
+      "bounds": {
+        "x": 0.67,
+        "y": 0.012,
+        "w": 0.3,
+        "h": 0.055
+      }
+    },
+    {
+      "id": "hs-si12-p032-scene",
+      "type": "quran_scene",
+      "scene_ref": "scene-si-d03",
+      "indicator_label": "🕌 مشهد تفاعلي",
+      "highlight_color": "rgba(14, 165, 233, 0.12)",
+      "bounds": {
+        "x": 0.35,
+        "y": 0.012,
+        "w": 0.29,
+        "h": 0.055
+      }
+    },
+    {
+      "id": "hs-si12-p032-quiz",
+      "type": "assessment",
+      "assessment_ref": "quiz-sirah-si-u1",
+      "indicator_label": "✍️ تقويم الوحدة",
+      "highlight_color": "rgba(16, 185, 129, 0.12)",
+      "bounds": {
+        "x": 0.03,
+        "y": 0.915,
+        "w": 0.3,
+        "h": 0.055
+      }
+    }
+  ],
+  "si12-p033": [
+    {
+      "id": "hs-si12-p033-recite",
+      "type": "quran_reader",
+      "lesson_ref": "si-d03",
+      "indicator_label": "🎧 استمع للشاهد القرآني",
+      "highlight_color": "rgba(5, 150, 105, 0.12)",
+      "bounds": {
+        "x": 0.03,
+        "y": 0.012,
+        "w": 0.3,
+        "h": 0.055
+      }
+    },
+    {
+      "id": "hs-si12-p033-explain",
+      "type": "explainable_text",
+      "explanation_ref": "exp-si-d03",
+      "indicator_label": "📖 الشرح والمعاني",
+      "highlight_color": "rgba(180, 83, 9, 0.12)",
+      "bounds": {
+        "x": 0.67,
+        "y": 0.012,
+        "w": 0.3,
+        "h": 0.055
+      }
+    },
+    {
+      "id": "hs-si12-p033-scene",
+      "type": "quran_scene",
+      "scene_ref": "scene-si-d03",
+      "indicator_label": "🕌 مشهد تفاعلي",
+      "highlight_color": "rgba(14, 165, 233, 0.12)",
+      "bounds": {
+        "x": 0.35,
+        "y": 0.012,
+        "w": 0.29,
+        "h": 0.055
+      }
+    },
+    {
+      "id": "hs-si12-p033-quiz",
+      "type": "assessment",
+      "assessment_ref": "quiz-sirah-si-u1",
+      "indicator_label": "✍️ تقويم الوحدة",
+      "highlight_color": "rgba(16, 185, 129, 0.12)",
+      "bounds": {
+        "x": 0.03,
+        "y": 0.915,
+        "w": 0.3,
+        "h": 0.055
+      }
+    }
+  ],
+  "si12-p034": [
+    {
+      "id": "hs-si12-p034-recite",
+      "type": "quran_reader",
+      "lesson_ref": "si-d04",
+      "indicator_label": "🎧 استمع للشاهد القرآني",
+      "highlight_color": "rgba(5, 150, 105, 0.12)",
+      "bounds": {
+        "x": 0.03,
+        "y": 0.012,
+        "w": 0.3,
+        "h": 0.055
+      }
+    },
+    {
+      "id": "hs-si12-p034-explain",
+      "type": "explainable_text",
+      "explanation_ref": "exp-si-d04",
+      "indicator_label": "📖 الشرح والمعاني",
+      "highlight_color": "rgba(180, 83, 9, 0.12)",
+      "bounds": {
+        "x": 0.67,
+        "y": 0.012,
+        "w": 0.3,
+        "h": 0.055
+      }
+    },
+    {
+      "id": "hs-si12-p034-scene",
+      "type": "quran_scene",
+      "scene_ref": "scene-si-d04",
+      "indicator_label": "🕌 مشهد تفاعلي",
+      "highlight_color": "rgba(14, 165, 233, 0.12)",
+      "bounds": {
+        "x": 0.35,
+        "y": 0.012,
+        "w": 0.29,
+        "h": 0.055
+      }
+    },
+    {
+      "id": "hs-si12-p034-quiz",
+      "type": "assessment",
+      "assessment_ref": "quiz-sirah-si-u1",
+      "indicator_label": "✍️ تقويم الوحدة",
+      "highlight_color": "rgba(16, 185, 129, 0.12)",
+      "bounds": {
+        "x": 0.03,
+        "y": 0.915,
+        "w": 0.3,
+        "h": 0.055
+      }
+    }
+  ],
+  "si12-p035": [
+    {
+      "id": "hs-si12-p035-recite",
+      "type": "quran_reader",
+      "lesson_ref": "si-d04",
+      "indicator_label": "🎧 استمع للشاهد القرآني",
+      "highlight_color": "rgba(5, 150, 105, 0.12)",
+      "bounds": {
+        "x": 0.03,
+        "y": 0.012,
+        "w": 0.3,
+        "h": 0.055
+      }
+    },
+    {
+      "id": "hs-si12-p035-explain",
+      "type": "explainable_text",
+      "explanation_ref": "exp-si-d04",
+      "indicator_label": "📖 الشرح والمعاني",
+      "highlight_color": "rgba(180, 83, 9, 0.12)",
+      "bounds": {
+        "x": 0.67,
+        "y": 0.012,
+        "w": 0.3,
+        "h": 0.055
+      }
+    },
+    {
+      "id": "hs-si12-p035-scene",
+      "type": "quran_scene",
+      "scene_ref": "scene-si-d04",
+      "indicator_label": "🕌 مشهد تفاعلي",
+      "highlight_color": "rgba(14, 165, 233, 0.12)",
+      "bounds": {
+        "x": 0.35,
+        "y": 0.012,
+        "w": 0.29,
+        "h": 0.055
+      }
+    },
+    {
+      "id": "hs-si12-p035-quiz",
+      "type": "assessment",
+      "assessment_ref": "quiz-sirah-si-u1",
+      "indicator_label": "✍️ تقويم الوحدة",
+      "highlight_color": "rgba(16, 185, 129, 0.12)",
+      "bounds": {
+        "x": 0.03,
+        "y": 0.915,
+        "w": 0.3,
+        "h": 0.055
+      }
+    }
+  ],
+  "si12-p036": [
+    {
+      "id": "hs-si12-p036-recite",
+      "type": "quran_reader",
+      "lesson_ref": "si-d04",
+      "indicator_label": "🎧 استمع للشاهد القرآني",
+      "highlight_color": "rgba(5, 150, 105, 0.12)",
+      "bounds": {
+        "x": 0.03,
+        "y": 0.012,
+        "w": 0.3,
+        "h": 0.055
+      }
+    },
+    {
+      "id": "hs-si12-p036-explain",
+      "type": "explainable_text",
+      "explanation_ref": "exp-si-d04",
+      "indicator_label": "📖 الشرح والمعاني",
+      "highlight_color": "rgba(180, 83, 9, 0.12)",
+      "bounds": {
+        "x": 0.67,
+        "y": 0.012,
+        "w": 0.3,
+        "h": 0.055
+      }
+    },
+    {
+      "id": "hs-si12-p036-scene",
+      "type": "quran_scene",
+      "scene_ref": "scene-si-d04",
+      "indicator_label": "🕌 مشهد تفاعلي",
+      "highlight_color": "rgba(14, 165, 233, 0.12)",
+      "bounds": {
+        "x": 0.35,
+        "y": 0.012,
+        "w": 0.29,
+        "h": 0.055
+      }
+    },
+    {
+      "id": "hs-si12-p036-quiz",
+      "type": "assessment",
+      "assessment_ref": "quiz-sirah-si-u1",
+      "indicator_label": "✍️ تقويم الوحدة",
+      "highlight_color": "rgba(16, 185, 129, 0.12)",
+      "bounds": {
+        "x": 0.03,
+        "y": 0.915,
+        "w": 0.3,
+        "h": 0.055
+      }
+    }
+  ],
+  "si12-p037": [
+    {
+      "id": "hs-si12-p037-recite",
+      "type": "quran_reader",
+      "lesson_ref": "si-d04",
+      "indicator_label": "🎧 استمع للشاهد القرآني",
+      "highlight_color": "rgba(5, 150, 105, 0.12)",
+      "bounds": {
+        "x": 0.03,
+        "y": 0.012,
+        "w": 0.3,
+        "h": 0.055
+      }
+    },
+    {
+      "id": "hs-si12-p037-explain",
+      "type": "explainable_text",
+      "explanation_ref": "exp-si-d04",
+      "indicator_label": "📖 الشرح والمعاني",
+      "highlight_color": "rgba(180, 83, 9, 0.12)",
+      "bounds": {
+        "x": 0.67,
+        "y": 0.012,
+        "w": 0.3,
+        "h": 0.055
+      }
+    },
+    {
+      "id": "hs-si12-p037-scene",
+      "type": "quran_scene",
+      "scene_ref": "scene-si-d04",
+      "indicator_label": "🕌 مشهد تفاعلي",
+      "highlight_color": "rgba(14, 165, 233, 0.12)",
+      "bounds": {
+        "x": 0.35,
+        "y": 0.012,
+        "w": 0.29,
+        "h": 0.055
+      }
+    },
+    {
+      "id": "hs-si12-p037-quiz",
+      "type": "assessment",
+      "assessment_ref": "quiz-sirah-si-u1",
+      "indicator_label": "✍️ تقويم الوحدة",
+      "highlight_color": "rgba(16, 185, 129, 0.12)",
+      "bounds": {
+        "x": 0.03,
+        "y": 0.915,
+        "w": 0.3,
+        "h": 0.055
+      }
+    }
+  ],
+  "si12-p038": [
+    {
+      "id": "hs-si12-p038-recite",
+      "type": "quran_reader",
+      "lesson_ref": "si-d04",
+      "indicator_label": "🎧 استمع للشاهد القرآني",
+      "highlight_color": "rgba(5, 150, 105, 0.12)",
+      "bounds": {
+        "x": 0.03,
+        "y": 0.012,
+        "w": 0.3,
+        "h": 0.055
+      }
+    },
+    {
+      "id": "hs-si12-p038-explain",
+      "type": "explainable_text",
+      "explanation_ref": "exp-si-d04",
+      "indicator_label": "📖 الشرح والمعاني",
+      "highlight_color": "rgba(180, 83, 9, 0.12)",
+      "bounds": {
+        "x": 0.67,
+        "y": 0.012,
+        "w": 0.3,
+        "h": 0.055
+      }
+    },
+    {
+      "id": "hs-si12-p038-scene",
+      "type": "quran_scene",
+      "scene_ref": "scene-si-d04",
+      "indicator_label": "🕌 مشهد تفاعلي",
+      "highlight_color": "rgba(14, 165, 233, 0.12)",
+      "bounds": {
+        "x": 0.35,
+        "y": 0.012,
+        "w": 0.29,
+        "h": 0.055
+      }
+    },
+    {
+      "id": "hs-si12-p038-quiz",
+      "type": "assessment",
+      "assessment_ref": "quiz-sirah-si-u1",
+      "indicator_label": "✍️ تقويم الوحدة",
+      "highlight_color": "rgba(16, 185, 129, 0.12)",
+      "bounds": {
+        "x": 0.03,
+        "y": 0.915,
+        "w": 0.3,
+        "h": 0.055
+      }
+    }
+  ],
+  "si12-p039": [
+    {
+      "id": "hs-si12-p039-recite",
+      "type": "quran_reader",
+      "lesson_ref": "si-d04",
+      "indicator_label": "🎧 استمع للشاهد القرآني",
+      "highlight_color": "rgba(5, 150, 105, 0.12)",
+      "bounds": {
+        "x": 0.03,
+        "y": 0.012,
+        "w": 0.3,
+        "h": 0.055
+      }
+    },
+    {
+      "id": "hs-si12-p039-explain",
+      "type": "explainable_text",
+      "explanation_ref": "exp-si-d04",
+      "indicator_label": "📖 الشرح والمعاني",
+      "highlight_color": "rgba(180, 83, 9, 0.12)",
+      "bounds": {
+        "x": 0.67,
+        "y": 0.012,
+        "w": 0.3,
+        "h": 0.055
+      }
+    },
+    {
+      "id": "hs-si12-p039-scene",
+      "type": "quran_scene",
+      "scene_ref": "scene-si-d04",
+      "indicator_label": "🕌 مشهد تفاعلي",
+      "highlight_color": "rgba(14, 165, 233, 0.12)",
+      "bounds": {
+        "x": 0.35,
+        "y": 0.012,
+        "w": 0.29,
+        "h": 0.055
+      }
+    },
+    {
+      "id": "hs-si12-p039-quiz",
+      "type": "assessment",
+      "assessment_ref": "quiz-sirah-si-u1",
+      "indicator_label": "✍️ تقويم الوحدة",
+      "highlight_color": "rgba(16, 185, 129, 0.12)",
+      "bounds": {
+        "x": 0.03,
+        "y": 0.915,
+        "w": 0.3,
+        "h": 0.055
+      }
+    }
+  ],
+  "si12-p040": [
+    {
+      "id": "hs-si12-p040-recite",
+      "type": "quran_reader",
+      "lesson_ref": "si-d04",
+      "indicator_label": "🎧 استمع للشاهد القرآني",
+      "highlight_color": "rgba(5, 150, 105, 0.12)",
+      "bounds": {
+        "x": 0.03,
+        "y": 0.012,
+        "w": 0.3,
+        "h": 0.055
+      }
+    },
+    {
+      "id": "hs-si12-p040-explain",
+      "type": "explainable_text",
+      "explanation_ref": "exp-si-d04",
+      "indicator_label": "📖 الشرح والمعاني",
+      "highlight_color": "rgba(180, 83, 9, 0.12)",
+      "bounds": {
+        "x": 0.67,
+        "y": 0.012,
+        "w": 0.3,
+        "h": 0.055
+      }
+    },
+    {
+      "id": "hs-si12-p040-scene",
+      "type": "quran_scene",
+      "scene_ref": "scene-si-d04",
+      "indicator_label": "🕌 مشهد تفاعلي",
+      "highlight_color": "rgba(14, 165, 233, 0.12)",
+      "bounds": {
+        "x": 0.35,
+        "y": 0.012,
+        "w": 0.29,
+        "h": 0.055
+      }
+    },
+    {
+      "id": "hs-si12-p040-quiz",
+      "type": "assessment",
+      "assessment_ref": "quiz-sirah-si-u1",
+      "indicator_label": "✍️ تقويم الوحدة",
+      "highlight_color": "rgba(16, 185, 129, 0.12)",
+      "bounds": {
+        "x": 0.03,
+        "y": 0.915,
+        "w": 0.3,
+        "h": 0.055
+      }
+    }
+  ],
+  "si12-p041": [
+    {
+      "id": "hs-si12-p041-recite",
+      "type": "quran_reader",
+      "lesson_ref": "si-d04",
+      "indicator_label": "🎧 استمع للشاهد القرآني",
+      "highlight_color": "rgba(5, 150, 105, 0.12)",
+      "bounds": {
+        "x": 0.03,
+        "y": 0.012,
+        "w": 0.3,
+        "h": 0.055
+      }
+    },
+    {
+      "id": "hs-si12-p041-explain",
+      "type": "explainable_text",
+      "explanation_ref": "exp-si-d04",
+      "indicator_label": "📖 الشرح والمعاني",
+      "highlight_color": "rgba(180, 83, 9, 0.12)",
+      "bounds": {
+        "x": 0.67,
+        "y": 0.012,
+        "w": 0.3,
+        "h": 0.055
+      }
+    },
+    {
+      "id": "hs-si12-p041-scene",
+      "type": "quran_scene",
+      "scene_ref": "scene-si-d04",
+      "indicator_label": "🕌 مشهد تفاعلي",
+      "highlight_color": "rgba(14, 165, 233, 0.12)",
+      "bounds": {
+        "x": 0.35,
+        "y": 0.012,
+        "w": 0.29,
+        "h": 0.055
+      }
+    },
+    {
+      "id": "hs-si12-p041-quiz",
+      "type": "assessment",
+      "assessment_ref": "quiz-sirah-si-u1",
+      "indicator_label": "✍️ تقويم الوحدة",
+      "highlight_color": "rgba(16, 185, 129, 0.12)",
+      "bounds": {
+        "x": 0.03,
+        "y": 0.915,
+        "w": 0.3,
+        "h": 0.055
+      }
+    }
+  ],
+  "si12-p042": [
+    {
+      "id": "hs-si12-p042-recite",
+      "type": "quran_reader",
+      "lesson_ref": "si-d04",
+      "indicator_label": "🎧 استمع للشاهد القرآني",
+      "highlight_color": "rgba(5, 150, 105, 0.12)",
+      "bounds": {
+        "x": 0.03,
+        "y": 0.012,
+        "w": 0.3,
+        "h": 0.055
+      }
+    },
+    {
+      "id": "hs-si12-p042-explain",
+      "type": "explainable_text",
+      "explanation_ref": "exp-si-d04",
+      "indicator_label": "📖 الشرح والمعاني",
+      "highlight_color": "rgba(180, 83, 9, 0.12)",
+      "bounds": {
+        "x": 0.67,
+        "y": 0.012,
+        "w": 0.3,
+        "h": 0.055
+      }
+    },
+    {
+      "id": "hs-si12-p042-scene",
+      "type": "quran_scene",
+      "scene_ref": "scene-si-d04",
+      "indicator_label": "🕌 مشهد تفاعلي",
+      "highlight_color": "rgba(14, 165, 233, 0.12)",
+      "bounds": {
+        "x": 0.35,
+        "y": 0.012,
+        "w": 0.29,
+        "h": 0.055
+      }
+    },
+    {
+      "id": "hs-si12-p042-quiz",
+      "type": "assessment",
+      "assessment_ref": "quiz-sirah-si-u1",
+      "indicator_label": "✍️ تقويم الوحدة",
+      "highlight_color": "rgba(16, 185, 129, 0.12)",
+      "bounds": {
+        "x": 0.03,
+        "y": 0.915,
+        "w": 0.3,
+        "h": 0.055
+      }
+    }
+  ],
+  "si12-p043": [
+    {
+      "id": "hs-si12-p043-recite",
+      "type": "quran_reader",
+      "lesson_ref": "si-d05",
+      "indicator_label": "🎧 استمع للشاهد القرآني",
+      "highlight_color": "rgba(5, 150, 105, 0.12)",
+      "bounds": {
+        "x": 0.03,
+        "y": 0.012,
+        "w": 0.3,
+        "h": 0.055
+      }
+    },
+    {
+      "id": "hs-si12-p043-explain",
+      "type": "explainable_text",
+      "explanation_ref": "exp-si-d05",
+      "indicator_label": "📖 الشرح والمعاني",
+      "highlight_color": "rgba(180, 83, 9, 0.12)",
+      "bounds": {
+        "x": 0.67,
+        "y": 0.012,
+        "w": 0.3,
+        "h": 0.055
+      }
+    },
+    {
+      "id": "hs-si12-p043-scene",
+      "type": "quran_scene",
+      "scene_ref": "scene-si-d05",
+      "indicator_label": "🕌 مشهد تفاعلي",
+      "highlight_color": "rgba(14, 165, 233, 0.12)",
+      "bounds": {
+        "x": 0.35,
+        "y": 0.012,
+        "w": 0.29,
+        "h": 0.055
+      }
+    },
+    {
+      "id": "hs-si12-p043-quiz",
+      "type": "assessment",
+      "assessment_ref": "quiz-sirah-si-u1",
+      "indicator_label": "✍️ تقويم الوحدة",
+      "highlight_color": "rgba(16, 185, 129, 0.12)",
+      "bounds": {
+        "x": 0.03,
+        "y": 0.915,
+        "w": 0.3,
+        "h": 0.055
+      }
+    }
+  ],
+  "si12-p044": [
+    {
+      "id": "hs-si12-p044-recite",
+      "type": "quran_reader",
+      "lesson_ref": "si-d05",
+      "indicator_label": "🎧 استمع للشاهد القرآني",
+      "highlight_color": "rgba(5, 150, 105, 0.12)",
+      "bounds": {
+        "x": 0.03,
+        "y": 0.012,
+        "w": 0.3,
+        "h": 0.055
+      }
+    },
+    {
+      "id": "hs-si12-p044-explain",
+      "type": "explainable_text",
+      "explanation_ref": "exp-si-d05",
+      "indicator_label": "📖 الشرح والمعاني",
+      "highlight_color": "rgba(180, 83, 9, 0.12)",
+      "bounds": {
+        "x": 0.67,
+        "y": 0.012,
+        "w": 0.3,
+        "h": 0.055
+      }
+    },
+    {
+      "id": "hs-si12-p044-scene",
+      "type": "quran_scene",
+      "scene_ref": "scene-si-d05",
+      "indicator_label": "🕌 مشهد تفاعلي",
+      "highlight_color": "rgba(14, 165, 233, 0.12)",
+      "bounds": {
+        "x": 0.35,
+        "y": 0.012,
+        "w": 0.29,
+        "h": 0.055
+      }
+    },
+    {
+      "id": "hs-si12-p044-quiz",
+      "type": "assessment",
+      "assessment_ref": "quiz-sirah-si-u1",
+      "indicator_label": "✍️ تقويم الوحدة",
+      "highlight_color": "rgba(16, 185, 129, 0.12)",
+      "bounds": {
+        "x": 0.03,
+        "y": 0.915,
+        "w": 0.3,
+        "h": 0.055
+      }
+    }
+  ],
+  "si12-p045": [
+    {
+      "id": "hs-si12-p045-recite",
+      "type": "quran_reader",
+      "lesson_ref": "si-d05",
+      "indicator_label": "🎧 استمع للشاهد القرآني",
+      "highlight_color": "rgba(5, 150, 105, 0.12)",
+      "bounds": {
+        "x": 0.03,
+        "y": 0.012,
+        "w": 0.3,
+        "h": 0.055
+      }
+    },
+    {
+      "id": "hs-si12-p045-explain",
+      "type": "explainable_text",
+      "explanation_ref": "exp-si-d05",
+      "indicator_label": "📖 الشرح والمعاني",
+      "highlight_color": "rgba(180, 83, 9, 0.12)",
+      "bounds": {
+        "x": 0.67,
+        "y": 0.012,
+        "w": 0.3,
+        "h": 0.055
+      }
+    },
+    {
+      "id": "hs-si12-p045-scene",
+      "type": "quran_scene",
+      "scene_ref": "scene-si-d05",
+      "indicator_label": "🕌 مشهد تفاعلي",
+      "highlight_color": "rgba(14, 165, 233, 0.12)",
+      "bounds": {
+        "x": 0.35,
+        "y": 0.012,
+        "w": 0.29,
+        "h": 0.055
+      }
+    },
+    {
+      "id": "hs-si12-p045-quiz",
+      "type": "assessment",
+      "assessment_ref": "quiz-sirah-si-u1",
+      "indicator_label": "✍️ تقويم الوحدة",
+      "highlight_color": "rgba(16, 185, 129, 0.12)",
+      "bounds": {
+        "x": 0.03,
+        "y": 0.915,
+        "w": 0.3,
+        "h": 0.055
+      }
+    }
+  ],
+  "si12-p046": [
+    {
+      "id": "hs-si12-p046-recite",
+      "type": "quran_reader",
+      "lesson_ref": "si-d06",
+      "indicator_label": "🎧 استمع للشاهد القرآني",
+      "highlight_color": "rgba(5, 150, 105, 0.12)",
+      "bounds": {
+        "x": 0.03,
+        "y": 0.012,
+        "w": 0.3,
+        "h": 0.055
+      }
+    },
+    {
+      "id": "hs-si12-p046-explain",
+      "type": "explainable_text",
+      "explanation_ref": "exp-si-d06",
+      "indicator_label": "📖 الشرح والمعاني",
+      "highlight_color": "rgba(180, 83, 9, 0.12)",
+      "bounds": {
+        "x": 0.67,
+        "y": 0.012,
+        "w": 0.3,
+        "h": 0.055
+      }
+    },
+    {
+      "id": "hs-si12-p046-scene",
+      "type": "quran_scene",
+      "scene_ref": "scene-si-d06",
+      "indicator_label": "🕌 مشهد تفاعلي",
+      "highlight_color": "rgba(14, 165, 233, 0.12)",
+      "bounds": {
+        "x": 0.35,
+        "y": 0.012,
+        "w": 0.29,
+        "h": 0.055
+      }
+    },
+    {
+      "id": "hs-si12-p046-quiz",
+      "type": "assessment",
+      "assessment_ref": "quiz-sirah-si-u2",
+      "indicator_label": "✍️ تقويم الوحدة",
+      "highlight_color": "rgba(16, 185, 129, 0.12)",
+      "bounds": {
+        "x": 0.03,
+        "y": 0.915,
+        "w": 0.3,
+        "h": 0.055
+      }
+    }
+  ],
+  "si12-p047": [
+    {
+      "id": "hs-si12-p047-recite",
+      "type": "quran_reader",
+      "lesson_ref": "si-d06",
+      "indicator_label": "🎧 استمع للشاهد القرآني",
+      "highlight_color": "rgba(5, 150, 105, 0.12)",
+      "bounds": {
+        "x": 0.03,
+        "y": 0.012,
+        "w": 0.3,
+        "h": 0.055
+      }
+    },
+    {
+      "id": "hs-si12-p047-explain",
+      "type": "explainable_text",
+      "explanation_ref": "exp-si-d06",
+      "indicator_label": "📖 الشرح والمعاني",
+      "highlight_color": "rgba(180, 83, 9, 0.12)",
+      "bounds": {
+        "x": 0.67,
+        "y": 0.012,
+        "w": 0.3,
+        "h": 0.055
+      }
+    },
+    {
+      "id": "hs-si12-p047-scene",
+      "type": "quran_scene",
+      "scene_ref": "scene-si-d06",
+      "indicator_label": "🕌 مشهد تفاعلي",
+      "highlight_color": "rgba(14, 165, 233, 0.12)",
+      "bounds": {
+        "x": 0.35,
+        "y": 0.012,
+        "w": 0.29,
+        "h": 0.055
+      }
+    },
+    {
+      "id": "hs-si12-p047-quiz",
+      "type": "assessment",
+      "assessment_ref": "quiz-sirah-si-u2",
+      "indicator_label": "✍️ تقويم الوحدة",
+      "highlight_color": "rgba(16, 185, 129, 0.12)",
+      "bounds": {
+        "x": 0.03,
+        "y": 0.915,
+        "w": 0.3,
+        "h": 0.055
+      }
+    }
+  ],
+  "si12-p048": [
+    {
+      "id": "hs-si12-p048-recite",
+      "type": "quran_reader",
+      "lesson_ref": "si-d06",
+      "indicator_label": "🎧 استمع للشاهد القرآني",
+      "highlight_color": "rgba(5, 150, 105, 0.12)",
+      "bounds": {
+        "x": 0.03,
+        "y": 0.012,
+        "w": 0.3,
+        "h": 0.055
+      }
+    },
+    {
+      "id": "hs-si12-p048-explain",
+      "type": "explainable_text",
+      "explanation_ref": "exp-si-d06",
+      "indicator_label": "📖 الشرح والمعاني",
+      "highlight_color": "rgba(180, 83, 9, 0.12)",
+      "bounds": {
+        "x": 0.67,
+        "y": 0.012,
+        "w": 0.3,
+        "h": 0.055
+      }
+    },
+    {
+      "id": "hs-si12-p048-scene",
+      "type": "quran_scene",
+      "scene_ref": "scene-si-d06",
+      "indicator_label": "🕌 مشهد تفاعلي",
+      "highlight_color": "rgba(14, 165, 233, 0.12)",
+      "bounds": {
+        "x": 0.35,
+        "y": 0.012,
+        "w": 0.29,
+        "h": 0.055
+      }
+    },
+    {
+      "id": "hs-si12-p048-quiz",
+      "type": "assessment",
+      "assessment_ref": "quiz-sirah-si-u2",
+      "indicator_label": "✍️ تقويم الوحدة",
+      "highlight_color": "rgba(16, 185, 129, 0.12)",
+      "bounds": {
+        "x": 0.03,
+        "y": 0.915,
+        "w": 0.3,
+        "h": 0.055
+      }
+    }
+  ],
+  "si12-p049": [
+    {
+      "id": "hs-si12-p049-recite",
+      "type": "quran_reader",
+      "lesson_ref": "si-d06",
+      "indicator_label": "🎧 استمع للشاهد القرآني",
+      "highlight_color": "rgba(5, 150, 105, 0.12)",
+      "bounds": {
+        "x": 0.03,
+        "y": 0.012,
+        "w": 0.3,
+        "h": 0.055
+      }
+    },
+    {
+      "id": "hs-si12-p049-explain",
+      "type": "explainable_text",
+      "explanation_ref": "exp-si-d06",
+      "indicator_label": "📖 الشرح والمعاني",
+      "highlight_color": "rgba(180, 83, 9, 0.12)",
+      "bounds": {
+        "x": 0.67,
+        "y": 0.012,
+        "w": 0.3,
+        "h": 0.055
+      }
+    },
+    {
+      "id": "hs-si12-p049-scene",
+      "type": "quran_scene",
+      "scene_ref": "scene-si-d06",
+      "indicator_label": "🕌 مشهد تفاعلي",
+      "highlight_color": "rgba(14, 165, 233, 0.12)",
+      "bounds": {
+        "x": 0.35,
+        "y": 0.012,
+        "w": 0.29,
+        "h": 0.055
+      }
+    },
+    {
+      "id": "hs-si12-p049-quiz",
+      "type": "assessment",
+      "assessment_ref": "quiz-sirah-si-u2",
+      "indicator_label": "✍️ تقويم الوحدة",
+      "highlight_color": "rgba(16, 185, 129, 0.12)",
+      "bounds": {
+        "x": 0.03,
+        "y": 0.915,
+        "w": 0.3,
+        "h": 0.055
+      }
+    }
+  ],
+  "si12-p050": [
+    {
+      "id": "hs-si12-p050-recite",
+      "type": "quran_reader",
+      "lesson_ref": "si-d06",
+      "indicator_label": "🎧 استمع للشاهد القرآني",
+      "highlight_color": "rgba(5, 150, 105, 0.12)",
+      "bounds": {
+        "x": 0.03,
+        "y": 0.012,
+        "w": 0.3,
+        "h": 0.055
+      }
+    },
+    {
+      "id": "hs-si12-p050-explain",
+      "type": "explainable_text",
+      "explanation_ref": "exp-si-d06",
+      "indicator_label": "📖 الشرح والمعاني",
+      "highlight_color": "rgba(180, 83, 9, 0.12)",
+      "bounds": {
+        "x": 0.67,
+        "y": 0.012,
+        "w": 0.3,
+        "h": 0.055
+      }
+    },
+    {
+      "id": "hs-si12-p050-scene",
+      "type": "quran_scene",
+      "scene_ref": "scene-si-d06",
+      "indicator_label": "🕌 مشهد تفاعلي",
+      "highlight_color": "rgba(14, 165, 233, 0.12)",
+      "bounds": {
+        "x": 0.35,
+        "y": 0.012,
+        "w": 0.29,
+        "h": 0.055
+      }
+    },
+    {
+      "id": "hs-si12-p050-quiz",
+      "type": "assessment",
+      "assessment_ref": "quiz-sirah-si-u2",
+      "indicator_label": "✍️ تقويم الوحدة",
+      "highlight_color": "rgba(16, 185, 129, 0.12)",
+      "bounds": {
+        "x": 0.03,
+        "y": 0.915,
+        "w": 0.3,
+        "h": 0.055
+      }
+    }
+  ],
+  "si12-p051": [
+    {
+      "id": "hs-si12-p051-recite",
+      "type": "quran_reader",
+      "lesson_ref": "si-d06",
+      "indicator_label": "🎧 استمع للشاهد القرآني",
+      "highlight_color": "rgba(5, 150, 105, 0.12)",
+      "bounds": {
+        "x": 0.03,
+        "y": 0.012,
+        "w": 0.3,
+        "h": 0.055
+      }
+    },
+    {
+      "id": "hs-si12-p051-explain",
+      "type": "explainable_text",
+      "explanation_ref": "exp-si-d06",
+      "indicator_label": "📖 الشرح والمعاني",
+      "highlight_color": "rgba(180, 83, 9, 0.12)",
+      "bounds": {
+        "x": 0.67,
+        "y": 0.012,
+        "w": 0.3,
+        "h": 0.055
+      }
+    },
+    {
+      "id": "hs-si12-p051-scene",
+      "type": "quran_scene",
+      "scene_ref": "scene-si-d06",
+      "indicator_label": "🕌 مشهد تفاعلي",
+      "highlight_color": "rgba(14, 165, 233, 0.12)",
+      "bounds": {
+        "x": 0.35,
+        "y": 0.012,
+        "w": 0.29,
+        "h": 0.055
+      }
+    },
+    {
+      "id": "hs-si12-p051-quiz",
+      "type": "assessment",
+      "assessment_ref": "quiz-sirah-si-u2",
+      "indicator_label": "✍️ تقويم الوحدة",
+      "highlight_color": "rgba(16, 185, 129, 0.12)",
+      "bounds": {
+        "x": 0.03,
+        "y": 0.915,
+        "w": 0.3,
+        "h": 0.055
+      }
+    }
+  ],
+  "si12-p052": [
+    {
+      "id": "hs-si12-p052-recite",
+      "type": "quran_reader",
+      "lesson_ref": "si-d07",
+      "indicator_label": "🎧 استمع للشاهد القرآني",
+      "highlight_color": "rgba(5, 150, 105, 0.12)",
+      "bounds": {
+        "x": 0.03,
+        "y": 0.012,
+        "w": 0.3,
+        "h": 0.055
+      }
+    },
+    {
+      "id": "hs-si12-p052-explain",
+      "type": "explainable_text",
+      "explanation_ref": "exp-si-d07",
+      "indicator_label": "📖 الشرح والمعاني",
+      "highlight_color": "rgba(180, 83, 9, 0.12)",
+      "bounds": {
+        "x": 0.67,
+        "y": 0.012,
+        "w": 0.3,
+        "h": 0.055
+      }
+    },
+    {
+      "id": "hs-si12-p052-scene",
+      "type": "quran_scene",
+      "scene_ref": "scene-si-d07",
+      "indicator_label": "🕌 مشهد تفاعلي",
+      "highlight_color": "rgba(14, 165, 233, 0.12)",
+      "bounds": {
+        "x": 0.35,
+        "y": 0.012,
+        "w": 0.29,
+        "h": 0.055
+      }
+    },
+    {
+      "id": "hs-si12-p052-quiz",
+      "type": "assessment",
+      "assessment_ref": "quiz-sirah-si-u2",
+      "indicator_label": "✍️ تقويم الوحدة",
+      "highlight_color": "rgba(16, 185, 129, 0.12)",
+      "bounds": {
+        "x": 0.03,
+        "y": 0.915,
+        "w": 0.3,
+        "h": 0.055
+      }
+    }
+  ],
+  "si12-p053": [
+    {
+      "id": "hs-si12-p053-recite",
+      "type": "quran_reader",
+      "lesson_ref": "si-d07",
+      "indicator_label": "🎧 استمع للشاهد القرآني",
+      "highlight_color": "rgba(5, 150, 105, 0.12)",
+      "bounds": {
+        "x": 0.03,
+        "y": 0.012,
+        "w": 0.3,
+        "h": 0.055
+      }
+    },
+    {
+      "id": "hs-si12-p053-explain",
+      "type": "explainable_text",
+      "explanation_ref": "exp-si-d07",
+      "indicator_label": "📖 الشرح والمعاني",
+      "highlight_color": "rgba(180, 83, 9, 0.12)",
+      "bounds": {
+        "x": 0.67,
+        "y": 0.012,
+        "w": 0.3,
+        "h": 0.055
+      }
+    },
+    {
+      "id": "hs-si12-p053-scene",
+      "type": "quran_scene",
+      "scene_ref": "scene-si-d07",
+      "indicator_label": "🕌 مشهد تفاعلي",
+      "highlight_color": "rgba(14, 165, 233, 0.12)",
+      "bounds": {
+        "x": 0.35,
+        "y": 0.012,
+        "w": 0.29,
+        "h": 0.055
+      }
+    },
+    {
+      "id": "hs-si12-p053-quiz",
+      "type": "assessment",
+      "assessment_ref": "quiz-sirah-si-u2",
+      "indicator_label": "✍️ تقويم الوحدة",
+      "highlight_color": "rgba(16, 185, 129, 0.12)",
+      "bounds": {
+        "x": 0.03,
+        "y": 0.915,
+        "w": 0.3,
+        "h": 0.055
+      }
+    }
+  ],
+  "si12-p054": [
+    {
+      "id": "hs-si12-p054-recite",
+      "type": "quran_reader",
+      "lesson_ref": "si-d07",
+      "indicator_label": "🎧 استمع للشاهد القرآني",
+      "highlight_color": "rgba(5, 150, 105, 0.12)",
+      "bounds": {
+        "x": 0.03,
+        "y": 0.012,
+        "w": 0.3,
+        "h": 0.055
+      }
+    },
+    {
+      "id": "hs-si12-p054-explain",
+      "type": "explainable_text",
+      "explanation_ref": "exp-si-d07",
+      "indicator_label": "📖 الشرح والمعاني",
+      "highlight_color": "rgba(180, 83, 9, 0.12)",
+      "bounds": {
+        "x": 0.67,
+        "y": 0.012,
+        "w": 0.3,
+        "h": 0.055
+      }
+    },
+    {
+      "id": "hs-si12-p054-scene",
+      "type": "quran_scene",
+      "scene_ref": "scene-si-d07",
+      "indicator_label": "🕌 مشهد تفاعلي",
+      "highlight_color": "rgba(14, 165, 233, 0.12)",
+      "bounds": {
+        "x": 0.35,
+        "y": 0.012,
+        "w": 0.29,
+        "h": 0.055
+      }
+    },
+    {
+      "id": "hs-si12-p054-quiz",
+      "type": "assessment",
+      "assessment_ref": "quiz-sirah-si-u2",
+      "indicator_label": "✍️ تقويم الوحدة",
+      "highlight_color": "rgba(16, 185, 129, 0.12)",
+      "bounds": {
+        "x": 0.03,
+        "y": 0.915,
+        "w": 0.3,
+        "h": 0.055
+      }
+    }
+  ],
+  "si12-p055": [
+    {
+      "id": "hs-si12-p055-recite",
+      "type": "quran_reader",
+      "lesson_ref": "si-d07",
+      "indicator_label": "🎧 استمع للشاهد القرآني",
+      "highlight_color": "rgba(5, 150, 105, 0.12)",
+      "bounds": {
+        "x": 0.03,
+        "y": 0.012,
+        "w": 0.3,
+        "h": 0.055
+      }
+    },
+    {
+      "id": "hs-si12-p055-explain",
+      "type": "explainable_text",
+      "explanation_ref": "exp-si-d07",
+      "indicator_label": "📖 الشرح والمعاني",
+      "highlight_color": "rgba(180, 83, 9, 0.12)",
+      "bounds": {
+        "x": 0.67,
+        "y": 0.012,
+        "w": 0.3,
+        "h": 0.055
+      }
+    },
+    {
+      "id": "hs-si12-p055-scene",
+      "type": "quran_scene",
+      "scene_ref": "scene-si-d07",
+      "indicator_label": "🕌 مشهد تفاعلي",
+      "highlight_color": "rgba(14, 165, 233, 0.12)",
+      "bounds": {
+        "x": 0.35,
+        "y": 0.012,
+        "w": 0.29,
+        "h": 0.055
+      }
+    },
+    {
+      "id": "hs-si12-p055-quiz",
+      "type": "assessment",
+      "assessment_ref": "quiz-sirah-si-u2",
+      "indicator_label": "✍️ تقويم الوحدة",
+      "highlight_color": "rgba(16, 185, 129, 0.12)",
+      "bounds": {
+        "x": 0.03,
+        "y": 0.915,
+        "w": 0.3,
+        "h": 0.055
+      }
+    }
+  ],
+  "si12-p056": [
+    {
+      "id": "hs-si12-p056-recite",
+      "type": "quran_reader",
+      "lesson_ref": "si-d07",
+      "indicator_label": "🎧 استمع للشاهد القرآني",
+      "highlight_color": "rgba(5, 150, 105, 0.12)",
+      "bounds": {
+        "x": 0.03,
+        "y": 0.012,
+        "w": 0.3,
+        "h": 0.055
+      }
+    },
+    {
+      "id": "hs-si12-p056-explain",
+      "type": "explainable_text",
+      "explanation_ref": "exp-si-d07",
+      "indicator_label": "📖 الشرح والمعاني",
+      "highlight_color": "rgba(180, 83, 9, 0.12)",
+      "bounds": {
+        "x": 0.67,
+        "y": 0.012,
+        "w": 0.3,
+        "h": 0.055
+      }
+    },
+    {
+      "id": "hs-si12-p056-scene",
+      "type": "quran_scene",
+      "scene_ref": "scene-si-d07",
+      "indicator_label": "🕌 مشهد تفاعلي",
+      "highlight_color": "rgba(14, 165, 233, 0.12)",
+      "bounds": {
+        "x": 0.35,
+        "y": 0.012,
+        "w": 0.29,
+        "h": 0.055
+      }
+    },
+    {
+      "id": "hs-si12-p056-quiz",
+      "type": "assessment",
+      "assessment_ref": "quiz-sirah-si-u2",
+      "indicator_label": "✍️ تقويم الوحدة",
+      "highlight_color": "rgba(16, 185, 129, 0.12)",
+      "bounds": {
+        "x": 0.03,
+        "y": 0.915,
+        "w": 0.3,
+        "h": 0.055
+      }
+    }
+  ],
+  "si12-p057": [
+    {
+      "id": "hs-si12-p057-recite",
+      "type": "quran_reader",
+      "lesson_ref": "si-d07",
+      "indicator_label": "🎧 استمع للشاهد القرآني",
+      "highlight_color": "rgba(5, 150, 105, 0.12)",
+      "bounds": {
+        "x": 0.03,
+        "y": 0.012,
+        "w": 0.3,
+        "h": 0.055
+      }
+    },
+    {
+      "id": "hs-si12-p057-explain",
+      "type": "explainable_text",
+      "explanation_ref": "exp-si-d07",
+      "indicator_label": "📖 الشرح والمعاني",
+      "highlight_color": "rgba(180, 83, 9, 0.12)",
+      "bounds": {
+        "x": 0.67,
+        "y": 0.012,
+        "w": 0.3,
+        "h": 0.055
+      }
+    },
+    {
+      "id": "hs-si12-p057-scene",
+      "type": "quran_scene",
+      "scene_ref": "scene-si-d07",
+      "indicator_label": "🕌 مشهد تفاعلي",
+      "highlight_color": "rgba(14, 165, 233, 0.12)",
+      "bounds": {
+        "x": 0.35,
+        "y": 0.012,
+        "w": 0.29,
+        "h": 0.055
+      }
+    },
+    {
+      "id": "hs-si12-p057-quiz",
+      "type": "assessment",
+      "assessment_ref": "quiz-sirah-si-u2",
+      "indicator_label": "✍️ تقويم الوحدة",
+      "highlight_color": "rgba(16, 185, 129, 0.12)",
+      "bounds": {
+        "x": 0.03,
+        "y": 0.915,
+        "w": 0.3,
+        "h": 0.055
+      }
+    }
+  ],
+  "si12-p058": [
+    {
+      "id": "hs-si12-p058-recite",
+      "type": "quran_reader",
+      "lesson_ref": "si-d08",
+      "indicator_label": "🎧 استمع للشاهد القرآني",
+      "highlight_color": "rgba(5, 150, 105, 0.12)",
+      "bounds": {
+        "x": 0.03,
+        "y": 0.012,
+        "w": 0.3,
+        "h": 0.055
+      }
+    },
+    {
+      "id": "hs-si12-p058-explain",
+      "type": "explainable_text",
+      "explanation_ref": "exp-si-d08",
+      "indicator_label": "📖 الشرح والمعاني",
+      "highlight_color": "rgba(180, 83, 9, 0.12)",
+      "bounds": {
+        "x": 0.67,
+        "y": 0.012,
+        "w": 0.3,
+        "h": 0.055
+      }
+    },
+    {
+      "id": "hs-si12-p058-scene",
+      "type": "quran_scene",
+      "scene_ref": "scene-si-d08",
+      "indicator_label": "🕌 مشهد تفاعلي",
+      "highlight_color": "rgba(14, 165, 233, 0.12)",
+      "bounds": {
+        "x": 0.35,
+        "y": 0.012,
+        "w": 0.29,
+        "h": 0.055
+      }
+    },
+    {
+      "id": "hs-si12-p058-quiz",
+      "type": "assessment",
+      "assessment_ref": "quiz-sirah-si-u2",
+      "indicator_label": "✍️ تقويم الوحدة",
+      "highlight_color": "rgba(16, 185, 129, 0.12)",
+      "bounds": {
+        "x": 0.03,
+        "y": 0.915,
+        "w": 0.3,
+        "h": 0.055
+      }
+    }
+  ],
+  "si12-p059": [
+    {
+      "id": "hs-si12-p059-recite",
+      "type": "quran_reader",
+      "lesson_ref": "si-d08",
+      "indicator_label": "🎧 استمع للشاهد القرآني",
+      "highlight_color": "rgba(5, 150, 105, 0.12)",
+      "bounds": {
+        "x": 0.03,
+        "y": 0.012,
+        "w": 0.3,
+        "h": 0.055
+      }
+    },
+    {
+      "id": "hs-si12-p059-explain",
+      "type": "explainable_text",
+      "explanation_ref": "exp-si-d08",
+      "indicator_label": "📖 الشرح والمعاني",
+      "highlight_color": "rgba(180, 83, 9, 0.12)",
+      "bounds": {
+        "x": 0.67,
+        "y": 0.012,
+        "w": 0.3,
+        "h": 0.055
+      }
+    },
+    {
+      "id": "hs-si12-p059-scene",
+      "type": "quran_scene",
+      "scene_ref": "scene-si-d08",
+      "indicator_label": "🕌 مشهد تفاعلي",
+      "highlight_color": "rgba(14, 165, 233, 0.12)",
+      "bounds": {
+        "x": 0.35,
+        "y": 0.012,
+        "w": 0.29,
+        "h": 0.055
+      }
+    },
+    {
+      "id": "hs-si12-p059-quiz",
+      "type": "assessment",
+      "assessment_ref": "quiz-sirah-si-u2",
+      "indicator_label": "✍️ تقويم الوحدة",
+      "highlight_color": "rgba(16, 185, 129, 0.12)",
+      "bounds": {
+        "x": 0.03,
+        "y": 0.915,
+        "w": 0.3,
+        "h": 0.055
+      }
+    }
+  ],
+  "si12-p060": [
+    {
+      "id": "hs-si12-p060-recite",
+      "type": "quran_reader",
+      "lesson_ref": "si-d08",
+      "indicator_label": "🎧 استمع للشاهد القرآني",
+      "highlight_color": "rgba(5, 150, 105, 0.12)",
+      "bounds": {
+        "x": 0.03,
+        "y": 0.012,
+        "w": 0.3,
+        "h": 0.055
+      }
+    },
+    {
+      "id": "hs-si12-p060-explain",
+      "type": "explainable_text",
+      "explanation_ref": "exp-si-d08",
+      "indicator_label": "📖 الشرح والمعاني",
+      "highlight_color": "rgba(180, 83, 9, 0.12)",
+      "bounds": {
+        "x": 0.67,
+        "y": 0.012,
+        "w": 0.3,
+        "h": 0.055
+      }
+    },
+    {
+      "id": "hs-si12-p060-scene",
+      "type": "quran_scene",
+      "scene_ref": "scene-si-d08",
+      "indicator_label": "🕌 مشهد تفاعلي",
+      "highlight_color": "rgba(14, 165, 233, 0.12)",
+      "bounds": {
+        "x": 0.35,
+        "y": 0.012,
+        "w": 0.29,
+        "h": 0.055
+      }
+    },
+    {
+      "id": "hs-si12-p060-quiz",
+      "type": "assessment",
+      "assessment_ref": "quiz-sirah-si-u2",
+      "indicator_label": "✍️ تقويم الوحدة",
+      "highlight_color": "rgba(16, 185, 129, 0.12)",
+      "bounds": {
+        "x": 0.03,
+        "y": 0.915,
+        "w": 0.3,
+        "h": 0.055
+      }
+    }
+  ],
+  "si12-p061": [
+    {
+      "id": "hs-si12-p061-recite",
+      "type": "quran_reader",
+      "lesson_ref": "si-d08",
+      "indicator_label": "🎧 استمع للشاهد القرآني",
+      "highlight_color": "rgba(5, 150, 105, 0.12)",
+      "bounds": {
+        "x": 0.03,
+        "y": 0.012,
+        "w": 0.3,
+        "h": 0.055
+      }
+    },
+    {
+      "id": "hs-si12-p061-explain",
+      "type": "explainable_text",
+      "explanation_ref": "exp-si-d08",
+      "indicator_label": "📖 الشرح والمعاني",
+      "highlight_color": "rgba(180, 83, 9, 0.12)",
+      "bounds": {
+        "x": 0.67,
+        "y": 0.012,
+        "w": 0.3,
+        "h": 0.055
+      }
+    },
+    {
+      "id": "hs-si12-p061-scene",
+      "type": "quran_scene",
+      "scene_ref": "scene-si-d08",
+      "indicator_label": "🕌 مشهد تفاعلي",
+      "highlight_color": "rgba(14, 165, 233, 0.12)",
+      "bounds": {
+        "x": 0.35,
+        "y": 0.012,
+        "w": 0.29,
+        "h": 0.055
+      }
+    },
+    {
+      "id": "hs-si12-p061-quiz",
+      "type": "assessment",
+      "assessment_ref": "quiz-sirah-si-u2",
+      "indicator_label": "✍️ تقويم الوحدة",
+      "highlight_color": "rgba(16, 185, 129, 0.12)",
+      "bounds": {
+        "x": 0.03,
+        "y": 0.915,
+        "w": 0.3,
+        "h": 0.055
+      }
+    }
+  ],
+  "si12-p062": [
+    {
+      "id": "hs-si12-p062-recite",
+      "type": "quran_reader",
+      "lesson_ref": "si-d08",
+      "indicator_label": "🎧 استمع للشاهد القرآني",
+      "highlight_color": "rgba(5, 150, 105, 0.12)",
+      "bounds": {
+        "x": 0.03,
+        "y": 0.012,
+        "w": 0.3,
+        "h": 0.055
+      }
+    },
+    {
+      "id": "hs-si12-p062-explain",
+      "type": "explainable_text",
+      "explanation_ref": "exp-si-d08",
+      "indicator_label": "📖 الشرح والمعاني",
+      "highlight_color": "rgba(180, 83, 9, 0.12)",
+      "bounds": {
+        "x": 0.67,
+        "y": 0.012,
+        "w": 0.3,
+        "h": 0.055
+      }
+    },
+    {
+      "id": "hs-si12-p062-scene",
+      "type": "quran_scene",
+      "scene_ref": "scene-si-d08",
+      "indicator_label": "🕌 مشهد تفاعلي",
+      "highlight_color": "rgba(14, 165, 233, 0.12)",
+      "bounds": {
+        "x": 0.35,
+        "y": 0.012,
+        "w": 0.29,
+        "h": 0.055
+      }
+    },
+    {
+      "id": "hs-si12-p062-quiz",
+      "type": "assessment",
+      "assessment_ref": "quiz-sirah-si-u2",
+      "indicator_label": "✍️ تقويم الوحدة",
+      "highlight_color": "rgba(16, 185, 129, 0.12)",
+      "bounds": {
+        "x": 0.03,
+        "y": 0.915,
+        "w": 0.3,
+        "h": 0.055
+      }
+    }
+  ],
+  "si12-p063": [
+    {
+      "id": "hs-si12-p063-recite",
+      "type": "quran_reader",
+      "lesson_ref": "si-d08",
+      "indicator_label": "🎧 استمع للشاهد القرآني",
+      "highlight_color": "rgba(5, 150, 105, 0.12)",
+      "bounds": {
+        "x": 0.03,
+        "y": 0.012,
+        "w": 0.3,
+        "h": 0.055
+      }
+    },
+    {
+      "id": "hs-si12-p063-explain",
+      "type": "explainable_text",
+      "explanation_ref": "exp-si-d08",
+      "indicator_label": "📖 الشرح والمعاني",
+      "highlight_color": "rgba(180, 83, 9, 0.12)",
+      "bounds": {
+        "x": 0.67,
+        "y": 0.012,
+        "w": 0.3,
+        "h": 0.055
+      }
+    },
+    {
+      "id": "hs-si12-p063-scene",
+      "type": "quran_scene",
+      "scene_ref": "scene-si-d08",
+      "indicator_label": "🕌 مشهد تفاعلي",
+      "highlight_color": "rgba(14, 165, 233, 0.12)",
+      "bounds": {
+        "x": 0.35,
+        "y": 0.012,
+        "w": 0.29,
+        "h": 0.055
+      }
+    },
+    {
+      "id": "hs-si12-p063-quiz",
+      "type": "assessment",
+      "assessment_ref": "quiz-sirah-si-u2",
+      "indicator_label": "✍️ تقويم الوحدة",
+      "highlight_color": "rgba(16, 185, 129, 0.12)",
+      "bounds": {
+        "x": 0.03,
+        "y": 0.915,
+        "w": 0.3,
+        "h": 0.055
+      }
+    }
+  ],
+  "si12-p064": [
+    {
+      "id": "hs-si12-p064-recite",
+      "type": "quran_reader",
+      "lesson_ref": "si-d08",
+      "indicator_label": "🎧 استمع للشاهد القرآني",
+      "highlight_color": "rgba(5, 150, 105, 0.12)",
+      "bounds": {
+        "x": 0.03,
+        "y": 0.012,
+        "w": 0.3,
+        "h": 0.055
+      }
+    },
+    {
+      "id": "hs-si12-p064-explain",
+      "type": "explainable_text",
+      "explanation_ref": "exp-si-d08",
+      "indicator_label": "📖 الشرح والمعاني",
+      "highlight_color": "rgba(180, 83, 9, 0.12)",
+      "bounds": {
+        "x": 0.67,
+        "y": 0.012,
+        "w": 0.3,
+        "h": 0.055
+      }
+    },
+    {
+      "id": "hs-si12-p064-scene",
+      "type": "quran_scene",
+      "scene_ref": "scene-si-d08",
+      "indicator_label": "🕌 مشهد تفاعلي",
+      "highlight_color": "rgba(14, 165, 233, 0.12)",
+      "bounds": {
+        "x": 0.35,
+        "y": 0.012,
+        "w": 0.29,
+        "h": 0.055
+      }
+    },
+    {
+      "id": "hs-si12-p064-quiz",
+      "type": "assessment",
+      "assessment_ref": "quiz-sirah-si-u2",
+      "indicator_label": "✍️ تقويم الوحدة",
+      "highlight_color": "rgba(16, 185, 129, 0.12)",
+      "bounds": {
+        "x": 0.03,
+        "y": 0.915,
+        "w": 0.3,
+        "h": 0.055
+      }
+    }
+  ],
+  "si12-p065": [
+    {
+      "id": "hs-si12-p065-recite",
+      "type": "quran_reader",
+      "lesson_ref": "si-d08",
+      "indicator_label": "🎧 استمع للشاهد القرآني",
+      "highlight_color": "rgba(5, 150, 105, 0.12)",
+      "bounds": {
+        "x": 0.03,
+        "y": 0.012,
+        "w": 0.3,
+        "h": 0.055
+      }
+    },
+    {
+      "id": "hs-si12-p065-explain",
+      "type": "explainable_text",
+      "explanation_ref": "exp-si-d08",
+      "indicator_label": "📖 الشرح والمعاني",
+      "highlight_color": "rgba(180, 83, 9, 0.12)",
+      "bounds": {
+        "x": 0.67,
+        "y": 0.012,
+        "w": 0.3,
+        "h": 0.055
+      }
+    },
+    {
+      "id": "hs-si12-p065-scene",
+      "type": "quran_scene",
+      "scene_ref": "scene-si-d08",
+      "indicator_label": "🕌 مشهد تفاعلي",
+      "highlight_color": "rgba(14, 165, 233, 0.12)",
+      "bounds": {
+        "x": 0.35,
+        "y": 0.012,
+        "w": 0.29,
+        "h": 0.055
+      }
+    },
+    {
+      "id": "hs-si12-p065-quiz",
+      "type": "assessment",
+      "assessment_ref": "quiz-sirah-si-u2",
+      "indicator_label": "✍️ تقويم الوحدة",
+      "highlight_color": "rgba(16, 185, 129, 0.12)",
+      "bounds": {
+        "x": 0.03,
+        "y": 0.915,
+        "w": 0.3,
+        "h": 0.055
+      }
+    }
+  ],
+  "si12-p066": [
+    {
+      "id": "hs-si12-p066-recite",
+      "type": "quran_reader",
+      "lesson_ref": "si-d08",
+      "indicator_label": "🎧 استمع للشاهد القرآني",
+      "highlight_color": "rgba(5, 150, 105, 0.12)",
+      "bounds": {
+        "x": 0.03,
+        "y": 0.012,
+        "w": 0.3,
+        "h": 0.055
+      }
+    },
+    {
+      "id": "hs-si12-p066-explain",
+      "type": "explainable_text",
+      "explanation_ref": "exp-si-d08",
+      "indicator_label": "📖 الشرح والمعاني",
+      "highlight_color": "rgba(180, 83, 9, 0.12)",
+      "bounds": {
+        "x": 0.67,
+        "y": 0.012,
+        "w": 0.3,
+        "h": 0.055
+      }
+    },
+    {
+      "id": "hs-si12-p066-scene",
+      "type": "quran_scene",
+      "scene_ref": "scene-si-d08",
+      "indicator_label": "🕌 مشهد تفاعلي",
+      "highlight_color": "rgba(14, 165, 233, 0.12)",
+      "bounds": {
+        "x": 0.35,
+        "y": 0.012,
+        "w": 0.29,
+        "h": 0.055
+      }
+    },
+    {
+      "id": "hs-si12-p066-quiz",
+      "type": "assessment",
+      "assessment_ref": "quiz-sirah-si-u2",
+      "indicator_label": "✍️ تقويم الوحدة",
+      "highlight_color": "rgba(16, 185, 129, 0.12)",
+      "bounds": {
+        "x": 0.03,
+        "y": 0.915,
+        "w": 0.3,
+        "h": 0.055
+      }
+    }
+  ],
+  "si12-p067": [
+    {
+      "id": "hs-si12-p067-recite",
+      "type": "quran_reader",
+      "lesson_ref": "si-d09",
+      "indicator_label": "🎧 استمع للشاهد القرآني",
+      "highlight_color": "rgba(5, 150, 105, 0.12)",
+      "bounds": {
+        "x": 0.03,
+        "y": 0.012,
+        "w": 0.3,
+        "h": 0.055
+      }
+    },
+    {
+      "id": "hs-si12-p067-explain",
+      "type": "explainable_text",
+      "explanation_ref": "exp-si-d09",
+      "indicator_label": "📖 الشرح والمعاني",
+      "highlight_color": "rgba(180, 83, 9, 0.12)",
+      "bounds": {
+        "x": 0.67,
+        "y": 0.012,
+        "w": 0.3,
+        "h": 0.055
+      }
+    },
+    {
+      "id": "hs-si12-p067-scene",
+      "type": "quran_scene",
+      "scene_ref": "scene-si-d09",
+      "indicator_label": "🕌 مشهد تفاعلي",
+      "highlight_color": "rgba(14, 165, 233, 0.12)",
+      "bounds": {
+        "x": 0.35,
+        "y": 0.012,
+        "w": 0.29,
+        "h": 0.055
+      }
+    },
+    {
+      "id": "hs-si12-p067-quiz",
+      "type": "assessment",
+      "assessment_ref": "quiz-sirah-si-u2",
+      "indicator_label": "✍️ تقويم الوحدة",
+      "highlight_color": "rgba(16, 185, 129, 0.12)",
+      "bounds": {
+        "x": 0.03,
+        "y": 0.915,
+        "w": 0.3,
+        "h": 0.055
+      }
+    }
+  ],
+  "si12-p068": [
+    {
+      "id": "hs-si12-p068-recite",
+      "type": "quran_reader",
+      "lesson_ref": "si-d09",
+      "indicator_label": "🎧 استمع للشاهد القرآني",
+      "highlight_color": "rgba(5, 150, 105, 0.12)",
+      "bounds": {
+        "x": 0.03,
+        "y": 0.012,
+        "w": 0.3,
+        "h": 0.055
+      }
+    },
+    {
+      "id": "hs-si12-p068-explain",
+      "type": "explainable_text",
+      "explanation_ref": "exp-si-d09",
+      "indicator_label": "📖 الشرح والمعاني",
+      "highlight_color": "rgba(180, 83, 9, 0.12)",
+      "bounds": {
+        "x": 0.67,
+        "y": 0.012,
+        "w": 0.3,
+        "h": 0.055
+      }
+    },
+    {
+      "id": "hs-si12-p068-scene",
+      "type": "quran_scene",
+      "scene_ref": "scene-si-d09",
+      "indicator_label": "🕌 مشهد تفاعلي",
+      "highlight_color": "rgba(14, 165, 233, 0.12)",
+      "bounds": {
+        "x": 0.35,
+        "y": 0.012,
+        "w": 0.29,
+        "h": 0.055
+      }
+    },
+    {
+      "id": "hs-si12-p068-quiz",
+      "type": "assessment",
+      "assessment_ref": "quiz-sirah-si-u2",
+      "indicator_label": "✍️ تقويم الوحدة",
+      "highlight_color": "rgba(16, 185, 129, 0.12)",
+      "bounds": {
+        "x": 0.03,
+        "y": 0.915,
+        "w": 0.3,
+        "h": 0.055
+      }
+    }
+  ],
+  "si12-p069": [
+    {
+      "id": "hs-si12-p069-recite",
+      "type": "quran_reader",
+      "lesson_ref": "si-d09",
+      "indicator_label": "🎧 استمع للشاهد القرآني",
+      "highlight_color": "rgba(5, 150, 105, 0.12)",
+      "bounds": {
+        "x": 0.03,
+        "y": 0.012,
+        "w": 0.3,
+        "h": 0.055
+      }
+    },
+    {
+      "id": "hs-si12-p069-explain",
+      "type": "explainable_text",
+      "explanation_ref": "exp-si-d09",
+      "indicator_label": "📖 الشرح والمعاني",
+      "highlight_color": "rgba(180, 83, 9, 0.12)",
+      "bounds": {
+        "x": 0.67,
+        "y": 0.012,
+        "w": 0.3,
+        "h": 0.055
+      }
+    },
+    {
+      "id": "hs-si12-p069-scene",
+      "type": "quran_scene",
+      "scene_ref": "scene-si-d09",
+      "indicator_label": "🕌 مشهد تفاعلي",
+      "highlight_color": "rgba(14, 165, 233, 0.12)",
+      "bounds": {
+        "x": 0.35,
+        "y": 0.012,
+        "w": 0.29,
+        "h": 0.055
+      }
+    },
+    {
+      "id": "hs-si12-p069-quiz",
+      "type": "assessment",
+      "assessment_ref": "quiz-sirah-si-u2",
+      "indicator_label": "✍️ تقويم الوحدة",
+      "highlight_color": "rgba(16, 185, 129, 0.12)",
+      "bounds": {
+        "x": 0.03,
+        "y": 0.915,
+        "w": 0.3,
+        "h": 0.055
+      }
+    }
+  ],
+  "si12-p070": [
+    {
+      "id": "hs-si12-p070-recite",
+      "type": "quran_reader",
+      "lesson_ref": "si-d09",
+      "indicator_label": "🎧 استمع للشاهد القرآني",
+      "highlight_color": "rgba(5, 150, 105, 0.12)",
+      "bounds": {
+        "x": 0.03,
+        "y": 0.012,
+        "w": 0.3,
+        "h": 0.055
+      }
+    },
+    {
+      "id": "hs-si12-p070-explain",
+      "type": "explainable_text",
+      "explanation_ref": "exp-si-d09",
+      "indicator_label": "📖 الشرح والمعاني",
+      "highlight_color": "rgba(180, 83, 9, 0.12)",
+      "bounds": {
+        "x": 0.67,
+        "y": 0.012,
+        "w": 0.3,
+        "h": 0.055
+      }
+    },
+    {
+      "id": "hs-si12-p070-scene",
+      "type": "quran_scene",
+      "scene_ref": "scene-si-d09",
+      "indicator_label": "🕌 مشهد تفاعلي",
+      "highlight_color": "rgba(14, 165, 233, 0.12)",
+      "bounds": {
+        "x": 0.35,
+        "y": 0.012,
+        "w": 0.29,
+        "h": 0.055
+      }
+    },
+    {
+      "id": "hs-si12-p070-quiz",
+      "type": "assessment",
+      "assessment_ref": "quiz-sirah-si-u2",
+      "indicator_label": "✍️ تقويم الوحدة",
+      "highlight_color": "rgba(16, 185, 129, 0.12)",
+      "bounds": {
+        "x": 0.03,
+        "y": 0.915,
+        "w": 0.3,
+        "h": 0.055
+      }
+    }
+  ],
+  "si12-p071": [
+    {
+      "id": "hs-si12-p071-recite",
+      "type": "quran_reader",
+      "lesson_ref": "si-d09",
+      "indicator_label": "🎧 استمع للشاهد القرآني",
+      "highlight_color": "rgba(5, 150, 105, 0.12)",
+      "bounds": {
+        "x": 0.03,
+        "y": 0.012,
+        "w": 0.3,
+        "h": 0.055
+      }
+    },
+    {
+      "id": "hs-si12-p071-explain",
+      "type": "explainable_text",
+      "explanation_ref": "exp-si-d09",
+      "indicator_label": "📖 الشرح والمعاني",
+      "highlight_color": "rgba(180, 83, 9, 0.12)",
+      "bounds": {
+        "x": 0.67,
+        "y": 0.012,
+        "w": 0.3,
+        "h": 0.055
+      }
+    },
+    {
+      "id": "hs-si12-p071-scene",
+      "type": "quran_scene",
+      "scene_ref": "scene-si-d09",
+      "indicator_label": "🕌 مشهد تفاعلي",
+      "highlight_color": "rgba(14, 165, 233, 0.12)",
+      "bounds": {
+        "x": 0.35,
+        "y": 0.012,
+        "w": 0.29,
+        "h": 0.055
+      }
+    },
+    {
+      "id": "hs-si12-p071-quiz",
+      "type": "assessment",
+      "assessment_ref": "quiz-sirah-si-u2",
+      "indicator_label": "✍️ تقويم الوحدة",
+      "highlight_color": "rgba(16, 185, 129, 0.12)",
+      "bounds": {
+        "x": 0.03,
+        "y": 0.915,
+        "w": 0.3,
+        "h": 0.055
+      }
+    }
+  ],
+  "si12-p072": [
+    {
+      "id": "hs-si12-p072-recite",
+      "type": "quran_reader",
+      "lesson_ref": "si-d09",
+      "indicator_label": "🎧 استمع للشاهد القرآني",
+      "highlight_color": "rgba(5, 150, 105, 0.12)",
+      "bounds": {
+        "x": 0.03,
+        "y": 0.012,
+        "w": 0.3,
+        "h": 0.055
+      }
+    },
+    {
+      "id": "hs-si12-p072-explain",
+      "type": "explainable_text",
+      "explanation_ref": "exp-si-d09",
+      "indicator_label": "📖 الشرح والمعاني",
+      "highlight_color": "rgba(180, 83, 9, 0.12)",
+      "bounds": {
+        "x": 0.67,
+        "y": 0.012,
+        "w": 0.3,
+        "h": 0.055
+      }
+    },
+    {
+      "id": "hs-si12-p072-scene",
+      "type": "quran_scene",
+      "scene_ref": "scene-si-d09",
+      "indicator_label": "🕌 مشهد تفاعلي",
+      "highlight_color": "rgba(14, 165, 233, 0.12)",
+      "bounds": {
+        "x": 0.35,
+        "y": 0.012,
+        "w": 0.29,
+        "h": 0.055
+      }
+    },
+    {
+      "id": "hs-si12-p072-quiz",
+      "type": "assessment",
+      "assessment_ref": "quiz-sirah-si-u2",
+      "indicator_label": "✍️ تقويم الوحدة",
+      "highlight_color": "rgba(16, 185, 129, 0.12)",
+      "bounds": {
+        "x": 0.03,
+        "y": 0.915,
+        "w": 0.3,
+        "h": 0.055
+      }
+    }
+  ],
+  "si12-p073": [
+    {
+      "id": "hs-si12-p073-recite",
+      "type": "quran_reader",
+      "lesson_ref": "si-d10",
+      "indicator_label": "🎧 استمع للشاهد القرآني",
+      "highlight_color": "rgba(5, 150, 105, 0.12)",
+      "bounds": {
+        "x": 0.03,
+        "y": 0.012,
+        "w": 0.3,
+        "h": 0.055
+      }
+    },
+    {
+      "id": "hs-si12-p073-explain",
+      "type": "explainable_text",
+      "explanation_ref": "exp-si-d10",
+      "indicator_label": "📖 الشرح والمعاني",
+      "highlight_color": "rgba(180, 83, 9, 0.12)",
+      "bounds": {
+        "x": 0.67,
+        "y": 0.012,
+        "w": 0.3,
+        "h": 0.055
+      }
+    },
+    {
+      "id": "hs-si12-p073-scene",
+      "type": "quran_scene",
+      "scene_ref": "scene-si-d10",
+      "indicator_label": "🕌 مشهد تفاعلي",
+      "highlight_color": "rgba(14, 165, 233, 0.12)",
+      "bounds": {
+        "x": 0.35,
+        "y": 0.012,
+        "w": 0.29,
+        "h": 0.055
+      }
+    },
+    {
+      "id": "hs-si12-p073-quiz",
+      "type": "assessment",
+      "assessment_ref": "quiz-sirah-si-u2",
+      "indicator_label": "✍️ تقويم الوحدة",
+      "highlight_color": "rgba(16, 185, 129, 0.12)",
+      "bounds": {
+        "x": 0.03,
+        "y": 0.915,
+        "w": 0.3,
+        "h": 0.055
+      }
+    }
+  ],
+  "si12-p074": [
+    {
+      "id": "hs-si12-p074-recite",
+      "type": "quran_reader",
+      "lesson_ref": "si-d10",
+      "indicator_label": "🎧 استمع للشاهد القرآني",
+      "highlight_color": "rgba(5, 150, 105, 0.12)",
+      "bounds": {
+        "x": 0.03,
+        "y": 0.012,
+        "w": 0.3,
+        "h": 0.055
+      }
+    },
+    {
+      "id": "hs-si12-p074-explain",
+      "type": "explainable_text",
+      "explanation_ref": "exp-si-d10",
+      "indicator_label": "📖 الشرح والمعاني",
+      "highlight_color": "rgba(180, 83, 9, 0.12)",
+      "bounds": {
+        "x": 0.67,
+        "y": 0.012,
+        "w": 0.3,
+        "h": 0.055
+      }
+    },
+    {
+      "id": "hs-si12-p074-scene",
+      "type": "quran_scene",
+      "scene_ref": "scene-si-d10",
+      "indicator_label": "🕌 مشهد تفاعلي",
+      "highlight_color": "rgba(14, 165, 233, 0.12)",
+      "bounds": {
+        "x": 0.35,
+        "y": 0.012,
+        "w": 0.29,
+        "h": 0.055
+      }
+    },
+    {
+      "id": "hs-si12-p074-quiz",
+      "type": "assessment",
+      "assessment_ref": "quiz-sirah-si-u2",
+      "indicator_label": "✍️ تقويم الوحدة",
+      "highlight_color": "rgba(16, 185, 129, 0.12)",
+      "bounds": {
+        "x": 0.03,
+        "y": 0.915,
+        "w": 0.3,
+        "h": 0.055
+      }
+    }
+  ],
+  "si12-p075": [
+    {
+      "id": "hs-si12-p075-recite",
+      "type": "quran_reader",
+      "lesson_ref": "si-d10",
+      "indicator_label": "🎧 استمع للشاهد القرآني",
+      "highlight_color": "rgba(5, 150, 105, 0.12)",
+      "bounds": {
+        "x": 0.03,
+        "y": 0.012,
+        "w": 0.3,
+        "h": 0.055
+      }
+    },
+    {
+      "id": "hs-si12-p075-explain",
+      "type": "explainable_text",
+      "explanation_ref": "exp-si-d10",
+      "indicator_label": "📖 الشرح والمعاني",
+      "highlight_color": "rgba(180, 83, 9, 0.12)",
+      "bounds": {
+        "x": 0.67,
+        "y": 0.012,
+        "w": 0.3,
+        "h": 0.055
+      }
+    },
+    {
+      "id": "hs-si12-p075-scene",
+      "type": "quran_scene",
+      "scene_ref": "scene-si-d10",
+      "indicator_label": "🕌 مشهد تفاعلي",
+      "highlight_color": "rgba(14, 165, 233, 0.12)",
+      "bounds": {
+        "x": 0.35,
+        "y": 0.012,
+        "w": 0.29,
+        "h": 0.055
+      }
+    },
+    {
+      "id": "hs-si12-p075-quiz",
+      "type": "assessment",
+      "assessment_ref": "quiz-sirah-si-u2",
+      "indicator_label": "✍️ تقويم الوحدة",
+      "highlight_color": "rgba(16, 185, 129, 0.12)",
+      "bounds": {
+        "x": 0.03,
+        "y": 0.915,
+        "w": 0.3,
+        "h": 0.055
+      }
+    }
+  ],
+  "si12-p076": [
+    {
+      "id": "hs-si12-p076-recite",
+      "type": "quran_reader",
+      "lesson_ref": "si-d10",
+      "indicator_label": "🎧 استمع للشاهد القرآني",
+      "highlight_color": "rgba(5, 150, 105, 0.12)",
+      "bounds": {
+        "x": 0.03,
+        "y": 0.012,
+        "w": 0.3,
+        "h": 0.055
+      }
+    },
+    {
+      "id": "hs-si12-p076-explain",
+      "type": "explainable_text",
+      "explanation_ref": "exp-si-d10",
+      "indicator_label": "📖 الشرح والمعاني",
+      "highlight_color": "rgba(180, 83, 9, 0.12)",
+      "bounds": {
+        "x": 0.67,
+        "y": 0.012,
+        "w": 0.3,
+        "h": 0.055
+      }
+    },
+    {
+      "id": "hs-si12-p076-scene",
+      "type": "quran_scene",
+      "scene_ref": "scene-si-d10",
+      "indicator_label": "🕌 مشهد تفاعلي",
+      "highlight_color": "rgba(14, 165, 233, 0.12)",
+      "bounds": {
+        "x": 0.35,
+        "y": 0.012,
+        "w": 0.29,
+        "h": 0.055
+      }
+    },
+    {
+      "id": "hs-si12-p076-quiz",
+      "type": "assessment",
+      "assessment_ref": "quiz-sirah-si-u2",
+      "indicator_label": "✍️ تقويم الوحدة",
+      "highlight_color": "rgba(16, 185, 129, 0.12)",
+      "bounds": {
+        "x": 0.03,
+        "y": 0.915,
+        "w": 0.3,
+        "h": 0.055
+      }
+    }
+  ],
+  "si12-p077": [
+    {
+      "id": "hs-si12-p077-recite",
+      "type": "quran_reader",
+      "lesson_ref": "si-d10",
+      "indicator_label": "🎧 استمع للشاهد القرآني",
+      "highlight_color": "rgba(5, 150, 105, 0.12)",
+      "bounds": {
+        "x": 0.03,
+        "y": 0.012,
+        "w": 0.3,
+        "h": 0.055
+      }
+    },
+    {
+      "id": "hs-si12-p077-explain",
+      "type": "explainable_text",
+      "explanation_ref": "exp-si-d10",
+      "indicator_label": "📖 الشرح والمعاني",
+      "highlight_color": "rgba(180, 83, 9, 0.12)",
+      "bounds": {
+        "x": 0.67,
+        "y": 0.012,
+        "w": 0.3,
+        "h": 0.055
+      }
+    },
+    {
+      "id": "hs-si12-p077-scene",
+      "type": "quran_scene",
+      "scene_ref": "scene-si-d10",
+      "indicator_label": "🕌 مشهد تفاعلي",
+      "highlight_color": "rgba(14, 165, 233, 0.12)",
+      "bounds": {
+        "x": 0.35,
+        "y": 0.012,
+        "w": 0.29,
+        "h": 0.055
+      }
+    },
+    {
+      "id": "hs-si12-p077-quiz",
+      "type": "assessment",
+      "assessment_ref": "quiz-sirah-si-u2",
+      "indicator_label": "✍️ تقويم الوحدة",
+      "highlight_color": "rgba(16, 185, 129, 0.12)",
+      "bounds": {
+        "x": 0.03,
+        "y": 0.915,
+        "w": 0.3,
+        "h": 0.055
+      }
+    }
+  ],
+  "si12-p078": [
+    {
+      "id": "hs-si12-p078-recite",
+      "type": "quran_reader",
+      "lesson_ref": "si-d11",
+      "indicator_label": "🎧 استمع للشاهد القرآني",
+      "highlight_color": "rgba(5, 150, 105, 0.12)",
+      "bounds": {
+        "x": 0.03,
+        "y": 0.012,
+        "w": 0.3,
+        "h": 0.055
+      }
+    },
+    {
+      "id": "hs-si12-p078-explain",
+      "type": "explainable_text",
+      "explanation_ref": "exp-si-d11",
+      "indicator_label": "📖 الشرح والمعاني",
+      "highlight_color": "rgba(180, 83, 9, 0.12)",
+      "bounds": {
+        "x": 0.67,
+        "y": 0.012,
+        "w": 0.3,
+        "h": 0.055
+      }
+    },
+    {
+      "id": "hs-si12-p078-scene",
+      "type": "quran_scene",
+      "scene_ref": "scene-si-d11",
+      "indicator_label": "🕌 مشهد تفاعلي",
+      "highlight_color": "rgba(14, 165, 233, 0.12)",
+      "bounds": {
+        "x": 0.35,
+        "y": 0.012,
+        "w": 0.29,
+        "h": 0.055
+      }
+    },
+    {
+      "id": "hs-si12-p078-quiz",
+      "type": "assessment",
+      "assessment_ref": "quiz-sirah-si-u2",
+      "indicator_label": "✍️ تقويم الوحدة",
+      "highlight_color": "rgba(16, 185, 129, 0.12)",
+      "bounds": {
+        "x": 0.03,
+        "y": 0.915,
+        "w": 0.3,
+        "h": 0.055
+      }
+    }
+  ],
+  "si12-p079": [
+    {
+      "id": "hs-si12-p079-recite",
+      "type": "quran_reader",
+      "lesson_ref": "si-d11",
+      "indicator_label": "🎧 استمع للشاهد القرآني",
+      "highlight_color": "rgba(5, 150, 105, 0.12)",
+      "bounds": {
+        "x": 0.03,
+        "y": 0.012,
+        "w": 0.3,
+        "h": 0.055
+      }
+    },
+    {
+      "id": "hs-si12-p079-explain",
+      "type": "explainable_text",
+      "explanation_ref": "exp-si-d11",
+      "indicator_label": "📖 الشرح والمعاني",
+      "highlight_color": "rgba(180, 83, 9, 0.12)",
+      "bounds": {
+        "x": 0.67,
+        "y": 0.012,
+        "w": 0.3,
+        "h": 0.055
+      }
+    },
+    {
+      "id": "hs-si12-p079-scene",
+      "type": "quran_scene",
+      "scene_ref": "scene-si-d11",
+      "indicator_label": "🕌 مشهد تفاعلي",
+      "highlight_color": "rgba(14, 165, 233, 0.12)",
+      "bounds": {
+        "x": 0.35,
+        "y": 0.012,
+        "w": 0.29,
+        "h": 0.055
+      }
+    },
+    {
+      "id": "hs-si12-p079-quiz",
+      "type": "assessment",
+      "assessment_ref": "quiz-sirah-si-u2",
+      "indicator_label": "✍️ تقويم الوحدة",
+      "highlight_color": "rgba(16, 185, 129, 0.12)",
+      "bounds": {
+        "x": 0.03,
+        "y": 0.915,
+        "w": 0.3,
+        "h": 0.055
+      }
+    }
+  ],
+  "si12-p080": [
+    {
+      "id": "hs-si12-p080-recite",
+      "type": "quran_reader",
+      "lesson_ref": "si-d11",
+      "indicator_label": "🎧 استمع للشاهد القرآني",
+      "highlight_color": "rgba(5, 150, 105, 0.12)",
+      "bounds": {
+        "x": 0.03,
+        "y": 0.012,
+        "w": 0.3,
+        "h": 0.055
+      }
+    },
+    {
+      "id": "hs-si12-p080-explain",
+      "type": "explainable_text",
+      "explanation_ref": "exp-si-d11",
+      "indicator_label": "📖 الشرح والمعاني",
+      "highlight_color": "rgba(180, 83, 9, 0.12)",
+      "bounds": {
+        "x": 0.67,
+        "y": 0.012,
+        "w": 0.3,
+        "h": 0.055
+      }
+    },
+    {
+      "id": "hs-si12-p080-scene",
+      "type": "quran_scene",
+      "scene_ref": "scene-si-d11",
+      "indicator_label": "🕌 مشهد تفاعلي",
+      "highlight_color": "rgba(14, 165, 233, 0.12)",
+      "bounds": {
+        "x": 0.35,
+        "y": 0.012,
+        "w": 0.29,
+        "h": 0.055
+      }
+    },
+    {
+      "id": "hs-si12-p080-quiz",
+      "type": "assessment",
+      "assessment_ref": "quiz-sirah-si-u2",
+      "indicator_label": "✍️ تقويم الوحدة",
+      "highlight_color": "rgba(16, 185, 129, 0.12)",
+      "bounds": {
+        "x": 0.03,
+        "y": 0.915,
+        "w": 0.3,
+        "h": 0.055
+      }
+    }
+  ],
+  "si12-p081": [
+    {
+      "id": "hs-si12-p081-recite",
+      "type": "quran_reader",
+      "lesson_ref": "si-d11",
+      "indicator_label": "🎧 استمع للشاهد القرآني",
+      "highlight_color": "rgba(5, 150, 105, 0.12)",
+      "bounds": {
+        "x": 0.03,
+        "y": 0.012,
+        "w": 0.3,
+        "h": 0.055
+      }
+    },
+    {
+      "id": "hs-si12-p081-explain",
+      "type": "explainable_text",
+      "explanation_ref": "exp-si-d11",
+      "indicator_label": "📖 الشرح والمعاني",
+      "highlight_color": "rgba(180, 83, 9, 0.12)",
+      "bounds": {
+        "x": 0.67,
+        "y": 0.012,
+        "w": 0.3,
+        "h": 0.055
+      }
+    },
+    {
+      "id": "hs-si12-p081-scene",
+      "type": "quran_scene",
+      "scene_ref": "scene-si-d11",
+      "indicator_label": "🕌 مشهد تفاعلي",
+      "highlight_color": "rgba(14, 165, 233, 0.12)",
+      "bounds": {
+        "x": 0.35,
+        "y": 0.012,
+        "w": 0.29,
+        "h": 0.055
+      }
+    },
+    {
+      "id": "hs-si12-p081-quiz",
+      "type": "assessment",
+      "assessment_ref": "quiz-sirah-si-u2",
+      "indicator_label": "✍️ تقويم الوحدة",
+      "highlight_color": "rgba(16, 185, 129, 0.12)",
+      "bounds": {
+        "x": 0.03,
+        "y": 0.915,
+        "w": 0.3,
+        "h": 0.055
+      }
+    }
+  ],
+  "si12-p082": [
+    {
+      "id": "hs-si12-p082-recite",
+      "type": "quran_reader",
+      "lesson_ref": "si-d11",
+      "indicator_label": "🎧 استمع للشاهد القرآني",
+      "highlight_color": "rgba(5, 150, 105, 0.12)",
+      "bounds": {
+        "x": 0.03,
+        "y": 0.012,
+        "w": 0.3,
+        "h": 0.055
+      }
+    },
+    {
+      "id": "hs-si12-p082-explain",
+      "type": "explainable_text",
+      "explanation_ref": "exp-si-d11",
+      "indicator_label": "📖 الشرح والمعاني",
+      "highlight_color": "rgba(180, 83, 9, 0.12)",
+      "bounds": {
+        "x": 0.67,
+        "y": 0.012,
+        "w": 0.3,
+        "h": 0.055
+      }
+    },
+    {
+      "id": "hs-si12-p082-scene",
+      "type": "quran_scene",
+      "scene_ref": "scene-si-d11",
+      "indicator_label": "🕌 مشهد تفاعلي",
+      "highlight_color": "rgba(14, 165, 233, 0.12)",
+      "bounds": {
+        "x": 0.35,
+        "y": 0.012,
+        "w": 0.29,
+        "h": 0.055
+      }
+    },
+    {
+      "id": "hs-si12-p082-quiz",
+      "type": "assessment",
+      "assessment_ref": "quiz-sirah-si-u2",
+      "indicator_label": "✍️ تقويم الوحدة",
+      "highlight_color": "rgba(16, 185, 129, 0.12)",
+      "bounds": {
+        "x": 0.03,
+        "y": 0.915,
+        "w": 0.3,
+        "h": 0.055
+      }
+    }
+  ],
+  "si12-p083": [
+    {
+      "id": "hs-si12-p083-recite",
+      "type": "quran_reader",
+      "lesson_ref": "si-d11",
+      "indicator_label": "🎧 استمع للشاهد القرآني",
+      "highlight_color": "rgba(5, 150, 105, 0.12)",
+      "bounds": {
+        "x": 0.03,
+        "y": 0.012,
+        "w": 0.3,
+        "h": 0.055
+      }
+    },
+    {
+      "id": "hs-si12-p083-explain",
+      "type": "explainable_text",
+      "explanation_ref": "exp-si-d11",
+      "indicator_label": "📖 الشرح والمعاني",
+      "highlight_color": "rgba(180, 83, 9, 0.12)",
+      "bounds": {
+        "x": 0.67,
+        "y": 0.012,
+        "w": 0.3,
+        "h": 0.055
+      }
+    },
+    {
+      "id": "hs-si12-p083-scene",
+      "type": "quran_scene",
+      "scene_ref": "scene-si-d11",
+      "indicator_label": "🕌 مشهد تفاعلي",
+      "highlight_color": "rgba(14, 165, 233, 0.12)",
+      "bounds": {
+        "x": 0.35,
+        "y": 0.012,
+        "w": 0.29,
+        "h": 0.055
+      }
+    },
+    {
+      "id": "hs-si12-p083-quiz",
+      "type": "assessment",
+      "assessment_ref": "quiz-sirah-si-u2",
+      "indicator_label": "✍️ تقويم الوحدة",
+      "highlight_color": "rgba(16, 185, 129, 0.12)",
+      "bounds": {
+        "x": 0.03,
+        "y": 0.915,
+        "w": 0.3,
+        "h": 0.055
+      }
+    }
+  ],
+  "si12-p084": [
+    {
+      "id": "hs-si12-p084-recite",
+      "type": "quran_reader",
+      "lesson_ref": "si-d12",
+      "indicator_label": "🎧 استمع للشاهد القرآني",
+      "highlight_color": "rgba(5, 150, 105, 0.12)",
+      "bounds": {
+        "x": 0.03,
+        "y": 0.012,
+        "w": 0.3,
+        "h": 0.055
+      }
+    },
+    {
+      "id": "hs-si12-p084-explain",
+      "type": "explainable_text",
+      "explanation_ref": "exp-si-d12",
+      "indicator_label": "📖 الشرح والمعاني",
+      "highlight_color": "rgba(180, 83, 9, 0.12)",
+      "bounds": {
+        "x": 0.67,
+        "y": 0.012,
+        "w": 0.3,
+        "h": 0.055
+      }
+    },
+    {
+      "id": "hs-si12-p084-scene",
+      "type": "quran_scene",
+      "scene_ref": "scene-si-d12",
+      "indicator_label": "🕌 مشهد تفاعلي",
+      "highlight_color": "rgba(14, 165, 233, 0.12)",
+      "bounds": {
+        "x": 0.35,
+        "y": 0.012,
+        "w": 0.29,
+        "h": 0.055
+      }
+    },
+    {
+      "id": "hs-si12-p084-quiz",
+      "type": "assessment",
+      "assessment_ref": "quiz-sirah-si-u2",
+      "indicator_label": "✍️ تقويم الوحدة",
+      "highlight_color": "rgba(16, 185, 129, 0.12)",
+      "bounds": {
+        "x": 0.03,
+        "y": 0.915,
+        "w": 0.3,
+        "h": 0.055
+      }
+    }
+  ],
+  "si12-p085": [
+    {
+      "id": "hs-si12-p085-recite",
+      "type": "quran_reader",
+      "lesson_ref": "si-d12",
+      "indicator_label": "🎧 استمع للشاهد القرآني",
+      "highlight_color": "rgba(5, 150, 105, 0.12)",
+      "bounds": {
+        "x": 0.03,
+        "y": 0.012,
+        "w": 0.3,
+        "h": 0.055
+      }
+    },
+    {
+      "id": "hs-si12-p085-explain",
+      "type": "explainable_text",
+      "explanation_ref": "exp-si-d12",
+      "indicator_label": "📖 الشرح والمعاني",
+      "highlight_color": "rgba(180, 83, 9, 0.12)",
+      "bounds": {
+        "x": 0.67,
+        "y": 0.012,
+        "w": 0.3,
+        "h": 0.055
+      }
+    },
+    {
+      "id": "hs-si12-p085-scene",
+      "type": "quran_scene",
+      "scene_ref": "scene-si-d12",
+      "indicator_label": "🕌 مشهد تفاعلي",
+      "highlight_color": "rgba(14, 165, 233, 0.12)",
+      "bounds": {
+        "x": 0.35,
+        "y": 0.012,
+        "w": 0.29,
+        "h": 0.055
+      }
+    },
+    {
+      "id": "hs-si12-p085-quiz",
+      "type": "assessment",
+      "assessment_ref": "quiz-sirah-si-u2",
+      "indicator_label": "✍️ تقويم الوحدة",
+      "highlight_color": "rgba(16, 185, 129, 0.12)",
+      "bounds": {
+        "x": 0.03,
+        "y": 0.915,
+        "w": 0.3,
+        "h": 0.055
+      }
+    }
+  ],
+  "si12-p086": [
+    {
+      "id": "hs-si12-p086-recite",
+      "type": "quran_reader",
+      "lesson_ref": "si-d12",
+      "indicator_label": "🎧 استمع للشاهد القرآني",
+      "highlight_color": "rgba(5, 150, 105, 0.12)",
+      "bounds": {
+        "x": 0.03,
+        "y": 0.012,
+        "w": 0.3,
+        "h": 0.055
+      }
+    },
+    {
+      "id": "hs-si12-p086-explain",
+      "type": "explainable_text",
+      "explanation_ref": "exp-si-d12",
+      "indicator_label": "📖 الشرح والمعاني",
+      "highlight_color": "rgba(180, 83, 9, 0.12)",
+      "bounds": {
+        "x": 0.67,
+        "y": 0.012,
+        "w": 0.3,
+        "h": 0.055
+      }
+    },
+    {
+      "id": "hs-si12-p086-scene",
+      "type": "quran_scene",
+      "scene_ref": "scene-si-d12",
+      "indicator_label": "🕌 مشهد تفاعلي",
+      "highlight_color": "rgba(14, 165, 233, 0.12)",
+      "bounds": {
+        "x": 0.35,
+        "y": 0.012,
+        "w": 0.29,
+        "h": 0.055
+      }
+    },
+    {
+      "id": "hs-si12-p086-quiz",
+      "type": "assessment",
+      "assessment_ref": "quiz-sirah-si-u2",
+      "indicator_label": "✍️ تقويم الوحدة",
+      "highlight_color": "rgba(16, 185, 129, 0.12)",
+      "bounds": {
+        "x": 0.03,
+        "y": 0.915,
+        "w": 0.3,
+        "h": 0.055
+      }
+    }
+  ],
+  "si12-p087": [
+    {
+      "id": "hs-si12-p087-recite",
+      "type": "quran_reader",
+      "lesson_ref": "si-d12",
+      "indicator_label": "🎧 استمع للشاهد القرآني",
+      "highlight_color": "rgba(5, 150, 105, 0.12)",
+      "bounds": {
+        "x": 0.03,
+        "y": 0.012,
+        "w": 0.3,
+        "h": 0.055
+      }
+    },
+    {
+      "id": "hs-si12-p087-explain",
+      "type": "explainable_text",
+      "explanation_ref": "exp-si-d12",
+      "indicator_label": "📖 الشرح والمعاني",
+      "highlight_color": "rgba(180, 83, 9, 0.12)",
+      "bounds": {
+        "x": 0.67,
+        "y": 0.012,
+        "w": 0.3,
+        "h": 0.055
+      }
+    },
+    {
+      "id": "hs-si12-p087-scene",
+      "type": "quran_scene",
+      "scene_ref": "scene-si-d12",
+      "indicator_label": "🕌 مشهد تفاعلي",
+      "highlight_color": "rgba(14, 165, 233, 0.12)",
+      "bounds": {
+        "x": 0.35,
+        "y": 0.012,
+        "w": 0.29,
+        "h": 0.055
+      }
+    },
+    {
+      "id": "hs-si12-p087-quiz",
+      "type": "assessment",
+      "assessment_ref": "quiz-sirah-si-u2",
+      "indicator_label": "✍️ تقويم الوحدة",
+      "highlight_color": "rgba(16, 185, 129, 0.12)",
+      "bounds": {
+        "x": 0.03,
+        "y": 0.915,
+        "w": 0.3,
+        "h": 0.055
+      }
+    }
+  ],
+  "si12-p088": [
+    {
+      "id": "hs-si12-p088-recite",
+      "type": "quran_reader",
+      "lesson_ref": "si-d12",
+      "indicator_label": "🎧 استمع للشاهد القرآني",
+      "highlight_color": "rgba(5, 150, 105, 0.12)",
+      "bounds": {
+        "x": 0.03,
+        "y": 0.012,
+        "w": 0.3,
+        "h": 0.055
+      }
+    },
+    {
+      "id": "hs-si12-p088-explain",
+      "type": "explainable_text",
+      "explanation_ref": "exp-si-d12",
+      "indicator_label": "📖 الشرح والمعاني",
+      "highlight_color": "rgba(180, 83, 9, 0.12)",
+      "bounds": {
+        "x": 0.67,
+        "y": 0.012,
+        "w": 0.3,
+        "h": 0.055
+      }
+    },
+    {
+      "id": "hs-si12-p088-scene",
+      "type": "quran_scene",
+      "scene_ref": "scene-si-d12",
+      "indicator_label": "🕌 مشهد تفاعلي",
+      "highlight_color": "rgba(14, 165, 233, 0.12)",
+      "bounds": {
+        "x": 0.35,
+        "y": 0.012,
+        "w": 0.29,
+        "h": 0.055
+      }
+    },
+    {
+      "id": "hs-si12-p088-quiz",
+      "type": "assessment",
+      "assessment_ref": "quiz-sirah-si-u2",
+      "indicator_label": "✍️ تقويم الوحدة",
+      "highlight_color": "rgba(16, 185, 129, 0.12)",
+      "bounds": {
+        "x": 0.03,
+        "y": 0.915,
+        "w": 0.3,
+        "h": 0.055
+      }
+    }
+  ],
+  "si12-p089": [
+    {
+      "id": "hs-si12-p089-recite",
+      "type": "quran_reader",
+      "lesson_ref": "si-d12",
+      "indicator_label": "🎧 استمع للشاهد القرآني",
+      "highlight_color": "rgba(5, 150, 105, 0.12)",
+      "bounds": {
+        "x": 0.03,
+        "y": 0.012,
+        "w": 0.3,
+        "h": 0.055
+      }
+    },
+    {
+      "id": "hs-si12-p089-explain",
+      "type": "explainable_text",
+      "explanation_ref": "exp-si-d12",
+      "indicator_label": "📖 الشرح والمعاني",
+      "highlight_color": "rgba(180, 83, 9, 0.12)",
+      "bounds": {
+        "x": 0.67,
+        "y": 0.012,
+        "w": 0.3,
+        "h": 0.055
+      }
+    },
+    {
+      "id": "hs-si12-p089-scene",
+      "type": "quran_scene",
+      "scene_ref": "scene-si-d12",
+      "indicator_label": "🕌 مشهد تفاعلي",
+      "highlight_color": "rgba(14, 165, 233, 0.12)",
+      "bounds": {
+        "x": 0.35,
+        "y": 0.012,
+        "w": 0.29,
+        "h": 0.055
+      }
+    },
+    {
+      "id": "hs-si12-p089-quiz",
+      "type": "assessment",
+      "assessment_ref": "quiz-sirah-si-u2",
+      "indicator_label": "✍️ تقويم الوحدة",
+      "highlight_color": "rgba(16, 185, 129, 0.12)",
+      "bounds": {
+        "x": 0.03,
+        "y": 0.915,
+        "w": 0.3,
+        "h": 0.055
+      }
+    }
+  ],
+  "si12-p090": [
+    {
+      "id": "hs-si12-p090-recite",
+      "type": "quran_reader",
+      "lesson_ref": "si-d12",
+      "indicator_label": "🎧 استمع للشاهد القرآني",
+      "highlight_color": "rgba(5, 150, 105, 0.12)",
+      "bounds": {
+        "x": 0.03,
+        "y": 0.012,
+        "w": 0.3,
+        "h": 0.055
+      }
+    },
+    {
+      "id": "hs-si12-p090-explain",
+      "type": "explainable_text",
+      "explanation_ref": "exp-si-d12",
+      "indicator_label": "📖 الشرح والمعاني",
+      "highlight_color": "rgba(180, 83, 9, 0.12)",
+      "bounds": {
+        "x": 0.67,
+        "y": 0.012,
+        "w": 0.3,
+        "h": 0.055
+      }
+    },
+    {
+      "id": "hs-si12-p090-scene",
+      "type": "quran_scene",
+      "scene_ref": "scene-si-d12",
+      "indicator_label": "🕌 مشهد تفاعلي",
+      "highlight_color": "rgba(14, 165, 233, 0.12)",
+      "bounds": {
+        "x": 0.35,
+        "y": 0.012,
+        "w": 0.29,
+        "h": 0.055
+      }
+    },
+    {
+      "id": "hs-si12-p090-quiz",
+      "type": "assessment",
+      "assessment_ref": "quiz-sirah-si-u2",
+      "indicator_label": "✍️ تقويم الوحدة",
+      "highlight_color": "rgba(16, 185, 129, 0.12)",
+      "bounds": {
+        "x": 0.03,
+        "y": 0.915,
+        "w": 0.3,
+        "h": 0.055
+      }
+    }
+  ]
+}

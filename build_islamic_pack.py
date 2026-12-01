@@ -11,6 +11,7 @@ sys.path.insert(0, BASE_DIR)
 
 from build_quran_pack import _enrich_verse_entry
 from islamic_lesson_meta import BOOKS
+from sirah_lesson_meta import SIRAH_META
 
 DATA_DIR = os.path.join(BASE_DIR, "data", "curriculum", "grade12")
 ANDROID_DATA_DIR = os.path.join(BASE_DIR, "thaker-android-src", "assets", "data", "curriculum", "grade12")
@@ -21,6 +22,7 @@ PAGE_RANGE = {
     "iman": (4, 82, -2),
     "hadith": (4, 71, 0),
     "fikh": (4, 75, 0),
+    "sirah": (5, 90, 0),
 }
 
 
@@ -61,9 +63,9 @@ def citation(s, a, catalog):
 
 
 def mcq(qid, question, correct, distractors, explain, answer_index=0):
-    options = [{"text": correct}]
+    options = [{"text": str(correct)}]
     for i, wrong in enumerate(distractors):
-        options.append({"text": wrong, "why_wrong": "الإجابة الصحيحة هي: " + correct})
+        options.append({"text": str(wrong), "why_wrong": "الإجابة الصحيحة هي: " + str(correct)})
     return {
         "id": qid,
         "q": question,
@@ -74,7 +76,7 @@ def mcq(qid, question, correct, distractors, explain, answer_index=0):
 
 
 def build_book(key, meta, source_lessons, catalog):
-    prefix = {"iman": "im", "hadith": "hd", "fikh": "fi"}[key]
+    prefix = {"iman": "im", "hadith": "hd", "fikh": "fi", "sirah": "si"}[key]
     start_pdf, end_pdf, offset = PAGE_RANGE[key]
     refs_by_lesson = {}
     objectives_by_lesson = {}
@@ -163,7 +165,7 @@ def build_book(key, meta, source_lessons, catalog):
         }
         lessons.append(lesson)
 
-        tts_lines = [title + "."] + objectives + [ax["heading"] + ":" for ax in axes]
+        tts_lines = [str(title) + "."] + [str(x) for x in objectives] + [str(ax["heading"]) + ":" for ax in axes]
         explanations[f"exp-{lid}"] = {
             "id": f"exp-{lid}",
             "title": title,
@@ -234,6 +236,14 @@ def build_book(key, meta, source_lessons, catalog):
                 "bounds": {"x": 0.67, "y": 0.012, "w": 0.30, "h": 0.055},
             },
             {
+                "id": f"hs-{page_id}-scene",
+                "type": "quran_scene",
+                "scene_ref": f"scene-{lesson['id']}",
+                "indicator_label": "🕌 مشهد تفاعلي",
+                "highlight_color": "rgba(14, 165, 233, 0.12)",
+                "bounds": {"x": 0.35, "y": 0.012, "w": 0.29, "h": 0.055},
+            },
+            {
                 "id": f"hs-{page_id}-quiz",
                 "type": "assessment",
                 "assessment_ref": unit_quiz,
@@ -249,11 +259,15 @@ def build_book(key, meta, source_lessons, catalog):
         refs = refs_by_lesson[lid]
         others = [l for l in lessons if l["id"] != lid]
         qs = []
+        obj_correct = lesson["objectives"][0] if lesson["objectives"] else lesson["title"]
+        obj_distr = [l["objectives"][0] for l in others if l.get("objectives")]
+        while len(obj_distr) < 3:
+            obj_distr.append(f"هدف من درس {others[len(obj_distr) % len(others)]['title']}")
         qs.append(mcq(
             f"tq-{lid}-01", f"ما أهم أهداف درس «{lesson['title']}»؟",
-            lesson["objectives"][0],
-            [l["objectives"][0] for l in others[:3] if l["objectives"]],
-            f"من أهداف الدرس: {lesson['objectives'][0]}",
+            obj_correct,
+            obj_distr[:3],
+            f"من أهداف الدرس: {obj_correct}",
         ))
         qs.append(mcq(
             f"tq-{lid}-02", f"أي شاهد قرآني ارتبط بدرس «{lesson['title']}»؟",
@@ -291,6 +305,30 @@ def build_book(key, meta, source_lessons, catalog):
             ))
         assessments[f"quiz-{key}-{uid}"] = qs[:12]
 
+    scenes = {}
+    hifz_drills = {}
+    for lesson in lessons:
+        lid = lesson["id"]
+        refs = refs_by_lesson[lid]
+        scene_id = f"scene-{lid}"
+        scenes[scene_id] = {
+            "id": scene_id,
+            "lessonId": lid,
+            "title": lesson["title"],
+            "narration": " ".join(str(x) for x in lesson["objectives"][:2]) or str(lesson["title"]),
+            "verse_refs": [r["ref"] for r in refs[:3]],
+        }
+        hifz_drills[lid] = []
+        for i, r in enumerate(refs[:3], start=1):
+            hifz_drills[lid].append({
+                "id": f"hf-{lid}-{i:02d}",
+                "lessonId": lid,
+                "ayah_ref": r["ref"],
+                "prompt": f"استمع للشاهد {r['ref']} ثم أعد تلاوته بدقة.",
+                "audio_src": catalog[r["ref"]]["audio_src"],
+                "text": catalog[r["ref"]]["uthmani"],
+            })
+
     manifest = {
         "schema_version": "2.0.0",
         "pack_id": f"{key}-g12-interactive-2026",
@@ -315,6 +353,8 @@ def build_book(key, meta, source_lessons, catalog):
         "glossary": glossary,
         "assessments": assessments,
         "taqwim_drills": taqwim_drills,
+        "hifz_drills": hifz_drills,
+        "scenes": scenes,
         "verses": catalog,
     }
 
@@ -334,11 +374,46 @@ def build_book(key, meta, source_lessons, catalog):
           f"{len(assessments)} unit quizzes, bundle {bundle_kb} KB")
 
 
+def build_sirah_source():
+    import re
+    ocr_dir = "/tmp/opencode/islamic_ocr/sirah"
+    lessons = []
+    for idx,(title,primary,extras,(start,end)) in enumerate(SIRAH_META["lessons"], start=1):
+        axes=[]
+        objectives=[]
+        taqwim=[]
+        for pdf_page in range(start,end+1):
+            path=os.path.join(ocr_dir,f"page_{pdf_page:03d}.txt")
+            if not os.path.exists(path): continue
+            lines=[re.sub(r"\s+"," ",l).strip() for l in open(path,encoding='utf-8')]
+            lines=[l for l in lines if len(l)>3 and not re.fullmatch(r'[|\-–_=.\s0-9]+',l)]
+            if not lines: continue
+            for l in lines:
+                if "؟" in l and len(l)<180: taqwim.append(l)
+            head=next((l for l in lines[:4] if len(l)<70 and "الدرس" not in l), f"محور الدرس {idx} — ص {pdf_page}")
+            paras=[l for l in lines if l!=head and "الدرس" not in l][:8]
+            if paras:
+                axes.append({"heading":head[:80], "page":pdf_page, "paragraphs":paras})
+        # derive simple objectives from early lines
+        for ax in axes[:3]:
+            for p in ax["paragraphs"][:2]:
+                if len(p)<90 and ("يتوقع" in p or p.startswith("يبين") or p.startswith("يوضح") or p.startswith("يذكر")):
+                    objectives.append(re.sub(r'^[\s\d\-–.]+','',p))
+        objectives=list(dict.fromkeys(objectives))[:5]
+        lessons.append({
+            "id":f"si-d{idx:02d}","p_start":start,"p_end":end,
+            "objectives":objectives,"axes":axes,"taqwim":list(dict.fromkeys(taqwim))[:8]
+        })
+    return lessons
+
+
 def main():
     source = json.load(open(SOURCE, encoding="utf-8"))
     catalog = build_verse_catalog()
     for key, meta in BOOKS.items():
         build_book(key, meta, source[key], catalog)
+    sirah_source = source.get("sirah") or build_sirah_source()
+    build_book("sirah", SIRAH_META, sirah_source, catalog)
 
 
 if __name__ == "__main__":

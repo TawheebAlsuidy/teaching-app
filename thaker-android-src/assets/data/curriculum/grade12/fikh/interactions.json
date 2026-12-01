@@ -27,6 +27,19 @@
       }
     },
     {
+      "id": "hs-fi12-p004-scene",
+      "type": "quran_scene",
+      "scene_ref": "scene-fi-d01",
+      "indicator_label": "🕌 مشهد تفاعلي",
+      "highlight_color": "rgba(14, 165, 233, 0.12)",
+      "bounds": {
+        "x": 0.35,
+        "y": 0.012,
+        "w": 0.29,
+        "h": 0.055
+      }
+    },
+    {
       "id": "hs-fi12-p004-quiz",
       "type": "assessment",
       "assessment_ref": "quiz-fikh-fi-u1",
@@ -64,6 +77,19 @@
         "x": 0.67,
         "y": 0.012,
         "w": 0.3,
+        "h": 0.055
+      }
+    },
+    {
+      "id": "hs-fi12-p005-scene",
+      "type": "quran_scene",
+      "scene_ref": "scene-fi-d01",
+      "indicator_label": "🕌 مشهد تفاعلي",
+      "highlight_color": "rgba(14, 165, 233, 0.12)",
+      "bounds": {
+        "x": 0.35,
+        "y": 0.012,
+        "w": 0.29,
         "h": 0.055
       }
     },
@@ -109,6 +135,19 @@
       }
     },
     {
+      "id": "hs-fi12-p006-scene",
+      "type": "quran_scene",
+      "scene_ref": "scene-fi-d01",
+      "indicator_label": "🕌 مشهد تفاعلي",
+      "highlight_color": "rgba(14, 165, 233, 0.12)",
+      "bounds": {
+        "x": 0.35,
+        "y": 0.012,
+        "w": 0.29,
+        "h": 0.055
+      }
+    },
+    {
       "id": "hs-fi12-p006-quiz",
       "type": "assessment",
       "assessment_ref": "quiz-fikh-fi-u1",
@@ -146,6 +185,19 @@
         "x": 0.67,
         "y": 0.012,
         "w": 0.3,
+        "h": 0.055
+      }
+    },
+    {
+      "id": "hs-fi12-p007-scene",
+      "type": "quran_scene",
+      "scene_ref": "scene-fi-d01",
+      "indicator_label": "🕌 مشهد تفاعلي",
+      "highlight_color": "rgba(14, 165, 233, 0.12)",
+      "bounds": {
+        "x": 0.35,
+        "y": 0.012,
+        "w": 0.29,
         "h": 0.055
       }
     },
@@ -191,6 +243,19 @@
       }
     },
     {
+      "id": "hs-fi12-p008-scene",
+      "type": "quran_scene",
+      "scene_ref": "scene-fi-d01",
+      "indicator_label": "🕌 مشهد تفاعلي",
+      "highlight_color": "rgba(14, 165, 233, 0.12)",
+      "bounds": {
+        "x": 0.35,
+        "y": 0.012,
+        "w": 0.29,
+        "h": 0.055
+      }
+    },
+    {
       "id": "hs-fi12-p008-quiz",
       "type": "assessment",
       "assessment_ref": "quiz-fikh-fi-u1",
@@ -228,6 +293,19 @@
         "x": 0.67,
         "y": 0.012,
         "w": 0.3,
+        "h": 0.055
+      }
+    },
+    {
+      "id": "hs-fi12-p009-scene",
+      "type": "quran_scene",
+      "scene_ref": "scene-fi-d01",
+      "indicator_label": "🕌 مشهد تفاعلي",
+      "highlight_color": "rgba(14, 165, 233, 0.12)",
+      "bounds": {
+        "x": 0.35,
+        "y": 0.012,
+        "w": 0.29,
         "h": 0.055
       }
     },
@@ -273,6 +351,19 @@
       }
     },
     {
+      "id": "hs-fi12-p010-scene",
+      "type": "quran_scene",
+      "scene_ref": "scene-fi-d01",
+      "indicator_label": "🕌 مشهد تفاعلي",
+      "highlight_color": "rgba(14, 165, 233, 0.12)",
+      "bounds": {
+        "x": 0.35,
+        "y": 0.012,
+        "w": 0.29,
+        "h": 0.055
+      }
+    },
+    {
       "id": "hs-fi12-p010-quiz",
       "type": "assessment",
       "assessment_ref": "quiz-fikh-fi-u1",
@@ -310,6 +401,19 @@
         "x": 0.67,
         "y": 0.012,
         "w": 0.3,
+        "h": 0.055
+      }
+    },
+    {
+      "id": "hs-fi12-p011-scene",
+      "type": "quran_scene",
+      "scene_ref": "scene-fi-d01",
+      "indicator_label": "🕌 مشهد تفاعلي",
+      "highlight_color": "rgba(14, 165, 233, 0.12)",
+      "bounds": {
+        "x": 0.35,
+        "y": 0.012,
+        "w": 0.29,
         "h": 0.055
       }
     },
@@ -355,6 +459,19 @@
       }
     },
     {
+      "id": "hs-fi12-p012-scene",
+      "type": "quran_scene",
+      "scene_ref": "scene-fi-d01",
+      "indicator_label": "🕌 مشهد تفاعلي",
+      "highlight_color": "rgba(14, 165, 233, 0.12)",
+      "bounds": {
+        "x": 0.35,
+        "y": 0.012,
+        "w": 0.29,
+        "h": 0.055
+      }
+    },
+    {
       "id": "hs-fi12-p012-quiz",
       "type": "assessment",
       "assessment_ref": "quiz-fikh-fi-u1",
@@ -392,6 +509,19 @@
         "x": 0.67,
         "y": 0.012,
         "w": 0.3,
+        "h": 0.055
+      }
+    },
+    {
+      "id": "hs-fi12-p013-scene",
+      "type": "quran_scene",
+      "scene_ref": "scene-fi-d01",
+      "indicator_label": "🕌 مشهد تفاعلي",
+      "highlight_color": "rgba(14, 165, 233, 0.12)",
+      "bounds": {
+        "x": 0.35,
+        "y": 0.012,
+        "w": 0.29,
         "h": 0.055
       }
     },
@@ -437,6 +567,19 @@
       }
     },
     {
+      "id": "hs-fi12-p014-scene",
+      "type": "quran_scene",
+      "scene_ref": "scene-fi-d01",
+      "indicator_label": "🕌 مشهد تفاعلي",
+      "highlight_color": "rgba(14, 165, 233, 0.12)",
+      "bounds": {
+        "x": 0.35,
+        "y": 0.012,
+        "w": 0.29,
+        "h": 0.055
+      }
+    },
+    {
       "id": "hs-fi12-p014-quiz",
       "type": "assessment",
       "assessment_ref": "quiz-fikh-fi-u1",
@@ -474,6 +617,19 @@
         "x": 0.67,
         "y": 0.012,
         "w": 0.3,
+        "h": 0.055
+      }
+    },
+    {
+      "id": "hs-fi12-p015-scene",
+      "type": "quran_scene",
+      "scene_ref": "scene-fi-d02",
+      "indicator_label": "🕌 مشهد تفاعلي",
+      "highlight_color": "rgba(14, 165, 233, 0.12)",
+      "bounds": {
+        "x": 0.35,
+        "y": 0.012,
+        "w": 0.29,
         "h": 0.055
       }
     },
@@ -519,6 +675,19 @@
       }
     },
     {
+      "id": "hs-fi12-p016-scene",
+      "type": "quran_scene",
+      "scene_ref": "scene-fi-d02",
+      "indicator_label": "🕌 مشهد تفاعلي",
+      "highlight_color": "rgba(14, 165, 233, 0.12)",
+      "bounds": {
+        "x": 0.35,
+        "y": 0.012,
+        "w": 0.29,
+        "h": 0.055
+      }
+    },
+    {
       "id": "hs-fi12-p016-quiz",
       "type": "assessment",
       "assessment_ref": "quiz-fikh-fi-u1",
@@ -556,6 +725,19 @@
         "x": 0.67,
         "y": 0.012,
         "w": 0.3,
+        "h": 0.055
+      }
+    },
+    {
+      "id": "hs-fi12-p017-scene",
+      "type": "quran_scene",
+      "scene_ref": "scene-fi-d02",
+      "indicator_label": "🕌 مشهد تفاعلي",
+      "highlight_color": "rgba(14, 165, 233, 0.12)",
+      "bounds": {
+        "x": 0.35,
+        "y": 0.012,
+        "w": 0.29,
         "h": 0.055
       }
     },
@@ -601,6 +783,19 @@
       }
     },
     {
+      "id": "hs-fi12-p018-scene",
+      "type": "quran_scene",
+      "scene_ref": "scene-fi-d02",
+      "indicator_label": "🕌 مشهد تفاعلي",
+      "highlight_color": "rgba(14, 165, 233, 0.12)",
+      "bounds": {
+        "x": 0.35,
+        "y": 0.012,
+        "w": 0.29,
+        "h": 0.055
+      }
+    },
+    {
       "id": "hs-fi12-p018-quiz",
       "type": "assessment",
       "assessment_ref": "quiz-fikh-fi-u1",
@@ -638,6 +833,19 @@
         "x": 0.67,
         "y": 0.012,
         "w": 0.3,
+        "h": 0.055
+      }
+    },
+    {
+      "id": "hs-fi12-p019-scene",
+      "type": "quran_scene",
+      "scene_ref": "scene-fi-d02",
+      "indicator_label": "🕌 مشهد تفاعلي",
+      "highlight_color": "rgba(14, 165, 233, 0.12)",
+      "bounds": {
+        "x": 0.35,
+        "y": 0.012,
+        "w": 0.29,
         "h": 0.055
       }
     },
@@ -683,6 +891,19 @@
       }
     },
     {
+      "id": "hs-fi12-p020-scene",
+      "type": "quran_scene",
+      "scene_ref": "scene-fi-d02",
+      "indicator_label": "🕌 مشهد تفاعلي",
+      "highlight_color": "rgba(14, 165, 233, 0.12)",
+      "bounds": {
+        "x": 0.35,
+        "y": 0.012,
+        "w": 0.29,
+        "h": 0.055
+      }
+    },
+    {
       "id": "hs-fi12-p020-quiz",
       "type": "assessment",
       "assessment_ref": "quiz-fikh-fi-u1",
@@ -720,6 +941,19 @@
         "x": 0.67,
         "y": 0.012,
         "w": 0.3,
+        "h": 0.055
+      }
+    },
+    {
+      "id": "hs-fi12-p021-scene",
+      "type": "quran_scene",
+      "scene_ref": "scene-fi-d03",
+      "indicator_label": "🕌 مشهد تفاعلي",
+      "highlight_color": "rgba(14, 165, 233, 0.12)",
+      "bounds": {
+        "x": 0.35,
+        "y": 0.012,
+        "w": 0.29,
         "h": 0.055
       }
     },
@@ -765,6 +999,19 @@
       }
     },
     {
+      "id": "hs-fi12-p022-scene",
+      "type": "quran_scene",
+      "scene_ref": "scene-fi-d03",
+      "indicator_label": "🕌 مشهد تفاعلي",
+      "highlight_color": "rgba(14, 165, 233, 0.12)",
+      "bounds": {
+        "x": 0.35,
+        "y": 0.012,
+        "w": 0.29,
+        "h": 0.055
+      }
+    },
+    {
       "id": "hs-fi12-p022-quiz",
       "type": "assessment",
       "assessment_ref": "quiz-fikh-fi-u1",
@@ -802,6 +1049,19 @@
         "x": 0.67,
         "y": 0.012,
         "w": 0.3,
+        "h": 0.055
+      }
+    },
+    {
+      "id": "hs-fi12-p023-scene",
+      "type": "quran_scene",
+      "scene_ref": "scene-fi-d03",
+      "indicator_label": "🕌 مشهد تفاعلي",
+      "highlight_color": "rgba(14, 165, 233, 0.12)",
+      "bounds": {
+        "x": 0.35,
+        "y": 0.012,
+        "w": 0.29,
         "h": 0.055
       }
     },
@@ -847,6 +1107,19 @@
       }
     },
     {
+      "id": "hs-fi12-p024-scene",
+      "type": "quran_scene",
+      "scene_ref": "scene-fi-d03",
+      "indicator_label": "🕌 مشهد تفاعلي",
+      "highlight_color": "rgba(14, 165, 233, 0.12)",
+      "bounds": {
+        "x": 0.35,
+        "y": 0.012,
+        "w": 0.29,
+        "h": 0.055
+      }
+    },
+    {
       "id": "hs-fi12-p024-quiz",
       "type": "assessment",
       "assessment_ref": "quiz-fikh-fi-u1",
@@ -884,6 +1157,19 @@
         "x": 0.67,
         "y": 0.012,
         "w": 0.3,
+        "h": 0.055
+      }
+    },
+    {
+      "id": "hs-fi12-p025-scene",
+      "type": "quran_scene",
+      "scene_ref": "scene-fi-d04",
+      "indicator_label": "🕌 مشهد تفاعلي",
+      "highlight_color": "rgba(14, 165, 233, 0.12)",
+      "bounds": {
+        "x": 0.35,
+        "y": 0.012,
+        "w": 0.29,
         "h": 0.055
       }
     },
@@ -929,6 +1215,19 @@
       }
     },
     {
+      "id": "hs-fi12-p026-scene",
+      "type": "quran_scene",
+      "scene_ref": "scene-fi-d04",
+      "indicator_label": "🕌 مشهد تفاعلي",
+      "highlight_color": "rgba(14, 165, 233, 0.12)",
+      "bounds": {
+        "x": 0.35,
+        "y": 0.012,
+        "w": 0.29,
+        "h": 0.055
+      }
+    },
+    {
       "id": "hs-fi12-p026-quiz",
       "type": "assessment",
       "assessment_ref": "quiz-fikh-fi-u1",
@@ -966,6 +1265,19 @@
         "x": 0.67,
         "y": 0.012,
         "w": 0.3,
+        "h": 0.055
+      }
+    },
+    {
+      "id": "hs-fi12-p027-scene",
+      "type": "quran_scene",
+      "scene_ref": "scene-fi-d04",
+      "indicator_label": "🕌 مشهد تفاعلي",
+      "highlight_color": "rgba(14, 165, 233, 0.12)",
+      "bounds": {
+        "x": 0.35,
+        "y": 0.012,
+        "w": 0.29,
         "h": 0.055
       }
     },
@@ -1011,6 +1323,19 @@
       }
     },
     {
+      "id": "hs-fi12-p028-scene",
+      "type": "quran_scene",
+      "scene_ref": "scene-fi-d04",
+      "indicator_label": "🕌 مشهد تفاعلي",
+      "highlight_color": "rgba(14, 165, 233, 0.12)",
+      "bounds": {
+        "x": 0.35,
+        "y": 0.012,
+        "w": 0.29,
+        "h": 0.055
+      }
+    },
+    {
       "id": "hs-fi12-p028-quiz",
       "type": "assessment",
       "assessment_ref": "quiz-fikh-fi-u1",
@@ -1048,6 +1373,19 @@
         "x": 0.67,
         "y": 0.012,
         "w": 0.3,
+        "h": 0.055
+      }
+    },
+    {
+      "id": "hs-fi12-p029-scene",
+      "type": "quran_scene",
+      "scene_ref": "scene-fi-d04",
+      "indicator_label": "🕌 مشهد تفاعلي",
+      "highlight_color": "rgba(14, 165, 233, 0.12)",
+      "bounds": {
+        "x": 0.35,
+        "y": 0.012,
+        "w": 0.29,
         "h": 0.055
       }
     },
@@ -1093,6 +1431,19 @@
       }
     },
     {
+      "id": "hs-fi12-p030-scene",
+      "type": "quran_scene",
+      "scene_ref": "scene-fi-d04",
+      "indicator_label": "🕌 مشهد تفاعلي",
+      "highlight_color": "rgba(14, 165, 233, 0.12)",
+      "bounds": {
+        "x": 0.35,
+        "y": 0.012,
+        "w": 0.29,
+        "h": 0.055
+      }
+    },
+    {
       "id": "hs-fi12-p030-quiz",
       "type": "assessment",
       "assessment_ref": "quiz-fikh-fi-u1",
@@ -1130,6 +1481,19 @@
         "x": 0.67,
         "y": 0.012,
         "w": 0.3,
+        "h": 0.055
+      }
+    },
+    {
+      "id": "hs-fi12-p031-scene",
+      "type": "quran_scene",
+      "scene_ref": "scene-fi-d05",
+      "indicator_label": "🕌 مشهد تفاعلي",
+      "highlight_color": "rgba(14, 165, 233, 0.12)",
+      "bounds": {
+        "x": 0.35,
+        "y": 0.012,
+        "w": 0.29,
         "h": 0.055
       }
     },
@@ -1175,6 +1539,19 @@
       }
     },
     {
+      "id": "hs-fi12-p032-scene",
+      "type": "quran_scene",
+      "scene_ref": "scene-fi-d05",
+      "indicator_label": "🕌 مشهد تفاعلي",
+      "highlight_color": "rgba(14, 165, 233, 0.12)",
+      "bounds": {
+        "x": 0.35,
+        "y": 0.012,
+        "w": 0.29,
+        "h": 0.055
+      }
+    },
+    {
       "id": "hs-fi12-p032-quiz",
       "type": "assessment",
       "assessment_ref": "quiz-fikh-fi-u1",
@@ -1212,6 +1589,19 @@
         "x": 0.67,
         "y": 0.012,
         "w": 0.3,
+        "h": 0.055
+      }
+    },
+    {
+      "id": "hs-fi12-p033-scene",
+      "type": "quran_scene",
+      "scene_ref": "scene-fi-d05",
+      "indicator_label": "🕌 مشهد تفاعلي",
+      "highlight_color": "rgba(14, 165, 233, 0.12)",
+      "bounds": {
+        "x": 0.35,
+        "y": 0.012,
+        "w": 0.29,
         "h": 0.055
       }
     },
@@ -1257,6 +1647,19 @@
       }
     },
     {
+      "id": "hs-fi12-p034-scene",
+      "type": "quran_scene",
+      "scene_ref": "scene-fi-d05",
+      "indicator_label": "🕌 مشهد تفاعلي",
+      "highlight_color": "rgba(14, 165, 233, 0.12)",
+      "bounds": {
+        "x": 0.35,
+        "y": 0.012,
+        "w": 0.29,
+        "h": 0.055
+      }
+    },
+    {
       "id": "hs-fi12-p034-quiz",
       "type": "assessment",
       "assessment_ref": "quiz-fikh-fi-u1",
@@ -1294,6 +1697,19 @@
         "x": 0.67,
         "y": 0.012,
         "w": 0.3,
+        "h": 0.055
+      }
+    },
+    {
+      "id": "hs-fi12-p035-scene",
+      "type": "quran_scene",
+      "scene_ref": "scene-fi-d06",
+      "indicator_label": "🕌 مشهد تفاعلي",
+      "highlight_color": "rgba(14, 165, 233, 0.12)",
+      "bounds": {
+        "x": 0.35,
+        "y": 0.012,
+        "w": 0.29,
         "h": 0.055
       }
     },
@@ -1339,6 +1755,19 @@
       }
     },
     {
+      "id": "hs-fi12-p036-scene",
+      "type": "quran_scene",
+      "scene_ref": "scene-fi-d06",
+      "indicator_label": "🕌 مشهد تفاعلي",
+      "highlight_color": "rgba(14, 165, 233, 0.12)",
+      "bounds": {
+        "x": 0.35,
+        "y": 0.012,
+        "w": 0.29,
+        "h": 0.055
+      }
+    },
+    {
       "id": "hs-fi12-p036-quiz",
       "type": "assessment",
       "assessment_ref": "quiz-fikh-fi-u1",
@@ -1376,6 +1805,19 @@
         "x": 0.67,
         "y": 0.012,
         "w": 0.3,
+        "h": 0.055
+      }
+    },
+    {
+      "id": "hs-fi12-p037-scene",
+      "type": "quran_scene",
+      "scene_ref": "scene-fi-d06",
+      "indicator_label": "🕌 مشهد تفاعلي",
+      "highlight_color": "rgba(14, 165, 233, 0.12)",
+      "bounds": {
+        "x": 0.35,
+        "y": 0.012,
+        "w": 0.29,
         "h": 0.055
       }
     },
@@ -1421,6 +1863,19 @@
       }
     },
     {
+      "id": "hs-fi12-p038-scene",
+      "type": "quran_scene",
+      "scene_ref": "scene-fi-d06",
+      "indicator_label": "🕌 مشهد تفاعلي",
+      "highlight_color": "rgba(14, 165, 233, 0.12)",
+      "bounds": {
+        "x": 0.35,
+        "y": 0.012,
+        "w": 0.29,
+        "h": 0.055
+      }
+    },
+    {
       "id": "hs-fi12-p038-quiz",
       "type": "assessment",
       "assessment_ref": "quiz-fikh-fi-u1",
@@ -1458,6 +1913,19 @@
         "x": 0.67,
         "y": 0.012,
         "w": 0.3,
+        "h": 0.055
+      }
+    },
+    {
+      "id": "hs-fi12-p039-scene",
+      "type": "quran_scene",
+      "scene_ref": "scene-fi-d07",
+      "indicator_label": "🕌 مشهد تفاعلي",
+      "highlight_color": "rgba(14, 165, 233, 0.12)",
+      "bounds": {
+        "x": 0.35,
+        "y": 0.012,
+        "w": 0.29,
         "h": 0.055
       }
     },
@@ -1503,6 +1971,19 @@
       }
     },
     {
+      "id": "hs-fi12-p040-scene",
+      "type": "quran_scene",
+      "scene_ref": "scene-fi-d07",
+      "indicator_label": "🕌 مشهد تفاعلي",
+      "highlight_color": "rgba(14, 165, 233, 0.12)",
+      "bounds": {
+        "x": 0.35,
+        "y": 0.012,
+        "w": 0.29,
+        "h": 0.055
+      }
+    },
+    {
       "id": "hs-fi12-p040-quiz",
       "type": "assessment",
       "assessment_ref": "quiz-fikh-fi-u1",
@@ -1540,6 +2021,19 @@
         "x": 0.67,
         "y": 0.012,
         "w": 0.3,
+        "h": 0.055
+      }
+    },
+    {
+      "id": "hs-fi12-p041-scene",
+      "type": "quran_scene",
+      "scene_ref": "scene-fi-d07",
+      "indicator_label": "🕌 مشهد تفاعلي",
+      "highlight_color": "rgba(14, 165, 233, 0.12)",
+      "bounds": {
+        "x": 0.35,
+        "y": 0.012,
+        "w": 0.29,
         "h": 0.055
       }
     },
@@ -1585,6 +2079,19 @@
       }
     },
     {
+      "id": "hs-fi12-p042-scene",
+      "type": "quran_scene",
+      "scene_ref": "scene-fi-d07",
+      "indicator_label": "🕌 مشهد تفاعلي",
+      "highlight_color": "rgba(14, 165, 233, 0.12)",
+      "bounds": {
+        "x": 0.35,
+        "y": 0.012,
+        "w": 0.29,
+        "h": 0.055
+      }
+    },
+    {
       "id": "hs-fi12-p042-quiz",
       "type": "assessment",
       "assessment_ref": "quiz-fikh-fi-u1",
@@ -1622,6 +2129,19 @@
         "x": 0.67,
         "y": 0.012,
         "w": 0.3,
+        "h": 0.055
+      }
+    },
+    {
+      "id": "hs-fi12-p043-scene",
+      "type": "quran_scene",
+      "scene_ref": "scene-fi-d08",
+      "indicator_label": "🕌 مشهد تفاعلي",
+      "highlight_color": "rgba(14, 165, 233, 0.12)",
+      "bounds": {
+        "x": 0.35,
+        "y": 0.012,
+        "w": 0.29,
         "h": 0.055
       }
     },
@@ -1667,6 +2187,19 @@
       }
     },
     {
+      "id": "hs-fi12-p044-scene",
+      "type": "quran_scene",
+      "scene_ref": "scene-fi-d08",
+      "indicator_label": "🕌 مشهد تفاعلي",
+      "highlight_color": "rgba(14, 165, 233, 0.12)",
+      "bounds": {
+        "x": 0.35,
+        "y": 0.012,
+        "w": 0.29,
+        "h": 0.055
+      }
+    },
+    {
       "id": "hs-fi12-p044-quiz",
       "type": "assessment",
       "assessment_ref": "quiz-fikh-fi-u1",
@@ -1704,6 +2237,19 @@
         "x": 0.67,
         "y": 0.012,
         "w": 0.3,
+        "h": 0.055
+      }
+    },
+    {
+      "id": "hs-fi12-p045-scene",
+      "type": "quran_scene",
+      "scene_ref": "scene-fi-d08",
+      "indicator_label": "🕌 مشهد تفاعلي",
+      "highlight_color": "rgba(14, 165, 233, 0.12)",
+      "bounds": {
+        "x": 0.35,
+        "y": 0.012,
+        "w": 0.29,
         "h": 0.055
       }
     },
@@ -1749,6 +2295,19 @@
       }
     },
     {
+      "id": "hs-fi12-p046-scene",
+      "type": "quran_scene",
+      "scene_ref": "scene-fi-d08",
+      "indicator_label": "🕌 مشهد تفاعلي",
+      "highlight_color": "rgba(14, 165, 233, 0.12)",
+      "bounds": {
+        "x": 0.35,
+        "y": 0.012,
+        "w": 0.29,
+        "h": 0.055
+      }
+    },
+    {
       "id": "hs-fi12-p046-quiz",
       "type": "assessment",
       "assessment_ref": "quiz-fikh-fi-u1",
@@ -1786,6 +2345,19 @@
         "x": 0.67,
         "y": 0.012,
         "w": 0.3,
+        "h": 0.055
+      }
+    },
+    {
+      "id": "hs-fi12-p047-scene",
+      "type": "quran_scene",
+      "scene_ref": "scene-fi-d09",
+      "indicator_label": "🕌 مشهد تفاعلي",
+      "highlight_color": "rgba(14, 165, 233, 0.12)",
+      "bounds": {
+        "x": 0.35,
+        "y": 0.012,
+        "w": 0.29,
         "h": 0.055
       }
     },
@@ -1831,6 +2403,19 @@
       }
     },
     {
+      "id": "hs-fi12-p048-scene",
+      "type": "quran_scene",
+      "scene_ref": "scene-fi-d09",
+      "indicator_label": "🕌 مشهد تفاعلي",
+      "highlight_color": "rgba(14, 165, 233, 0.12)",
+      "bounds": {
+        "x": 0.35,
+        "y": 0.012,
+        "w": 0.29,
+        "h": 0.055
+      }
+    },
+    {
       "id": "hs-fi12-p048-quiz",
       "type": "assessment",
       "assessment_ref": "quiz-fikh-fi-u1",
@@ -1868,6 +2453,19 @@
         "x": 0.67,
         "y": 0.012,
         "w": 0.3,
+        "h": 0.055
+      }
+    },
+    {
+      "id": "hs-fi12-p049-scene",
+      "type": "quran_scene",
+      "scene_ref": "scene-fi-d09",
+      "indicator_label": "🕌 مشهد تفاعلي",
+      "highlight_color": "rgba(14, 165, 233, 0.12)",
+      "bounds": {
+        "x": 0.35,
+        "y": 0.012,
+        "w": 0.29,
         "h": 0.055
       }
     },
@@ -1913,6 +2511,19 @@
       }
     },
     {
+      "id": "hs-fi12-p050-scene",
+      "type": "quran_scene",
+      "scene_ref": "scene-fi-d09",
+      "indicator_label": "🕌 مشهد تفاعلي",
+      "highlight_color": "rgba(14, 165, 233, 0.12)",
+      "bounds": {
+        "x": 0.35,
+        "y": 0.012,
+        "w": 0.29,
+        "h": 0.055
+      }
+    },
+    {
       "id": "hs-fi12-p050-quiz",
       "type": "assessment",
       "assessment_ref": "quiz-fikh-fi-u1",
@@ -1950,6 +2561,19 @@
         "x": 0.67,
         "y": 0.012,
         "w": 0.3,
+        "h": 0.055
+      }
+    },
+    {
+      "id": "hs-fi12-p051-scene",
+      "type": "quran_scene",
+      "scene_ref": "scene-fi-d09",
+      "indicator_label": "🕌 مشهد تفاعلي",
+      "highlight_color": "rgba(14, 165, 233, 0.12)",
+      "bounds": {
+        "x": 0.35,
+        "y": 0.012,
+        "w": 0.29,
         "h": 0.055
       }
     },
@@ -1995,6 +2619,19 @@
       }
     },
     {
+      "id": "hs-fi12-p052-scene",
+      "type": "quran_scene",
+      "scene_ref": "scene-fi-d09",
+      "indicator_label": "🕌 مشهد تفاعلي",
+      "highlight_color": "rgba(14, 165, 233, 0.12)",
+      "bounds": {
+        "x": 0.35,
+        "y": 0.012,
+        "w": 0.29,
+        "h": 0.055
+      }
+    },
+    {
       "id": "hs-fi12-p052-quiz",
       "type": "assessment",
       "assessment_ref": "quiz-fikh-fi-u1",
@@ -2032,6 +2669,19 @@
         "x": 0.67,
         "y": 0.012,
         "w": 0.3,
+        "h": 0.055
+      }
+    },
+    {
+      "id": "hs-fi12-p053-scene",
+      "type": "quran_scene",
+      "scene_ref": "scene-fi-d10",
+      "indicator_label": "🕌 مشهد تفاعلي",
+      "highlight_color": "rgba(14, 165, 233, 0.12)",
+      "bounds": {
+        "x": 0.35,
+        "y": 0.012,
+        "w": 0.29,
         "h": 0.055
       }
     },
@@ -2077,6 +2727,19 @@
       }
     },
     {
+      "id": "hs-fi12-p054-scene",
+      "type": "quran_scene",
+      "scene_ref": "scene-fi-d10",
+      "indicator_label": "🕌 مشهد تفاعلي",
+      "highlight_color": "rgba(14, 165, 233, 0.12)",
+      "bounds": {
+        "x": 0.35,
+        "y": 0.012,
+        "w": 0.29,
+        "h": 0.055
+      }
+    },
+    {
       "id": "hs-fi12-p054-quiz",
       "type": "assessment",
       "assessment_ref": "quiz-fikh-fi-u1",
@@ -2114,6 +2777,19 @@
         "x": 0.67,
         "y": 0.012,
         "w": 0.3,
+        "h": 0.055
+      }
+    },
+    {
+      "id": "hs-fi12-p055-scene",
+      "type": "quran_scene",
+      "scene_ref": "scene-fi-d10",
+      "indicator_label": "🕌 مشهد تفاعلي",
+      "highlight_color": "rgba(14, 165, 233, 0.12)",
+      "bounds": {
+        "x": 0.35,
+        "y": 0.012,
+        "w": 0.29,
         "h": 0.055
       }
     },
@@ -2159,6 +2835,19 @@
       }
     },
     {
+      "id": "hs-fi12-p056-scene",
+      "type": "quran_scene",
+      "scene_ref": "scene-fi-d10",
+      "indicator_label": "🕌 مشهد تفاعلي",
+      "highlight_color": "rgba(14, 165, 233, 0.12)",
+      "bounds": {
+        "x": 0.35,
+        "y": 0.012,
+        "w": 0.29,
+        "h": 0.055
+      }
+    },
+    {
       "id": "hs-fi12-p056-quiz",
       "type": "assessment",
       "assessment_ref": "quiz-fikh-fi-u1",
@@ -2196,6 +2885,19 @@
         "x": 0.67,
         "y": 0.012,
         "w": 0.3,
+        "h": 0.055
+      }
+    },
+    {
+      "id": "hs-fi12-p057-scene",
+      "type": "quran_scene",
+      "scene_ref": "scene-fi-d10",
+      "indicator_label": "🕌 مشهد تفاعلي",
+      "highlight_color": "rgba(14, 165, 233, 0.12)",
+      "bounds": {
+        "x": 0.35,
+        "y": 0.012,
+        "w": 0.29,
         "h": 0.055
       }
     },
@@ -2241,6 +2943,19 @@
       }
     },
     {
+      "id": "hs-fi12-p058-scene",
+      "type": "quran_scene",
+      "scene_ref": "scene-fi-d10",
+      "indicator_label": "🕌 مشهد تفاعلي",
+      "highlight_color": "rgba(14, 165, 233, 0.12)",
+      "bounds": {
+        "x": 0.35,
+        "y": 0.012,
+        "w": 0.29,
+        "h": 0.055
+      }
+    },
+    {
       "id": "hs-fi12-p058-quiz",
       "type": "assessment",
       "assessment_ref": "quiz-fikh-fi-u1",
@@ -2278,6 +2993,19 @@
         "x": 0.67,
         "y": 0.012,
         "w": 0.3,
+        "h": 0.055
+      }
+    },
+    {
+      "id": "hs-fi12-p059-scene",
+      "type": "quran_scene",
+      "scene_ref": "scene-fi-d11",
+      "indicator_label": "🕌 مشهد تفاعلي",
+      "highlight_color": "rgba(14, 165, 233, 0.12)",
+      "bounds": {
+        "x": 0.35,
+        "y": 0.012,
+        "w": 0.29,
         "h": 0.055
       }
     },
@@ -2323,6 +3051,19 @@
       }
     },
     {
+      "id": "hs-fi12-p060-scene",
+      "type": "quran_scene",
+      "scene_ref": "scene-fi-d11",
+      "indicator_label": "🕌 مشهد تفاعلي",
+      "highlight_color": "rgba(14, 165, 233, 0.12)",
+      "bounds": {
+        "x": 0.35,
+        "y": 0.012,
+        "w": 0.29,
+        "h": 0.055
+      }
+    },
+    {
       "id": "hs-fi12-p060-quiz",
       "type": "assessment",
       "assessment_ref": "quiz-fikh-fi-u2",
@@ -2360,6 +3101,19 @@
         "x": 0.67,
         "y": 0.012,
         "w": 0.3,
+        "h": 0.055
+      }
+    },
+    {
+      "id": "hs-fi12-p061-scene",
+      "type": "quran_scene",
+      "scene_ref": "scene-fi-d11",
+      "indicator_label": "🕌 مشهد تفاعلي",
+      "highlight_color": "rgba(14, 165, 233, 0.12)",
+      "bounds": {
+        "x": 0.35,
+        "y": 0.012,
+        "w": 0.29,
         "h": 0.055
       }
     },
@@ -2405,6 +3159,19 @@
       }
     },
     {
+      "id": "hs-fi12-p062-scene",
+      "type": "quran_scene",
+      "scene_ref": "scene-fi-d11",
+      "indicator_label": "🕌 مشهد تفاعلي",
+      "highlight_color": "rgba(14, 165, 233, 0.12)",
+      "bounds": {
+        "x": 0.35,
+        "y": 0.012,
+        "w": 0.29,
+        "h": 0.055
+      }
+    },
+    {
       "id": "hs-fi12-p062-quiz",
       "type": "assessment",
       "assessment_ref": "quiz-fikh-fi-u2",
@@ -2442,6 +3209,19 @@
         "x": 0.67,
         "y": 0.012,
         "w": 0.3,
+        "h": 0.055
+      }
+    },
+    {
+      "id": "hs-fi12-p063-scene",
+      "type": "quran_scene",
+      "scene_ref": "scene-fi-d12",
+      "indicator_label": "🕌 مشهد تفاعلي",
+      "highlight_color": "rgba(14, 165, 233, 0.12)",
+      "bounds": {
+        "x": 0.35,
+        "y": 0.012,
+        "w": 0.29,
         "h": 0.055
       }
     },
@@ -2487,6 +3267,19 @@
       }
     },
     {
+      "id": "hs-fi12-p064-scene",
+      "type": "quran_scene",
+      "scene_ref": "scene-fi-d12",
+      "indicator_label": "🕌 مشهد تفاعلي",
+      "highlight_color": "rgba(14, 165, 233, 0.12)",
+      "bounds": {
+        "x": 0.35,
+        "y": 0.012,
+        "w": 0.29,
+        "h": 0.055
+      }
+    },
+    {
       "id": "hs-fi12-p064-quiz",
       "type": "assessment",
       "assessment_ref": "quiz-fikh-fi-u2",
@@ -2524,6 +3317,19 @@
         "x": 0.67,
         "y": 0.012,
         "w": 0.3,
+        "h": 0.055
+      }
+    },
+    {
+      "id": "hs-fi12-p065-scene",
+      "type": "quran_scene",
+      "scene_ref": "scene-fi-d12",
+      "indicator_label": "🕌 مشهد تفاعلي",
+      "highlight_color": "rgba(14, 165, 233, 0.12)",
+      "bounds": {
+        "x": 0.35,
+        "y": 0.012,
+        "w": 0.29,
         "h": 0.055
       }
     },
@@ -2569,6 +3375,19 @@
       }
     },
     {
+      "id": "hs-fi12-p066-scene",
+      "type": "quran_scene",
+      "scene_ref": "scene-fi-d12",
+      "indicator_label": "🕌 مشهد تفاعلي",
+      "highlight_color": "rgba(14, 165, 233, 0.12)",
+      "bounds": {
+        "x": 0.35,
+        "y": 0.012,
+        "w": 0.29,
+        "h": 0.055
+      }
+    },
+    {
       "id": "hs-fi12-p066-quiz",
       "type": "assessment",
       "assessment_ref": "quiz-fikh-fi-u2",
@@ -2606,6 +3425,19 @@
         "x": 0.67,
         "y": 0.012,
         "w": 0.3,
+        "h": 0.055
+      }
+    },
+    {
+      "id": "hs-fi12-p067-scene",
+      "type": "quran_scene",
+      "scene_ref": "scene-fi-d12",
+      "indicator_label": "🕌 مشهد تفاعلي",
+      "highlight_color": "rgba(14, 165, 233, 0.12)",
+      "bounds": {
+        "x": 0.35,
+        "y": 0.012,
+        "w": 0.29,
         "h": 0.055
       }
     },
@@ -2651,6 +3483,19 @@
       }
     },
     {
+      "id": "hs-fi12-p068-scene",
+      "type": "quran_scene",
+      "scene_ref": "scene-fi-d12",
+      "indicator_label": "🕌 مشهد تفاعلي",
+      "highlight_color": "rgba(14, 165, 233, 0.12)",
+      "bounds": {
+        "x": 0.35,
+        "y": 0.012,
+        "w": 0.29,
+        "h": 0.055
+      }
+    },
+    {
       "id": "hs-fi12-p068-quiz",
       "type": "assessment",
       "assessment_ref": "quiz-fikh-fi-u2",
@@ -2688,6 +3533,19 @@
         "x": 0.67,
         "y": 0.012,
         "w": 0.3,
+        "h": 0.055
+      }
+    },
+    {
+      "id": "hs-fi12-p069-scene",
+      "type": "quran_scene",
+      "scene_ref": "scene-fi-d13",
+      "indicator_label": "🕌 مشهد تفاعلي",
+      "highlight_color": "rgba(14, 165, 233, 0.12)",
+      "bounds": {
+        "x": 0.35,
+        "y": 0.012,
+        "w": 0.29,
         "h": 0.055
       }
     },
@@ -2733,6 +3591,19 @@
       }
     },
     {
+      "id": "hs-fi12-p070-scene",
+      "type": "quran_scene",
+      "scene_ref": "scene-fi-d13",
+      "indicator_label": "🕌 مشهد تفاعلي",
+      "highlight_color": "rgba(14, 165, 233, 0.12)",
+      "bounds": {
+        "x": 0.35,
+        "y": 0.012,
+        "w": 0.29,
+        "h": 0.055
+      }
+    },
+    {
       "id": "hs-fi12-p070-quiz",
       "type": "assessment",
       "assessment_ref": "quiz-fikh-fi-u2",
@@ -2770,6 +3641,19 @@
         "x": 0.67,
         "y": 0.012,
         "w": 0.3,
+        "h": 0.055
+      }
+    },
+    {
+      "id": "hs-fi12-p071-scene",
+      "type": "quran_scene",
+      "scene_ref": "scene-fi-d13",
+      "indicator_label": "🕌 مشهد تفاعلي",
+      "highlight_color": "rgba(14, 165, 233, 0.12)",
+      "bounds": {
+        "x": 0.35,
+        "y": 0.012,
+        "w": 0.29,
         "h": 0.055
       }
     },
@@ -2815,6 +3699,19 @@
       }
     },
     {
+      "id": "hs-fi12-p072-scene",
+      "type": "quran_scene",
+      "scene_ref": "scene-fi-d13",
+      "indicator_label": "🕌 مشهد تفاعلي",
+      "highlight_color": "rgba(14, 165, 233, 0.12)",
+      "bounds": {
+        "x": 0.35,
+        "y": 0.012,
+        "w": 0.29,
+        "h": 0.055
+      }
+    },
+    {
       "id": "hs-fi12-p072-quiz",
       "type": "assessment",
       "assessment_ref": "quiz-fikh-fi-u2",
@@ -2852,6 +3749,19 @@
         "x": 0.67,
         "y": 0.012,
         "w": 0.3,
+        "h": 0.055
+      }
+    },
+    {
+      "id": "hs-fi12-p073-scene",
+      "type": "quran_scene",
+      "scene_ref": "scene-fi-d13",
+      "indicator_label": "🕌 مشهد تفاعلي",
+      "highlight_color": "rgba(14, 165, 233, 0.12)",
+      "bounds": {
+        "x": 0.35,
+        "y": 0.012,
+        "w": 0.29,
         "h": 0.055
       }
     },
@@ -2897,6 +3807,19 @@
       }
     },
     {
+      "id": "hs-fi12-p074-scene",
+      "type": "quran_scene",
+      "scene_ref": "scene-fi-d13",
+      "indicator_label": "🕌 مشهد تفاعلي",
+      "highlight_color": "rgba(14, 165, 233, 0.12)",
+      "bounds": {
+        "x": 0.35,
+        "y": 0.012,
+        "w": 0.29,
+        "h": 0.055
+      }
+    },
+    {
       "id": "hs-fi12-p074-quiz",
       "type": "assessment",
       "assessment_ref": "quiz-fikh-fi-u2",
@@ -2934,6 +3857,19 @@
         "x": 0.67,
         "y": 0.012,
         "w": 0.3,
+        "h": 0.055
+      }
+    },
+    {
+      "id": "hs-fi12-p075-scene",
+      "type": "quran_scene",
+      "scene_ref": "scene-fi-d13",
+      "indicator_label": "🕌 مشهد تفاعلي",
+      "highlight_color": "rgba(14, 165, 233, 0.12)",
+      "bounds": {
+        "x": 0.35,
+        "y": 0.012,
+        "w": 0.29,
         "h": 0.055
       }
     },

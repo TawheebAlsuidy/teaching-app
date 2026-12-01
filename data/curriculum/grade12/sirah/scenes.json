@@ -1,0 +1,134 @@
+{
+  "scene-si-d01": {
+    "id": "scene-si-d01",
+    "lessonId": "si-d01",
+    "title": "الرسول القائد",
+    "narration": "9 14",
+    "verse_refs": [
+      "33:40",
+      "3:159",
+      "4:59"
+    ]
+  },
+  "scene-si-d02": {
+    "id": "scene-si-d02",
+    "lessonId": "si-d02",
+    "title": "صلح الحديبية",
+    "narration": "15 21",
+    "verse_refs": [
+      "48:16",
+      "5:3",
+      "3:159"
+    ]
+  },
+  "scene-si-d03": {
+    "id": "scene-si-d03",
+    "lessonId": "si-d03",
+    "title": "مكاتبات الرسول للملوك والأمراء",
+    "narration": "22 33",
+    "verse_refs": [
+      "4:59",
+      "16:89",
+      "5:3"
+    ]
+  },
+  "scene-si-d04": {
+    "id": "scene-si-d04",
+    "lessonId": "si-d04",
+    "title": "غزوة خيبر",
+    "narration": "34 42",
+    "verse_refs": [
+      "8:67",
+      "5:3",
+      "4:59"
+    ]
+  },
+  "scene-si-d05": {
+    "id": "scene-si-d05",
+    "lessonId": "si-d05",
+    "title": "غزوة مؤتة",
+    "narration": "43 45",
+    "verse_refs": [
+      "9:111",
+      "3:159",
+      "2:190"
+    ]
+  },
+  "scene-si-d06": {
+    "id": "scene-si-d06",
+    "lessonId": "si-d06",
+    "title": "فتح مكة",
+    "narration": "46 51",
+    "verse_refs": [
+      "110:1",
+      "110:2",
+      "5:3"
+    ]
+  },
+  "scene-si-d07": {
+    "id": "scene-si-d07",
+    "lessonId": "si-d07",
+    "title": "غزوة حنين",
+    "narration": "52 57",
+    "verse_refs": [
+      "9:25",
+      "9:38",
+      "110:1"
+    ]
+  },
+  "scene-si-d08": {
+    "id": "scene-si-d08",
+    "lessonId": "si-d08",
+    "title": "غزوة تبوك",
+    "narration": "58 66",
+    "verse_refs": [
+      "9:38",
+      "9:111",
+      "2:190"
+    ]
+  },
+  "scene-si-d09": {
+    "id": "scene-si-d09",
+    "lessonId": "si-d09",
+    "title": "عام الوفود وإعلان البراءة",
+    "narration": "67 72",
+    "verse_refs": [
+      "9:25",
+      "110:1",
+      "4:59"
+    ]
+  },
+  "scene-si-d10": {
+    "id": "scene-si-d10",
+    "lessonId": "si-d10",
+    "title": "إسلام أهل اليمن",
+    "narration": "73 77",
+    "verse_refs": [
+      "110:2",
+      "110:1",
+      "5:3"
+    ]
+  },
+  "scene-si-d11": {
+    "id": "scene-si-d11",
+    "lessonId": "si-d11",
+    "title": "حجة الوداع",
+    "narration": "78 83",
+    "verse_refs": [
+      "5:3",
+      "2:190",
+      "4:59"
+    ]
+  },
+  "scene-si-d12": {
+    "id": "scene-si-d12",
+    "lessonId": "si-d12",
+    "title": "أعمال النبي بعد حجة الوداع ووفاته",
+    "narration": "84 90",
+    "verse_refs": [
+      "33:40",
+      "3:159",
+      "5:3"
+    ]
+  }
+}

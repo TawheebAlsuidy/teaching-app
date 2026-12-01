@@ -12,7 +12,7 @@ BOOKS = [
     {
         "key": "iman",
         "title": "الإيمان",
-        "pdf": f"{BASE_DIR}/المنهج/ثالث ثانوي/al_eiman_12th.pdf",
+        "pdf": os.path.join(BASE_DIR, "المنهج/ثالث ثانوي/al_eiman_12th.pdf"),
         "start_pdf": 4,
         "end_pdf": 82,
         "offset_desc": "book_page = pdf_page - 2 (Book 2..80)",
@@ -20,7 +20,7 @@ BOOKS = [
     {
         "key": "hadith",
         "title": "الحديث والتهذيب",
-        "pdf": f"{BASE_DIR}/المنهج/ثالث ثانوي/al_hadith_fikh_12th (2).pdf",
+        "pdf": os.path.join(BASE_DIR, "المنهج/ثالث ثانوي/al_hadith_fikh_12th (2).pdf"),
         "start_pdf": 4,
         "end_pdf": 71,
         "offset_desc": "book_page = pdf_page (Book 4..71)",
@@ -28,10 +28,18 @@ BOOKS = [
     {
         "key": "fikh",
         "title": "الفقه",
-        "pdf": f"{BASE_DIR}/المنهج/ثالث ثانوي/fikh_12th.pdf",
+        "pdf": os.path.join(BASE_DIR, "المنهج/ثالث ثانوي/fikh_12th.pdf"),
         "start_pdf": 4,
         "end_pdf": 75,
         "offset_desc": "book_page = pdf_page (Book 4..75)",
+    },
+    {
+        "key": "sirah",
+        "title": "السيرة النبوية",
+        "pdf": os.path.join(BASE_DIR, "المنهج/ثالث ثانوي/al_sira_12th (2).pdf"),
+        "start_pdf": 5,
+        "end_pdf": 90,
+        "offset_desc": "book_page = pdf_page (Book 5..90)",
     },
 ]
 

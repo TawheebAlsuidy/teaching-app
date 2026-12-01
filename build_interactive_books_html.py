@@ -2591,5 +2591,22 @@ def main():
         default_diag=""
     )
 
+    build_book(
+        subject_key="quran",
+        title_main="كتاب السيرة النبوية التفاعلي",
+        title_sub="الصف الثالث الثانوي",
+        primary_color="#0F766E",
+        primary_dark="#134E4A",
+        primary_light="#F0FDFA",
+        accent_color="#B45309",
+        bundle_js_var="window.THAKER_CURRICULUM_G12_SIRAH",
+        bundle_file="data/curriculum/grade12/sirah/data_bundle.js",
+        out_filename="sirah-12th-book.html",
+        eq_label="الأحكام والضوابط القرآنية المرتبطة:",
+        lab_html_file="",
+        lab_btn_label="",
+        default_diag=""
+    )
+
 if __name__ == "__main__":
     main()
