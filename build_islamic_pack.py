@@ -377,32 +377,69 @@ def build_book(key, meta, source_lessons, catalog):
 def build_sirah_source():
     import re
     ocr_dir = "/tmp/opencode/islamic_ocr/sirah"
+    def clean_line(l):
+        l=re.sub(r"[\u200e\u200f]", "", l)
+        l=re.sub(r"\s+", " ", l).strip(" -–_=.،")
+        if len(l) < 4: return ""
+        if re.fullmatch(r"[|\-–_=.\s0-9«»<>:/()\[\]#]+", l): return ""
+        if sum(ch.isalpha() for ch in l) < max(6, len(l)*0.35): return ""
+        if re.search(r"(.)\1{4,}", l): return ""
+        return l
     lessons = []
     for idx,(title,primary,extras,(start,end)) in enumerate(SIRAH_META["lessons"], start=1):
-        axes=[]
-        objectives=[]
-        taqwim=[]
+        axes=[]; objectives=[]; taqwim=[]
         for pdf_page in range(start,end+1):
             path=os.path.join(ocr_dir,f"page_{pdf_page:03d}.txt")
             if not os.path.exists(path): continue
-            lines=[re.sub(r"\s+"," ",l).strip() for l in open(path,encoding='utf-8')]
-            lines=[l for l in lines if len(l)>3 and not re.fullmatch(r'[|\-–_=.\s0-9]+',l)]
+            raw=[clean_line(x) for x in open(path,encoding='utf-8')]
+            lines=[l for l in raw if l and "الدرس" not in l and "السيرة النبوية" not in l]
             if not lines: continue
             for l in lines:
-                if "؟" in l and len(l)<180: taqwim.append(l)
-            head=next((l for l in lines[:4] if len(l)<70 and "الدرس" not in l), f"محور الدرس {idx} — ص {pdf_page}")
-            paras=[l for l in lines if l!=head and "الدرس" not in l][:8]
+                if "؟" in l and 12 < len(l) < 180:
+                    taqwim.append(l)
+                    obj=re.sub(r"^[\d\s\-–.\)\(]+","",l).strip()
+                    if len(obj)>12:
+                        objectives.append("يتعرف الطالب على " + obj.replace("؟","").strip())
+            head=next((l for l in lines[:6] if 10 <= len(l) <= 75 and "?" not in l and "؟" not in l), f"{title} — ص {pdf_page}")
+            paras=[l for l in lines if l!=head and 18 <= len(l) <= 260][:8]
             if paras:
                 axes.append({"heading":head[:80], "page":pdf_page, "paragraphs":paras})
-        # derive simple objectives from early lines
-        for ax in axes[:3]:
-            for p in ax["paragraphs"][:2]:
-                if len(p)<90 and ("يتوقع" in p or p.startswith("يبين") or p.startswith("يوضح") or p.startswith("يذكر")):
-                    objectives.append(re.sub(r'^[\s\d\-–.]+','',p))
-        objectives=list(dict.fromkeys(objectives))[:5]
+        objectives=[o for o in list(dict.fromkeys(objectives)) if len(o)>15 and not re.fullmatch(r'يتعرف الطالب على \d+',o)]
+        meta_obj = SIRAH_META["lessons"][idx-1][3] if False else None
+        # curated fallback
+        curated = {
+            "الرسول القائد":["يبين الصفات القيادية للنبي صلى الله عليه وسلم","يوضح أثر القدوة الحسنة في قيادة الأمة","يستخلص دروساً قيادية من السيرة النبوية"],
+            "صلح الحديبية":["يذكر أسباب صلح الحديبية","يبين بنود صلح الحديبية","يوضح نتائج صلح الحديبية وآثاره"],
+            "مكاتبات الرسول للملوك والأمراء":["يبين مقصد مكاتبات النبي صلى الله عليه وسلم للملوك","يذكر نماذج من مواقف الملوك والأمراء","يوضح أثر المكاتبات في نشر الدعوة"],
+            "غزوة خيبر":["يذكر أسباب غزوة خيبر","يبين أحداث غزوة خيبر ونتائجها","يستخلص دروساً من غزوة خيبر"],
+            "غزوة مؤتة":["يذكر سبب غزوة مؤتة","يبين موقف المسلمين في غزوة مؤتة","يوضح نتائج غزوة مؤتة"],
+            "فتح مكة":["يذكر أسباب فتح مكة","يبين أحداث فتح مكة","يوضح آثار فتح مكة في نشر الإسلام"],
+            "غزوة حنين":["يذكر سبب غزوة حنين","يبين مجريات غزوة حنين","يستخلص دروساً من غزوة حنين"],
+            "غزوة تبوك":["يذكر أسباب غزوة تبوك","يبين مواقف الصحابة في غزوة تبوك","يوضح نتائج غزوة تبوك"],
+            "عام الوفود وإعلان البراءة":["يشرح معنى عام الوفود","يبين دلالة إعلان البراءة","يوضح أثر الوفود في انتشار الإسلام"],
+            "إسلام أهل اليمن":["يذكر كيفية إسلام أهل اليمن","يبين دور الوفود اليمنية","يوضح آثار إسلام أهل اليمن"],
+            "حجة الوداع":["يذكر أحداث حجة الوداع","يبين مضامين خطبة حجة الوداع","يستخلص مقاصد حجة الوداع"],
+            "أعمال النبي بعد حجة الوداع ووفاته":["يذكر أبرز أعمال النبي بعد حجة الوداع","يبين أحداث مرض النبي ووفاته","يستخلص دروساً من خاتمة السيرة النبوية"],
+        }
+        if len(objectives) < 3:
+            objectives = curated.get(title, objectives) or [f"يبين أحداث درس {title}", f"يستخلص العبر من درس {title}", f"يوضح أثر {title} في السيرة النبوية"]
+        clean_axes=[]
+        for ax in axes:
+            head=ax["heading"]
+            def bad_heading(h):
+                good_alpha=sum(ch.isalpha() for ch in h)
+                bad_ratio=sum((not ch.isalnum() and not ch.isspace() and ch not in '—:،؟().[]') for ch in h)/max(1,len(h))
+                digits=sum(ch.isdigit() for ch in h)
+                latin=len(re.findall(r'[A-Za-z]',h))
+                short_words=sum(1 for w in re.findall(r'[ء-ي]+',h) if len(w)<=2)
+                return good_alpha < 16 or bad_ratio > 0.15 or digits > 2 or latin>0 or short_words>5
+            if bad_heading(head):
+                cand=next((pp[:70].strip(" -–:") for pp in ax["paragraphs"] if not bad_heading(pp[:70]) and sum(ch.isalpha() for ch in pp)>25), f"{title} — ص {ax['page']}")
+                head=cand
+            clean_axes.append({"heading":head[:80], "page":ax["page"], "paragraphs":ax["paragraphs"]})
         lessons.append({
             "id":f"si-d{idx:02d}","p_start":start,"p_end":end,
-            "objectives":objectives,"axes":axes,"taqwim":list(dict.fromkeys(taqwim))[:8]
+            "objectives":objectives[:5],"axes":clean_axes,"taqwim":list(dict.fromkeys(taqwim))[:8]
         })
     return lessons
 
