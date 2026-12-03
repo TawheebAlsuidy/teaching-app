@@ -2,242 +2,316 @@ package com.thaker.app;
 
 import android.content.Context;
 import android.content.SharedPreferences;
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.LinkedHashSet;
-import java.util.List;
-import java.util.Set;
+import org.json.JSONArray;
+import org.json.JSONObject;
+import java.text.SimpleDateFormat;
+import java.util.Calendar;
+import java.util.Date;
+import java.util.Locale;
 
 public class ThakerStore {
-    private static final String PREF = "thaker_v2_prefs";
+    private static final String PREF = "thaker_v3_store";
 
-    private static SharedPreferences prefs(Context ctx) {
-        return ctx.getSharedPreferences(PREF, Context.MODE_PRIVATE);
+    private static SharedPreferences p(Context c) {
+        return c.getSharedPreferences(PREF, Context.MODE_PRIVATE);
     }
 
-    public static boolean isOnboarded(Context ctx) {
-        return prefs(ctx).getBoolean("onboarded", false);
+    public static boolean isOnboarded(Context c) {
+        return p(c).getBoolean("onboarded", false);
     }
 
-    public static void setOnboarded(Context ctx, boolean done) {
-        prefs(ctx).edit().putBoolean("onboarded", done).apply();
+    public static void saveProfile(Context c, String name, String stage, int days) {
+        p(c).edit()
+            .putBoolean("onboarded", true)
+            .putString("student_name", name == null || name.trim().isEmpty() ? "بطل ذاكر" : name.trim())
+            .putString("stage", stage == null ? "sec" : stage)
+            .putInt("days_left", Math.max(1, days))
+            .apply();
     }
 
-    public static String getStudentName(Context ctx) {
-        String n = prefs(ctx).getString("student_name", "أسماء");
-        return (n == null || n.trim().isEmpty()) ? "أسماء" : n.trim();
+    public static String getName(Context c) {
+        return p(c).getString("student_name", "بطل ذاكر");
     }
 
-    public static void setStudentName(Context ctx, String name) {
-        prefs(ctx).edit().putString("student_name", (name == null || name.trim().isEmpty()) ? "أسماء" : name.trim()).apply();
+    public static String getStage(Context c) {
+        return p(c).getString("stage", "sec");
     }
 
-    public static int getStage(Context ctx) {
-        return prefs(ctx).getInt("stage", 0); // 0 = prep (7-9), 1 = high (10-12)
+    public static void setStage(Context c, String stage) {
+        p(c).edit().putString("stage", stage).apply();
     }
 
-    public static void setStage(Context ctx, int stage) {
-        prefs(ctx).edit().putInt("stage", stage).apply();
+    public static int getDaysLeft(Context c) {
+        return p(c).getInt("days_left", 45);
     }
 
-    public static int getGrade(Context ctx) {
-        return prefs(ctx).getInt("grade", 9);
+    public static void setDaysLeft(Context c, int days) {
+        p(c).edit().putInt("days_left", Math.max(1, days)).apply();
     }
 
-    public static void setGrade(Context ctx, int grade) {
-        prefs(ctx).edit().putInt("grade", grade).apply();
+    public static boolean isDark(Context c) {
+        return p(c).getBoolean("dark_mode", false);
     }
 
-    public static String getGradeLabel(Context ctx) {
-        int g = getGrade(ctx);
-        switch (g) {
-            case 7: return "الصف السابع";
-            case 8: return "الصف الثامن";
-            case 9: return "الصف التاسع";
-            case 10: return "الأول الثانوي";
-            case 11: return "الثاني الثانوي";
-            case 12: return "الثالث الثانوي";
-            default: return "الصف التاسع";
+    public static void setDark(Context c, boolean dark) {
+        p(c).edit().putBoolean("dark_mode", dark).apply();
+    }
+
+    public static int getDailyGoalTarget(Context c) {
+        return p(c).getInt("daily_goal_target", 20);
+    }
+
+    public static void setDailyGoalTarget(Context c, int goal) {
+        p(c).edit().putInt("daily_goal_target", Math.max(5, Math.min(200, goal))).apply();
+    }
+
+    private static String todayKey() {
+        return new SimpleDateFormat("yyyy-MM-dd", Locale.US).format(new Date());
+    }
+
+    public static int getDailySolvedToday(Context c) {
+        SharedPreferences sp = p(c);
+        String t = todayKey();
+        if (!t.equals(sp.getString("daily_date", ""))) return 0;
+        return sp.getInt("daily_solved", 0);
+    }
+
+    public static void incrementDailySolved(Context c, int delta) {
+        SharedPreferences sp = p(c);
+        String t = todayKey();
+        int cur = t.equals(sp.getString("daily_date", "")) ? sp.getInt("daily_solved", 0) : 0;
+        sp.edit().putString("daily_date", t).putInt("daily_solved", cur + Math.max(0, delta)).apply();
+    }
+
+    public static void recordDailyActivity(Context c) {
+        try {
+            SharedPreferences sp = p(c);
+            String t = todayKey();
+            String last = sp.getString("streak_last_date", "");
+            int streak = sp.getInt("streak_count", 1);
+            if (!t.equals(last)) {
+                Calendar yest = Calendar.getInstance();
+                yest.add(Calendar.DAY_OF_YEAR, -1);
+                String yKey = new SimpleDateFormat("yyyy-MM-dd", Locale.US).format(yest.getTime());
+                if (yKey.equals(last)) streak += 1;
+                else if (last.isEmpty()) streak = 1;
+                else streak = 1;
+                sp.edit().putString("streak_last_date", t).putInt("streak_count", streak).apply();
+            }
+            JSONArray arr = new JSONArray(sp.getString("active_dates_json", "[]"));
+            boolean exists = false;
+            for (int i = 0; i < arr.length(); i++) {
+                if (t.equals(arr.optString(i))) { exists = true; break; }
+            }
+            if (!exists) {
+                arr.put(t);
+                while (arr.length() > 30) arr.remove(0);
+                sp.edit().putString("active_dates_json", arr.toString()).apply();
+            }
+        } catch (Exception ignored) {}
+    }
+
+    public static boolean[] getWeekActivityMask(Context c) {
+        boolean[] mask = new boolean[7];
+        try {
+            JSONArray arr = new JSONArray(p(c).getString("active_dates_json", "[]"));
+            SimpleDateFormat fmt = new SimpleDateFormat("yyyy-MM-dd", Locale.US);
+            Calendar cal = Calendar.getInstance();
+            // Current week Saturday->Friday or last 7 days rolling
+            for (int i = 0; i < 7; i++) {
+                Calendar d = (Calendar) cal.clone();
+                d.add(Calendar.DAY_OF_YEAR, -(6 - i));
+                String key = fmt.format(d.getTime());
+                for (int j = 0; j < arr.length(); j++) {
+                    if (key.equals(arr.optString(j))) {
+                        mask[i] = true;
+                        break;
+                    }
+                }
+            }
+            mask[6] = true; // Today is always active once inside app
+        } catch (Exception ignored) {
+            mask[6] = true;
         }
+        return mask;
     }
 
-    public static int getExamDaysLeft(Context ctx) {
-        return prefs(ctx).getInt("exam_days", 199);
+    public static int getStreak(Context c) {
+        return Math.max(1, p(c).getInt("streak_count", 1));
     }
 
-    public static void setExamDaysLeft(Context ctx, int days) {
-        prefs(ctx).edit().putInt("exam_days", Math.max(1, days)).apply();
-    }
-
-    public static int getWeeklyGoal(Context ctx) {
-        return prefs(ctx).getInt("weekly_goal", 5);
-    }
-
-    public static void setWeeklyGoal(Context ctx, int days) {
-        prefs(ctx).edit().putInt("weekly_goal", Math.max(1, days)).apply();
-    }
-
-    public static int getStreakDays(Context ctx) {
-        return prefs(ctx).getInt("streak_days", 4);
-    }
-
-    public static void bumpStudyStreak(Context ctx) {
-        int g = getWeeklyGoal(ctx);
-        int cur = getStreakDays(ctx);
-        if (cur < g) {
-            prefs(ctx).edit().putInt("streak_days", cur + 1).apply();
+    public static void saveReadingProgress(Context c, String key, String title, String unitDesc,
+                                           String openType, String openTarget, int pageOrUnit, int pct) {
+        recordDailyActivity(c);
+        SharedPreferences.Editor ed = p(c).edit();
+        ed.putString("resume_key", key)
+          .putString("resume_title", title)
+          .putString("resume_desc", unitDesc)
+          .putString("resume_type", openType)
+          .putString("resume_target", openTarget)
+          .putInt("resume_pct", Math.max(5, Math.min(100, pct)));
+        int oldMastery = getMastery(c, key);
+        if (pct > oldMastery) {
+            ed.putInt("mastery_" + key, Math.min(100, pct));
         }
-    }
-
-    public static boolean isDarkMode(Context ctx) {
-        return prefs(ctx).getBoolean("dark_mode", false);
-    }
-
-    public static void setDarkMode(Context ctx, boolean dark) {
-        prefs(ctx).edit().putBoolean("dark_mode", dark).apply();
-    }
-
-    // Resume last read tracking
-    public static String getLastTitle(Context ctx) {
-        String def = getStage(ctx) == 1 ? "الفيزياء - الثالث الثانوي" : "العلوم - الجزء الثاني";
-        return prefs(ctx).getString("last_title", def);
-    }
-
-    public static String getLastSubtitle(Context ctx) {
-        String def = getStage(ctx) == 1 ? "الوحدة 1 · صفحة 9" : "الوحدة 9 · صفحة 8";
-        return prefs(ctx).getString("last_subtitle", def);
-    }
-
-    public static String getLastAsset(Context ctx) {
-        String def = getStage(ctx) == 1 ? "physics-12th-book.html" : "thaker-interactive-book.html";
-        return prefs(ctx).getString("last_asset", def);
-    }
-
-    public static String getLastType(Context ctx) {
-        return prefs(ctx).getString("last_type", "html"); // "html" or "pdf"
-    }
-
-    public static int getLastPage(Context ctx) {
-        return prefs(ctx).getInt("last_page", getStage(ctx) == 1 ? 9 : 8);
-    }
-
-    public static int getLastPct(Context ctx) {
-        return prefs(ctx).getInt("last_pct", 38);
-    }
-
-    public static void saveReadingProgress(Context ctx, String bookKey, String title, String subtitle, String type, String assetOrPdfKey, int page, int pct) {
-        SharedPreferences.Editor ed = prefs(ctx).edit();
-        ed.putString("last_title", title);
-        ed.putString("last_subtitle", subtitle);
-        ed.putString("last_type", type);
-        ed.putString("last_asset", assetOrPdfKey);
-        ed.putInt("last_page", Math.max(1, page));
-        int clamped = Math.max(1, Math.min(100, pct));
-        ed.putInt("last_pct", clamped);
-        if (bookKey != null && !bookKey.isEmpty()) {
-            ed.putInt("book_pct_" + bookKey, clamped);
-        }
-        ed.putBoolean("task_read_done", true);
         ed.apply();
     }
 
-    public static int getBookPct(Context ctx, String bookKey, int defaultPct) {
-        return prefs(ctx).getInt("book_pct_" + bookKey, defaultPct);
+    public static String[] getLastResume(Context c) {
+        SharedPreferences sp = p(c);
+        String defKey = "sec".equals(getStage(c)) ? "chem_12" : "sci_p1";
+        String defTitle = "sec".equals(getStage(c)) ? "الكيمياء — الثالث الثانوي" : "العلوم (الجزء الأول) — تاسع";
+        String defDesc = "sec".equals(getStage(c)) ? "افتح الكتاب التفاعلي ومختبر التفاعلات" : "ابدأ التصفح والملخصات الذكية";
+        String defType = "sec".equals(getStage(c)) ? "html" : "pdf";
+        String defTarget = "sec".equals(getStage(c)) ? "chemistry-12th-book.html" : "sci_p1";
+        return new String[] {
+            sp.getString("resume_key", defKey),
+            sp.getString("resume_title", defTitle),
+            sp.getString("resume_desc", defDesc),
+            sp.getString("resume_type", defType),
+            sp.getString("resume_target", defTarget),
+            String.valueOf(sp.getInt("resume_pct", 15))
+        };
     }
 
-    public static boolean isTaskDone(Context ctx, int idx) {
-        return prefs(ctx).getBoolean(idx == 1 ? "task_read_done" : "task_quiz_done", idx == 1);
+    public static int getMastery(Context c, String key) {
+        return p(c).getInt("mastery_" + key, 0);
     }
 
-    public static void setTaskDone(Context ctx, int idx, boolean done) {
-        prefs(ctx).edit().putBoolean(idx == 1 ? "task_read_done" : "task_quiz_done", done).apply();
+    public static int getOverallMastery(Context c, String[] keys) {
+        if (keys == null || keys.length == 0) return 0;
+        int sum = 0;
+        for (String k : keys) sum += getMastery(c, k);
+        return Math.round(sum / (float) keys.length);
     }
 
-    // Wrong question IDs bank (strings separated by comma)
-    public static List<String> getWrongIds(Context ctx) {
-        String raw = prefs(ctx).getString("wrong_ids", "");
-        List<String> out = new ArrayList<String>();
-        if (raw == null || raw.trim().isEmpty()) return out;
-        for (String p : raw.split(",")) {
-            String t = p.trim();
-            if (!t.isEmpty() && !out.contains(t)) out.add(t);
+    public static void recordQuizResult(Context c, String subjKey, int correct, int total) {
+        recordDailyActivity(c);
+        incrementDailySolved(c, total);
+        SharedPreferences sp = p(c);
+        int qCount = sp.getInt("quizzes_count", 0) + 1;
+        int totC = sp.getInt("total_correct", 0) + correct;
+        int totQ = sp.getInt("total_questions", 0) + Math.max(1, total);
+        int scorePct = Math.round((correct * 100f) / Math.max(1, total));
+        int prevM = getMastery(c, subjKey);
+        int nextM = Math.max(prevM, Math.min(100, Math.max(scorePct, prevM + (correct * 5))));
+        sp.edit()
+            .putInt("quizzes_count", qCount)
+            .putInt("total_correct", totC)
+            .putInt("total_questions", totQ)
+            .putInt("mastery_" + subjKey, nextM)
+            .apply();
+    }
+
+    public static int getQuizzesCount(Context c) {
+        return p(c).getInt("quizzes_count", 0);
+    }
+
+    public static int getOverallAccuracy(Context c) {
+        int q = p(c).getInt("total_questions", 0);
+        if (q == 0) return 0;
+        return Math.round((p(c).getInt("total_correct", 0) * 100f) / q);
+    }
+
+    public static JSONArray getBookmarks(Context c) {
+        try {
+            return new JSONArray(p(c).getString("bookmarks_json", "[]"));
+        } catch (Exception e) {
+            return new JSONArray();
         }
-        return out;
     }
 
-    public static void addWrongId(Context ctx, String qid) {
-        if (qid == null || qid.trim().isEmpty()) return;
-        Set<String> set = new LinkedHashSet<String>(getWrongIds(ctx));
-        set.add(qid.trim());
-        saveWrongSet(ctx, set);
+    public static boolean isBookmarkSaved(Context c, String target) {
+        if (target == null) return false;
+        JSONArray arr = getBookmarks(c);
+        for (int i = 0; i < arr.length(); i++) {
+            JSONObject o = arr.optJSONObject(i);
+            if (o != null && target.equals(o.optString("target"))) return true;
+        }
+        return false;
     }
 
-    public static void removeWrongId(Context ctx, String qid) {
-        if (qid == null) return;
-        Set<String> set = new LinkedHashSet<String>(getWrongIds(ctx));
-        if (set.remove(qid.trim())) {
-            prefs(ctx).edit().putBoolean("badge_mistake_hunter", true).apply();
-            saveWrongSet(ctx, set);
+    public static boolean toggleBookmark(Context c, String title, String subtitle, String type, String target) {
+        try {
+            JSONArray arr = getBookmarks(c);
+            JSONArray next = new JSONArray();
+            boolean removed = false;
+            for (int i = 0; i < arr.length(); i++) {
+                JSONObject o = arr.optJSONObject(i);
+                if (o != null && target.equals(o.optString("target"))) {
+                    removed = true;
+                } else if (o != null) {
+                    next.put(o);
+                }
+            }
+            if (!removed) {
+                JSONObject item = new JSONObject();
+                item.put("title", title);
+                item.put("subtitle", subtitle);
+                item.put("type", type);
+                item.put("target", target);
+                next.put(item);
+            }
+            p(c).edit().putString("bookmarks_json", next.toString()).apply();
+            return !removed;
+        } catch (Exception e) {
+            return false;
         }
     }
 
-    private static void saveWrongSet(Context ctx, Set<String> set) {
-        StringBuilder sb = new StringBuilder();
-        for (String s : set) {
-            if (sb.length() > 0) sb.append(",");
-            sb.append(s);
+    public static void addBookmark(Context c, String title, String subtitle, String type, String target) {
+        if (!isBookmarkSaved(c, target)) {
+            toggleBookmark(c, title, subtitle, type, target);
         }
-        prefs(ctx).edit().putString("wrong_ids", sb.toString()).apply();
     }
 
-    // Unit Mastery (0=not started, 1=weak, 2=medium, 3=mastered)
-    public static int getUnitMastery(Context ctx, String unitKey, int defaultVal) {
-        return prefs(ctx).getInt("mastery_" + unitKey, defaultVal);
+    public static void removeBookmark(Context c, int index) {
+        try {
+            JSONArray arr = getBookmarks(c);
+            if (index >= 0 && index < arr.length()) {
+                arr.remove(index);
+                p(c).edit().putString("bookmarks_json", arr.toString()).apply();
+            }
+        } catch (Exception ignored) {}
     }
 
-    public static void setUnitMastery(Context ctx, String unitKey, int level) {
-        prefs(ctx).edit().putInt("mastery_" + unitKey, Math.max(0, Math.min(3, level))).apply();
-    }
-
-    // Bookmarks ("label|type|target|page")
-    public static List<String> getBookmarks(Context ctx) {
-        String raw = prefs(ctx).getString("bookmarks_v2", "");
-        List<String> list = new ArrayList<String>();
-        if (raw != null && !raw.trim().isEmpty()) {
-            list.addAll(Arrays.asList(raw.split(";;")));
+    public static JSONArray getMistakes(Context c) {
+        try {
+            return new JSONArray(p(c).getString("mistakes_json", "[]"));
+        } catch (Exception e) {
+            return new JSONArray();
         }
-        return list;
     }
 
-    public static boolean toggleBookmark(Context ctx, String entry) {
-        List<String> cur = getBookmarks(ctx);
-        boolean added;
-        if (cur.contains(entry)) {
-            cur.remove(entry);
-            added = false;
-        } else {
-            cur.add(0, entry);
-            added = true;
+    public static void saveMistake(Context c, JSONObject qObj) {
+        try {
+            JSONArray arr = getMistakes(c);
+            String qText = qObj.optString("q");
+            for (int i = 0; i < arr.length(); i++) {
+                JSONObject ex = arr.optJSONObject(i);
+                if (ex != null && qText.equals(ex.optString("q"))) return;
+            }
+            arr.put(qObj);
+            while (arr.length() > 40) arr.remove(0);
+            p(c).edit().putString("mistakes_json", arr.toString()).apply();
+        } catch (Exception ignored) {}
+    }
+
+    public static void clearMistakes(Context c) {
+        p(c).edit().putString("mistakes_json", "[]").apply();
+    }
+
+    public static void resetProgressOnly(Context c) {
+        SharedPreferences sp = p(c);
+        SharedPreferences.Editor ed = sp.edit();
+        for (String k : sp.getAll().keySet()) {
+            if (k.startsWith("mastery_") || k.startsWith("resume_") ||
+                k.equals("quizzes_count") || k.equals("total_correct") ||
+                k.equals("total_questions") || k.equals("mistakes_json") ||
+                k.equals("bookmarks_json") || k.equals("daily_solved")) {
+                ed.remove(k);
+            }
         }
-        StringBuilder sb = new StringBuilder();
-        for (String item : cur) {
-            if (item == null || item.trim().isEmpty()) continue;
-            if (sb.length() > 0) sb.append(";;");
-            sb.append(item);
-        }
-        prefs(ctx).edit().putString("bookmarks_v2", sb.toString()).apply();
-        return added;
-    }
-
-    public static void unlockLabBadge(Context ctx) {
-        prefs(ctx).edit().putBoolean("badge_lab", true).apply();
-    }
-
-    public static boolean hasBadge(Context ctx, String key) {
-        return prefs(ctx).getBoolean("badge_" + key, false);
-    }
-
-    public static void resetAll(Context ctx) {
-        prefs(ctx).edit().clear().apply();
+        ed.apply();
     }
 }

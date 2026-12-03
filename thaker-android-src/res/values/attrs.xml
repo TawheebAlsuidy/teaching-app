@@ -3,10 +3,31 @@
     <attr name="thakerBg" format="color" />
     <attr name="thakerSurface" format="color" />
     <attr name="thakerSurfaceAlt" format="color" />
+    <attr name="thakerSurfaceElevated" format="color" />
     <attr name="thakerPrimary" format="color" />
+    <attr name="thakerPrimaryDark" format="color" />
     <attr name="thakerPrimaryLight" format="color" />
+    <attr name="thakerPrimaryTint" format="color" />
+    <attr name="thakerPrimaryBorder" format="color" />
     <attr name="thakerTextPrimary" format="color" />
     <attr name="thakerTextSecondary" format="color" />
+    <attr name="thakerTextMuted" format="color" />
     <attr name="thakerStroke" format="color" />
     <attr name="thakerHeaderBg" format="color" />
+    <attr name="thakerDockBg" format="color" />
+    <attr name="thakerCreamTint" format="color" />
+    <attr name="thakerCreamStroke" format="color" />
+    <attr name="thakerGoldText" format="color" />
+    <attr name="thakerBlueTint" format="color" />
+    <attr name="thakerBlueText" format="color" />
+    <attr name="thakerRoseTint" format="color" />
+    <attr name="thakerRoseText" format="color" />
+    <attr name="thakerMintTint" format="color" />
+    <attr name="thakerMintText" format="color" />
+    <attr name="thakerQuizRightBg" format="color" />
+    <attr name="thakerQuizRightStroke" format="color" />
+    <attr name="thakerQuizWrongBg" format="color" />
+    <attr name="thakerQuizWrongStroke" format="color" />
+    <attr name="thakerSegmentTrack" format="color" />
+    <attr name="thakerRingTrack" format="color" />
 </resources>

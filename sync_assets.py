@@ -36,6 +36,8 @@ def sync():
         "fikh-12th-book.html",
         "sirah-12th-book.html",
         "chem-lab-book.html",
+        "physics-12th-lab.html",
+        "biology-12th-lab.html",
         "math-12th-lab.html",
     ]
     assets_dir = os.path.join(ROOT, "thaker-android-src", "assets")
@@ -48,6 +50,11 @@ def sync():
             os.path.join(assets_dir, "assets", "engine", "vendor", "fonts"),
         ]:
             shutil.copytree(src_fonts, rel_font_dir, dirs_exist_ok=True)
+
+    src_noto = os.path.join(ROOT, "engine", "vendor", "noto")
+    if os.path.exists(src_noto):
+        shutil.copytree(src_noto, os.path.join(assets_dir, "fonts"), dirs_exist_ok=True)
+        print("[✓] Mirrored Noto Arabic TTF fonts to assets/fonts.")
 
     for b in books:
         src_book = os.path.join(ROOT, b)

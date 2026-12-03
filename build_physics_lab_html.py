@@ -534,6 +534,7 @@ def main():
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=2.0, user-scalable=yes">
 <title>معمل الفيزياء التفاعلي 3D — الصف الثالث الثانوي (ذاكر)</title>
+<link rel="stylesheet" href="engine/vendor/fonts/fonts.css">
 <style>
 {v3_css}
 </style>
@@ -902,7 +903,7 @@ function draw2DOverlay() {{
     ctx.lineTo(x2 - 10 * Math.cos(ang + 0.4), y2 - 10 * Math.sin(ang + 0.4));
     ctx.closePath(); ctx.fill();
     if (lbl) {{
-      ctx.font = 'bold 13px Tajawal, sans-serif';
+      ctx.font = 'bold 13px Cairo, sans-serif';
       ctx.fillText(lbl, (x1+x2)/2 - 10, (y1+y2)/2 - 10);
     }}
   }};
@@ -980,7 +981,7 @@ function draw2DOverlay() {{
     for (let i = 0; i < 3; i++) drawArrow(cx + 40, cy - 75 + i*18, gl ? cx - 35 : cx - 80, cy - 30 + i*18, '#c084fc', i===0?'أشعة UV':'');
     if (ejects) drawArrow(cx - 70, cy + 20, cx + 60, cy + 20, '#4ade80', 'e⁻ متحررة');
     else {{
-      ctx.font = 'bold 13px Tajawal, sans-serif'; ctx.fillStyle = '#fca5a5';
+      ctx.font = 'bold 13px Cairo, sans-serif'; ctx.fillStyle = '#fca5a5';
       ctx.fillText(gl ? 'الزجاج يحجب UV' : (ch>0?'شحنة موجبة':'تردد دون العتبة'), cx - 55, cy + 45);
     }}
   }} else if (st === 'nuclear') {{
@@ -990,13 +991,13 @@ function draw2DOverlay() {{
     ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 2.5;
     ctx.beginPath(); ctx.moveTo(cx, cy + 75); ctx.quadraticCurveTo(cx + 15, cy, cx + 105 * mag, cy - 85); ctx.stroke();
     drawArrow(cx, cy + 75, cx, cy - 90, '#fde047', 'γ');
-    ctx.font = 'bold 12px Tajawal, sans-serif';
+    ctx.font = 'bold 12px Cairo, sans-serif';
     ctx.fillStyle = '#fdba74'; ctx.fillText('α (+)', cx - 65 * mag - 25, cy - 75);
     ctx.fillStyle = '#7dd3fc'; ctx.fillText('β (-)', cx + 105 * mag + 8, cy - 75);
   }} else if (!webglReady) {{
     ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 2;
     ctx.beginPath(); ctx.arc(cx, cy, 46, 0, Math.PI*2); ctx.stroke();
-    ctx.font = 'bold 14px Tajawal, sans-serif'; ctx.fillStyle = '#38bdf8';
+    ctx.font = 'bold 14px Cairo, sans-serif'; ctx.fillStyle = '#38bdf8';
     ctx.fillText('محاكاة ' + (curExp.title || ''), cx - 90, cy + 75);
   }}
   ctx.restore();

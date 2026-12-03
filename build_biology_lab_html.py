@@ -479,6 +479,7 @@ HTML_TEMPLATE = """<!DOCTYPE html>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=2.0, user-scalable=yes">
 <title>معمل الأحياء التفاعلي 3D والأنشطة العملية — ثالث ثانوي</title>
+<link rel="stylesheet" href="engine/vendor/fonts/fonts.css">
 <style>
 __V3_CSS__
 </style>
@@ -735,7 +736,7 @@ function draw2DOverlay() {
 
   const st = curExp.simType, cx = w / 2, cy = h / 2;
   ctx.save();
-  ctx.font = 'bold 13px Tajawal, sans-serif';
+  ctx.font = 'bold 13px Cairo, sans-serif';
 
   if (st === 'bio_neuron') {
     // Live Action Potential Graph Box

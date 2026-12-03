@@ -3,88 +3,98 @@
     android:id="@+id/splash_root"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@drawable/splash_emerald_bg"
+    android:background="@drawable/bg_gradient_emerald"
     android:layoutDirection="rtl">
 
     <ImageView
+        android:id="@+id/splash_rays_img"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
+        android:alpha="0.88"
         android:scaleType="centerCrop"
-        android:src="@drawable/splash_rays"/>
+        android:src="@drawable/splash_rays" />
 
     <LinearLayout
         android:layout_width="match_parent"
-        android:layout_height="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center"
         android:gravity="center"
         android:orientation="vertical"
         android:padding="28dp">
 
         <ImageView
-            android:layout_width="116dp"
-            android:layout_height="116dp"
-            android:src="@drawable/logo_splash_card"
-            android:elevation="10dp"/>
+            android:id="@+id/splash_logo_card"
+            android:layout_width="136dp"
+            android:layout_height="136dp"
+            android:elevation="14dp"
+            android:src="@drawable/logo_splash_card" />
 
         <TextView
+            android:id="@+id/splash_title"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginTop="20dp"
+            android:letterSpacing="0.02"
             android:text="ذاكر"
-            android:textColor="#FFFFFF"
-            android:textSize="38sp"
-            android:textStyle="bold"/>
+            android:textColor="@color/white"
+            android:textSize="44sp"
+            android:textStyle="bold" />
 
         <TextView
+            android:id="@+id/splash_subtitle"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginTop="6dp"
-            android:text="افهم · جرّب · أتقن"
-            android:textColor="#FBBF24"
-            android:textSize="17sp"
-            android:textStyle="bold"/>
-
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="14dp"
+            android:layout_marginTop="8dp"
             android:gravity="center"
-            android:text="منهجك اليمني.. تفاعلي ثلاثي الأبعاد"
-            android:textColor="#E2F4EC"
-            android:textSize="14sp"/>
-
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="4dp"
-            android:text="يعمل بالكامل بلا إنترنت"
-            android:textColor="#A7F3D0"
-            android:textSize="12sp"/>
-    </LinearLayout>
-
-    <LinearLayout
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_gravity="bottom"
-        android:gravity="center"
-        android:orientation="vertical"
-        android:paddingBottom="30dp">
+            android:text="رفيقك التفاعلي للتفوق في الثانوية والإعدادية"
+            android:textColor="@color/emerald_100"
+            android:textSize="15sp" />
 
         <LinearLayout
+            android:id="@+id/splash_badge"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:gravity="center"
-            android:orientation="horizontal">
-            <View android:layout_width="6dp" android:layout_height="6dp" android:background="#80FFFFFF" android:layout_margin="3dp"/>
-            <View android:layout_width="6dp" android:layout_height="6dp" android:background="#80FFFFFF" android:layout_margin="3dp"/>
-            <View android:layout_width="24dp" android:layout_height="6dp" android:background="#FBBF24" android:layout_margin="3dp"/>
+            android:layout_marginTop="18dp"
+            android:background="@drawable/btn_glass_pill"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:paddingStart="16dp"
+            android:paddingTop="8dp"
+            android:paddingEnd="16dp"
+            android:paddingBottom="8dp">
+
+            <ImageView
+                android:layout_width="16dp"
+                android:layout_height="16dp"
+                android:layout_marginEnd="8dp"
+                android:src="@drawable/ic_sparkles"
+                android:tint="@color/gold_light" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="14 كتاباً تفاعلياً • مختبرات 3D • اختبارات ذكية"
+                android:textColor="@color/white"
+                android:textSize="12sp"
+                android:textStyle="bold" />
         </LinearLayout>
 
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="10dp"
-            android:text="الإصدار 2.0"
-            android:textColor="#A7F3D0"
-            android:textSize="12sp"/>
+        <ProgressBar
+            android:id="@+id/splash_loader_bar"
+            style="?android:attr/progressBarStyleHorizontal"
+            android:layout_width="140dp"
+            android:layout_height="4dp"
+            android:layout_marginTop="28dp"
+            android:indeterminate="true" />
     </LinearLayout>
+
+    <TextView
+        android:id="@+id/splash_footer"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="bottom|center_horizontal"
+        android:layout_marginBottom="32dp"
+        android:text="منهج اليمن التعليمي • يعمل 100% بدون إنترنت"
+        android:textColor="@color/emerald_200"
+        android:textSize="12sp" />
 </FrameLayout>

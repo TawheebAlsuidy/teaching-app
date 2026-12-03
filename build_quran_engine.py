@@ -49,7 +49,7 @@ QURAN_MODAL_HTML = r"""
 .q-tab-btn {
   border: 1px solid #6EE7B7; background: #fff; color: #065F46; border-radius: 999px;
   padding: 7px 13px; font-size: 12.5px; font-weight: 800; cursor: pointer;
-  white-space: nowrap; font-family: 'Cairo', 'Tajawal', sans-serif;
+  white-space: nowrap; font-family: 'Cairo', 'Amiri', sans-serif;
 }
 .q-tab-btn.active { background: #047857; color: #fff; border-color: #047857; }
 .mushaf-frame {
@@ -93,7 +93,7 @@ QURAN_MODAL_HTML = r"""
 .reciter-btn {
   background: #10B981; color: #fff; border: none; border-radius: 999px;
   padding: 7px 14px; font-size: 12.5px; font-weight: 800; cursor: pointer;
-  font-family: 'Cairo', 'Tajawal', sans-serif;
+  font-family: 'Cairo', 'Amiri', sans-serif;
 }
 .reciter-chip {
   background: rgba(255, 255, 255, 0.14); color: #ECFDF5; border: 1px solid rgba(255, 255, 255, 0.28);

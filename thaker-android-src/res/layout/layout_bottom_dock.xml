@@ -1,13 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/bottom_dock_root"
     android:layout_width="match_parent"
-    android:layout_height="88dp"
-    android:layout_gravity="bottom"
+    android:layout_height="90dp"
     android:clipChildren="false"
     android:clipToPadding="false"
-    android:layoutDirection="rtl"
-    android:paddingLeft="14dp"
-    android:paddingRight="14dp"
+    android:paddingStart="12dp"
+    android:paddingEnd="12dp"
     android:paddingBottom="10dp">
 
     <LinearLayout
@@ -15,132 +14,197 @@
         android:layout_height="64dp"
         android:layout_gravity="bottom"
         android:background="@drawable/bottom_dock_pill"
-        android:elevation="10dp"
-        android:gravity="center"
+        android:elevation="12dp"
+        android:gravity="center_vertical"
         android:orientation="horizontal"
-        android:paddingLeft="6dp"
-        android:paddingRight="6dp">
+        android:paddingStart="6dp"
+        android:paddingEnd="6dp">
 
+        <!-- 1. Settings -->
         <LinearLayout
-            android:id="@+id/nav_tab_subjects"
+            android:id="@+id/nav_settings"
             android:layout_width="0dp"
-            android:layout_height="match_parent"
+            android:layout_height="52dp"
             android:layout_weight="1"
+            android:clickable="true"
+            android:focusable="true"
             android:gravity="center"
-            android:orientation="vertical">
+            android:orientation="vertical"
+            android:padding="4dp">
+
+            <ImageView
+                android:id="@+id/nav_settings_icon"
+                android:layout_width="22dp"
+                android:layout_height="22dp"
+                android:src="@drawable/ic_nav_settings"
+                android:tint="?attr/thakerTextMuted" />
+
             <TextView
-                android:id="@+id/nav_ico_subjects"
+                android:id="@+id/nav_settings_lbl"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="📚"
-                android:textSize="17sp"/>
-            <TextView
-                android:id="@+id/nav_lbl_subjects"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="@string/nav_subjects"
-                android:textColor="?attr/thakerTextSecondary"
-                android:textSize="11sp"
-                android:textStyle="bold"/>
+                android:layout_marginTop="2dp"
+                android:text="الإعدادات"
+                android:textColor="?attr/thakerTextMuted"
+                android:textSize="10sp"
+                android:textStyle="bold" />
+
+            <View
+                android:id="@+id/nav_settings_dot"
+                android:layout_width="14dp"
+                android:layout_height="3dp"
+                android:layout_marginTop="2dp"
+                android:background="@drawable/circle_dot_active"
+                android:visibility="invisible" />
         </LinearLayout>
 
+        <!-- 2. Bookmarks -->
         <LinearLayout
-            android:id="@+id/nav_tab_library"
+            android:id="@+id/nav_bookmarks"
             android:layout_width="0dp"
-            android:layout_height="match_parent"
+            android:layout_height="52dp"
             android:layout_weight="1"
+            android:clickable="true"
+            android:focusable="true"
             android:gravity="center"
-            android:orientation="vertical">
+            android:orientation="vertical"
+            android:padding="4dp">
+
+            <ImageView
+                android:id="@+id/nav_bookmarks_icon"
+                android:layout_width="22dp"
+                android:layout_height="22dp"
+                android:src="@drawable/ic_nav_bookmarks"
+                android:tint="?attr/thakerTextMuted" />
+
             <TextView
-                android:id="@+id/nav_ico_library"
+                android:id="@+id/nav_bookmarks_lbl"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="📖"
-                android:textSize="17sp"/>
-            <TextView
-                android:id="@+id/nav_lbl_library"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="@string/nav_library"
-                android:textColor="?attr/thakerTextSecondary"
-                android:textSize="11sp"
-                android:textStyle="bold"/>
+                android:layout_marginTop="2dp"
+                android:text="المحفوظات"
+                android:textColor="?attr/thakerTextMuted"
+                android:textSize="10sp"
+                android:textStyle="bold" />
+
+            <View
+                android:id="@+id/nav_bookmarks_dot"
+                android:layout_width="14dp"
+                android:layout_height="3dp"
+                android:layout_marginTop="2dp"
+                android:background="@drawable/circle_dot_active"
+                android:visibility="invisible" />
         </LinearLayout>
 
+        <!-- 3. Center Spacer for Raised Home Circle -->
         <View
-            android:layout_width="68dp"
-            android:layout_height="1dp"/>
+            android:layout_width="72dp"
+            android:layout_height="match_parent" />
 
+        <!-- 4. Library -->
         <LinearLayout
-            android:id="@+id/nav_tab_bookmarks"
+            android:id="@+id/nav_library"
             android:layout_width="0dp"
-            android:layout_height="match_parent"
+            android:layout_height="52dp"
             android:layout_weight="1"
+            android:clickable="true"
+            android:focusable="true"
             android:gravity="center"
-            android:orientation="vertical">
+            android:orientation="vertical"
+            android:padding="4dp">
+
+            <ImageView
+                android:id="@+id/nav_library_icon"
+                android:layout_width="22dp"
+                android:layout_height="22dp"
+                android:src="@drawable/ic_nav_library"
+                android:tint="?attr/thakerTextMuted" />
+
             <TextView
-                android:id="@+id/nav_ico_bookmarks"
+                android:id="@+id/nav_library_lbl"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="⭐"
-                android:textSize="17sp"/>
-            <TextView
-                android:id="@+id/nav_lbl_bookmarks"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="@string/nav_bookmarks"
-                android:textColor="?attr/thakerTextSecondary"
-                android:textSize="11sp"
-                android:textStyle="bold"/>
+                android:layout_marginTop="2dp"
+                android:text="المكتبة"
+                android:textColor="?attr/thakerTextMuted"
+                android:textSize="10sp"
+                android:textStyle="bold" />
+
+            <View
+                android:id="@+id/nav_library_dot"
+                android:layout_width="14dp"
+                android:layout_height="3dp"
+                android:layout_marginTop="2dp"
+                android:background="@drawable/circle_dot_active"
+                android:visibility="invisible" />
         </LinearLayout>
 
+        <!-- 5. Subjects -->
         <LinearLayout
-            android:id="@+id/nav_tab_settings"
+            android:id="@+id/nav_subjects"
             android:layout_width="0dp"
-            android:layout_height="match_parent"
+            android:layout_height="52dp"
             android:layout_weight="1"
+            android:clickable="true"
+            android:focusable="true"
             android:gravity="center"
-            android:orientation="vertical">
+            android:orientation="vertical"
+            android:padding="4dp">
+
+            <ImageView
+                android:id="@+id/nav_subjects_icon"
+                android:layout_width="22dp"
+                android:layout_height="22dp"
+                android:src="@drawable/ic_nav_subjects"
+                android:tint="?attr/thakerTextMuted" />
+
             <TextView
-                android:id="@+id/nav_ico_settings"
+                android:id="@+id/nav_subjects_lbl"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="⚙️"
-                android:textSize="17sp"/>
-            <TextView
-                android:id="@+id/nav_lbl_settings"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="@string/nav_settings"
-                android:textColor="?attr/thakerTextSecondary"
-                android:textSize="11sp"
-                android:textStyle="bold"/>
+                android:layout_marginTop="2dp"
+                android:text="المواد"
+                android:textColor="?attr/thakerTextMuted"
+                android:textSize="10sp"
+                android:textStyle="bold" />
+
+            <View
+                android:id="@+id/nav_subjects_dot"
+                android:layout_width="14dp"
+                android:layout_height="3dp"
+                android:layout_marginTop="2dp"
+                android:background="@drawable/circle_dot_active"
+                android:visibility="invisible" />
         </LinearLayout>
     </LinearLayout>
 
-    <!-- Raised center emerald circle -->
+    <!-- Raised Floating Center Home Button -->
     <LinearLayout
-        android:id="@+id/nav_tab_home"
-        android:layout_width="62dp"
-        android:layout_height="62dp"
-        android:layout_gravity="center_horizontal|top"
-        android:layout_marginTop="4dp"
+        android:id="@+id/nav_home"
+        android:layout_width="64dp"
+        android:layout_height="64dp"
+        android:layout_gravity="top|center_horizontal"
         android:background="@drawable/nav_center_circle"
-        android:elevation="14dp"
+        android:clickable="true"
+        android:elevation="18dp"
+        android:focusable="true"
         android:gravity="center"
         android:orientation="vertical">
+
+        <ImageView
+            android:id="@+id/nav_home_icon"
+            android:layout_width="26dp"
+            android:layout_height="26dp"
+            android:src="@drawable/ic_nav_home"
+            android:tint="@color/white" />
+
         <TextView
+            android:id="@+id/nav_home_lbl"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="🏠"
-            android:textColor="#FFFFFF"
-            android:textSize="19sp"/>
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="@string/nav_home"
-            android:textColor="#FFFFFF"
-            android:textSize="10sp"
-            android:textStyle="bold"/>
+            android:text="الرئيسية"
+            android:textColor="@color/white"
+            android:textSize="9sp"
+            android:textStyle="bold" />
     </LinearLayout>
 </FrameLayout>

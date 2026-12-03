@@ -4694,6 +4694,9 @@ def copy_assets(base_dir):
     if os.path.exists(f"{WORKSPACE}/engine"):
         shutil.copytree(f"{WORKSPACE}/engine", f"{assets_dir}/engine", dirs_exist_ok=True)
         print("  ✓ Bundled Engine Fonts & Vendor Libs: assets/engine")
+    if os.path.exists(f"{WORKSPACE}/engine/vendor/noto"):
+        shutil.copytree(f"{WORKSPACE}/engine/vendor/noto", f"{assets_dir}/fonts", dirs_exist_ok=True)
+        print("  ✓ Bundled Native Arabic TTF Fonts: assets/fonts")
 
 def compile_and_package(base_dir):
     print("-> Running Android Toolchain (aapt2, javac, d8, zipalign, apksigner)...")

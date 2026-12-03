@@ -5,187 +5,163 @@ import android.content.Intent;
 import android.os.Bundle;
 import android.view.Gravity;
 import android.view.View;
-import android.widget.FrameLayout;
+import android.widget.Button;
+import android.widget.ImageView;
 import android.widget.LinearLayout;
+import android.widget.ProgressBar;
 import android.widget.TextView;
 import android.widget.Toast;
 
 public class ProgressActivity extends Activity {
-
-    private float dp;
-    private FrameLayout weeklyRingHost;
-    private LinearLayout masteryContainer, badgesContainer;
-    private TextView tvStudentSub, tvGoalMain, tvGoalHint, tvWrongCount;
-
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         ThemeUtil.apply(this);
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_progress);
-        dp = getResources().getDisplayMetrics().density;
+        FontUtil.applyArabicFont(this);
 
-        weeklyRingHost = findViewById(R.id.ring_weekly_host);
-        masteryContainer = findViewById(R.id.mastery_grid_container);
-        badgesContainer = findViewById(R.id.badges_row_container);
-        tvStudentSub = findViewById(R.id.tv_prog_student_sub);
-        tvGoalMain = findViewById(R.id.tv_weekly_goal_main);
-        tvGoalHint = findViewById(R.id.tv_weekly_goal_hint);
-        tvWrongCount = findViewById(R.id.tv_prog_wrong_count);
+        View btnBack = findViewById(R.id.btn_back_progress);
+        if (btnBack != null) btnBack.setOnClickListener(v -> finish());
 
-        findViewById(R.id.btn_prog_back).setOnClickListener(new View.OnClickListener() {
-            @Override public void onClick(View v) { finish(); }
-        });
-
-        findViewById(R.id.card_prog_review_wrong).setOnClickListener(new View.OnClickListener() {
-            @Override public void onClick(View v) {
-                if (ThakerStore.getWrongIds(ProgressActivity.this).isEmpty()) {
-                    Toast.makeText(ProgressActivity.this, "لا توجد أسئلة خاطئة حالياً! ابدأ اختباراً للتدرب.", Toast.LENGTH_SHORT).show();
-                    return;
-                }
-                Intent i = new Intent(ProgressActivity.this, QuizActivity.class);
-                i.putExtra("quiz_subject", "all_9th");
-                i.putExtra("review_wrong", true);
-                startActivity(i);
-            }
-        });
-
-        NavBarHelper.setup(this, "library", null);
+        refreshStats();
     }
 
     @Override
     protected void onResume() {
         super.onResume();
-        renderProgress();
+        refreshStats();
     }
 
-    private void renderProgress() {
-        tvStudentSub.setText(ThakerStore.getStudentName(this) + " · " + ThakerStore.getGradeLabel(this));
+    private void refreshStats() {
+        boolean isSec = "sec".equals(ThakerStore.getStage(this));
+        String[] stageKeys = isSec ? SubjectCatalog.allSecKeys() : SubjectCatalog.allPrepKeys();
+        int overall = ThakerStore.getOverallMastery(this, stageKeys);
 
-        int streak = ThakerStore.getStreakDays(this);
-        int goal = ThakerStore.getWeeklyGoal(this);
-        tvGoalMain.setText("ذاكرت " + streak + " أيام من " + goal);
-        tvGoalHint.setText(streak >= goal ? "أنجزت هدفك الأسبوعي بنجاح! 🏆" : "باقي " + (goal - streak) + " أيام لإتمام الهدف");
+        RingProgressView ring = findViewById(R.id.ring_overall);
+        TextView tvRing = findViewById(R.id.tv_ring_pct);
+        TextView tvQuizzes = findViewById(R.id.tv_stats_quizzes);
+        TextView tvAcc = findViewById(R.id.tv_stats_accuracy);
+        TextView tvStreak = findViewById(R.id.tv_stats_streak);
 
-        weeklyRingHost.removeAllViews();
-        RingProgressView ring = new RingProgressView(this);
-        int sz = (int) (74 * dp);
-        ring.setLayoutParams(new FrameLayout.LayoutParams(sz, sz));
-        ring.configure(streak, goal, streak + "/" + goal, 0xFF059669, ThakerStore.isDarkMode(this) ? 0xFFECFAF2 : 0xFF0F291E);
-        weeklyRingHost.addView(ring);
+        if (ring != null) ring.setProgress(overall);
+        if (tvRing != null) tvRing.setText(overall + "%");
+        if (tvQuizzes != null) tvQuizzes.setText("الاختبارات المنجزة: " + ThakerStore.getQuizzesCount(this));
+        if (tvAcc != null) tvAcc.setText("دقة الإجابات: " + ThakerStore.getOverallAccuracy(this) + "%");
+        if (tvStreak != null) tvStreak.setText("سلسلة النشاط: " + ThakerStore.getStreak(this) + " يوم");
 
-        int wrongCnt = ThakerStore.getWrongIds(this).size();
-        tvWrongCount.setText(wrongCnt + " أسئلة تحتاج مراجعة");
+        renderWeekStrip();
 
-        masteryContainer.removeAllViews();
-        String[][] units = ThakerStore.getStage(this) == 1 ? new String[][]{
-            {"phys_u1", "كمية التحرك", "physics"},
-            {"phys_u2", "التيار المتردد", "physics"},
-            {"bio_u1", "الجهاز العصبي", "biology"},
-            {"bio_u2", "الهرمونات والتكاثر", "biology"},
-            {"chem_u1", "العناصر الانتقالية", "chemistry"},
-            {"chem_u2", "الكيمياء العضوية", "chemistry"}
-        } : new String[][]{
-            {"u9", "9: التفاعلات والهالوجينات", "science"},
-            {"u10", "10: خواص المادة", "science"},
-            {"u11", "11: الضغط والموائع", "science"},
-            {"u13", "13: الطاقة الشمسية", "science"},
-            {"m_u5", "5: الدائرة والمماس", "math"},
-            {"m_u6", "6: حساب المثلثات", "math"}
-        };
-        int[] defaults = {3, 2, 1, 0, 2, 0};
-
-        for (int rowIdx = 0; rowIdx < units.length; rowIdx += 2) {
-            LinearLayout row = new LinearLayout(this);
-            row.setOrientation(LinearLayout.HORIZONTAL);
-            row.setPadding(0, 0, 0, (int) (8 * dp));
-            row.addView(makeMasteryTile(units[rowIdx][0], units[rowIdx][1], units[rowIdx][2], defaults[rowIdx]));
-            if (rowIdx + 1 < units.length) {
-                View sp = new View(this);
-                sp.setLayoutParams(new LinearLayout.LayoutParams((int) (8 * dp), 1));
-                row.addView(sp);
-                row.addView(makeMasteryTile(units[rowIdx + 1][0], units[rowIdx + 1][1], units[rowIdx + 1][2], defaults[rowIdx + 1]));
-            }
-            masteryContainer.addView(row);
+        Button btnMist = findViewById(R.id.btn_review_mistakes);
+        if (btnMist != null) {
+            int mCnt = ThakerStore.getMistakes(this).length();
+            btnMist.setText(mCnt == 0 ? "بنك الأخطاء فارغ — أحسنت!" : "مراجعة بنك الأخطاء (" + mCnt + " سؤال)");
+            btnMist.setOnClickListener(v -> {
+                if (ThakerStore.getMistakes(this).length() == 0) {
+                    Toast.makeText(this, "لا توجد أخطاء مسجلة لمراجعتها!", Toast.LENGTH_SHORT).show();
+                } else {
+                    Intent i = new Intent(this, QuizActivity.class);
+                    i.putExtra("mode", "mistakes");
+                    startActivity(i);
+                }
+            });
         }
 
-        badgesContainer.removeAllViews();
-        boolean lab = ThakerStore.hasBadge(this, "lab");
-        boolean hunt = ThakerStore.hasBadge(this, "mistake_hunter");
-        boolean per = streak >= 3;
-        badgesContainer.addView(makeBadgeCard("🧪", "مختبري", lab ? "مفتوحة" : "جرّب معمل 3D", lab));
-        View s1 = new View(this); s1.setLayoutParams(new LinearLayout.LayoutParams((int) (8 * dp), 1));
-        badgesContainer.addView(s1);
-        badgesContainer.addView(makeBadgeCard("🎯", "صائد الأخطاء", hunt ? "مفتوحة" : "صحّح خطأً", hunt));
-        View s2 = new View(this); s2.setLayoutParams(new LinearLayout.LayoutParams((int) (8 * dp), 1));
-        badgesContainer.addView(s2);
-        badgesContainer.addView(makeBadgeCard("🔥", "المثابر", per ? "مفتوحة" : "سلسلة 3 أيام", per));
-    }
+        LinearLayout llMastery = findViewById(R.id.ll_mastery_list);
+        if (llMastery != null) {
+            llMastery.removeAllViews();
+            float d = getResources().getDisplayMetrics().density;
+            for (final SubjectCatalog.Info info : SubjectCatalog.byStage(isSec ? "sec" : "prep")) {
+                int m = ThakerStore.getMastery(this, info.key);
+                LinearLayout row = new LinearLayout(this);
+                row.setOrientation(LinearLayout.HORIZONTAL);
+                row.setGravity(Gravity.CENTER_VERTICAL);
+                row.setBackgroundResource(R.drawable.card_surface);
+                row.setPadding((int)(12*d), (int)(11*d), (int)(12*d), (int)(11*d));
+                LinearLayout.LayoutParams rlp = new LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT);
+                rlp.bottomMargin = (int)(9 * d);
+                row.setLayoutParams(rlp);
 
-    private LinearLayout makeMasteryTile(String unitId, String title, final String subjKey, int defLvl) {
-        int lvl = ThakerStore.getUnitMastery(this, unitId, defLvl);
-        String label;
-        int bg, fg;
-        if (lvl >= 3) { label = "متقن"; bg = R.drawable.pill_mint; fg = 0xFF065F46; }
-        else if (lvl == 2) { label = "متوسط"; bg = R.drawable.pill_gold; fg = 0xFF92400E; }
-        else if (lvl == 1) { label = "ضعيف"; bg = R.drawable.pill_rose; fg = 0xFF991B1B; }
-        else { label = "لم يبدأ"; bg = R.drawable.pill_gray; fg = 0xFF475569; }
+                ImageView iv = new ImageView(this);
+                iv.setImageResource(info.iconRes);
+                iv.setLayoutParams(new LinearLayout.LayoutParams((int)(38*d), (int)(38*d)));
+                row.addView(iv);
 
-        LinearLayout tile = new LinearLayout(this);
-        tile.setOrientation(LinearLayout.VERTICAL);
-        tile.setBackgroundResource(R.drawable.card_white_rounded);
-        tile.setElevation(2 * dp);
-        int p = (int) (12 * dp);
-        tile.setPadding(p, p, p, p);
-        tile.setLayoutParams(new LinearLayout.LayoutParams(0, -2, 1f));
+                LinearLayout mid = new LinearLayout(this);
+                mid.setOrientation(LinearLayout.VERTICAL);
+                LinearLayout.LayoutParams mlp = new LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f);
+                mlp.setMarginStart((int)(10*d));
+                mid.setLayoutParams(mlp);
 
-        TextView tvBadge = new TextView(this);
-        tvBadge.setText(label);
-        tvBadge.setBackgroundResource(bg);
-        tvBadge.setTextColor(fg);
-        tvBadge.setTextSize(10);
-        tvBadge.getPaint().setFakeBoldText(true);
-        tvBadge.setPadding((int) (8 * dp), (int) (2 * dp), (int) (8 * dp), (int) (2 * dp));
-        tvBadge.setLayoutParams(new LinearLayout.LayoutParams(-2, -2));
-        tile.addView(tvBadge);
+                LinearLayout top = new LinearLayout(this);
+                top.setOrientation(LinearLayout.HORIZONTAL);
+                TextView tName = new TextView(this);
+                tName.setText(info.title);
+                tName.setTextSize(14);
+                tName.setTypeface(FontUtil.getKufiBold(this));
+                tName.setTextColor(ThemeUtil.resolveColor(this, R.attr.thakerTextPrimary, 0xFF0F172A));
+                tName.setLayoutParams(new LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f));
+                top.addView(tName);
 
-        TextView tvTitle = new TextView(this);
-        tvTitle.setText("الوحدة " + title);
-        tvTitle.setTextColor(ThakerStore.isDarkMode(this) ? 0xFFECFAF2 : 0xFF0F291E);
-        tvTitle.setTextSize(13);
-        tvTitle.getPaint().setFakeBoldText(true);
-        tvTitle.setPadding(0, (int) (6 * dp), 0, 0);
-        tile.addView(tvTitle);
+                TextView tPct = new TextView(this);
+                tPct.setText(m + "%");
+                tPct.setTextSize(13);
+                tPct.setTypeface(FontUtil.getKufiBold(this));
+                tPct.setTextColor(ThemeUtil.resolveColor(this, R.attr.thakerPrimary, 0xFF059669));
+                top.addView(tPct);
+                mid.addView(top);
 
-        tile.setOnClickListener(new View.OnClickListener() {
-            @Override public void onClick(View v) {
-                Intent i = new Intent(ProgressActivity.this, SummaryActivity.class);
-                i.putExtra("summary_subject", subjKey);
-                startActivity(i);
+                ProgressBar pb = new ProgressBar(this, null, android.R.attr.progressBarStyleHorizontal);
+                pb.setMax(100);
+                pb.setProgress(m);
+                pb.setProgressDrawable(getResources().getDrawable(R.drawable.progress_mini_emerald, getTheme()));
+                LinearLayout.LayoutParams plp = new LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, (int)(6*d));
+                plp.topMargin = (int)(6*d);
+                pb.setLayoutParams(plp);
+                mid.addView(pb);
+                row.addView(mid);
+
+                row.setOnClickListener(v -> {
+                    Intent i = new Intent(this, SubjectActivity.class);
+                    i.putExtra("subject_key", info.key);
+                    startActivity(i);
+                });
+                llMastery.addView(row);
             }
-        });
-        return tile;
+        }
     }
 
-    private LinearLayout makeBadgeCard(String icon, String title, String status, boolean unlocked) {
-        LinearLayout c = new LinearLayout(this);
-        c.setOrientation(LinearLayout.VERTICAL);
-        c.setGravity(Gravity.CENTER);
-        c.setBackgroundResource(unlocked ? R.drawable.card_mint_tint : R.drawable.card_white_rounded);
-        c.setElevation(2 * dp);
-        int p = (int) (10 * dp);
-        c.setPadding(p, p, p, p);
-        c.setLayoutParams(new LinearLayout.LayoutParams(0, -2, 1f));
-        c.setAlpha(unlocked ? 1f : 0.65f);
+    private void renderWeekStrip() {
+        LinearLayout ll = findViewById(R.id.ll_week_days);
+        if (ll == null) return;
+        ll.removeAllViews();
+        boolean[] active = ThakerStore.getWeekActivityMask(this);
+        String[] labels = { "-6", "-5", "-4", "-3", "-2", "أمس", "اليوم" };
+        float d = getResources().getDisplayMetrics().density;
+        for (int i = 0; i < 7; i++) {
+            LinearLayout col = new LinearLayout(this);
+            col.setOrientation(LinearLayout.VERTICAL);
+            col.setGravity(Gravity.CENTER);
+            col.setLayoutParams(new LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f));
 
-        TextView ico = new TextView(this); ico.setText(icon); ico.setTextSize(22); c.addView(ico);
-        TextView ttl = new TextView(this); ttl.setText(title); ttl.setTextSize(12);
-        ttl.getPaint().setFakeBoldText(true);
-        ttl.setTextColor(ThakerStore.isDarkMode(this) ? 0xFFECFAF2 : 0xFF0F291E);
-        ttl.setPadding(0, (int) (4 * dp), 0, 0);
-        c.addView(ttl);
-        TextView st = new TextView(this); st.setText(status); st.setTextSize(10);
-        st.setTextColor(unlocked ? 0xFF059669 : 0xFF64748B);
-        c.addView(st);
-        return c;
+            ImageView badge = new ImageView(this);
+            badge.setImageResource(R.drawable.ic_check);
+            badge.setPadding((int)(7*d), (int)(7*d), (int)(7*d), (int)(7*d));
+            badge.setBackgroundResource(active[i] ? R.drawable.bg_segment_active : R.drawable.pill_gray);
+            badge.setColorFilter(active[i] ? 0xFFFFFFFF : ThemeUtil.resolveColor(this, R.attr.thakerTextMuted, 0xFF94A3B8));
+            badge.setAlpha(active[i] ? 1f : 0.4f);
+            badge.setLayoutParams(new LinearLayout.LayoutParams((int)(32*d), (int)(32*d)));
+            col.addView(badge);
+
+            TextView lbl = new TextView(this);
+            lbl.setText(labels[i]);
+            lbl.setTextSize(10);
+            lbl.setTypeface(FontUtil.getSansMedium(this));
+            lbl.setTextColor(ThemeUtil.resolveColor(this, active[i] ? R.attr.thakerPrimary : R.attr.thakerTextMuted, 0xFF64748B));
+            LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(LinearLayout.LayoutParams.WRAP_CONTENT, LinearLayout.LayoutParams.WRAP_CONTENT);
+            lp.topMargin = (int)(4*d);
+            lbl.setLayoutParams(lp);
+            col.addView(lbl);
+            ll.addView(col);
+        }
     }
 }

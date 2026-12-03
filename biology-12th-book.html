@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=3.0, user-scalable=yes">
+<link rel="stylesheet" href="engine/vendor/fonts/fonts.css">
 <title>كتاب ومعمل الأحياء التفاعلي الذكي — الصف الثالث الثانوي · القسم العلمي</title>
 <style>
 /* ========================================================
@@ -26,7 +27,7 @@
   --border-primary: rgba(5, 150, 105, 0.35);
   --shadow-lg: 0 12px 32px rgba(6, 78, 59, 0.12);
   --shadow-sm: 0 4px 14px rgba(15, 23, 42, 0.06);
-  --font-base: 'Tajawal', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-base: 'Cairo', 'Amiri', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
 }
 
 body.dark-theme {
@@ -653,6 +654,7 @@ body.dark-theme .soft-mistake-box { background: rgba(239,68,68,0.15); color: #fe
 }
 #toast.show { opacity: 1; }
 </style>
+<style id="arabic-lit-reader-theme">:root{--font-base:'Cairo','Amiri',sans-serif} body{font-family:'Cairo','Amiri',sans-serif} #topBar,#bottomDock{backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);box-shadow:0 8px 28px rgba(4,120,87,0.10)} .btn-nav,.top-squircle-btn,.hotspot-summary-pill{transition:transform .16s ease,box-shadow .16s ease} .btn-nav:active,.top-squircle-btn:active{transform:scale(0.95)}</style>
 </head>
 <body>
 
@@ -669,8 +671,8 @@ body.dark-theme .soft-mistake-box { background: rgba(239,68,68,0.15); color: #fe
     <button class="top-squircle-btn" id="btnBookmarkPage" onclick="toggleBookmarkPage()" title="حفظ في المفضلة">
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
     </button>
-    <button class="top-squircle-btn" onclick="toggleTheme()" title="الوضع الفاتح / الداكن" style="width:36px;height:36px;font-size:14px;">🌓</button>
-    <button class="top-squircle-btn" id="btnAudioToggle" onclick="toggleAudio()" title="الصوت" style="width:36px;height:36px;font-size:14px;">🔊</button>
+    <button class="top-squircle-btn" onclick="toggleTheme()" title="الوضع الفاتح / الداكن" aria-label="تبديل السمة" style="width:36px;height:36px;"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 3a9 9 0 1 0 9 9c0-.46-.04-.92-.1-1.36a5.39 5.39 0 0 1-4.4 2.26 5.403 5.403 0 0 1-3.14-9.8c-.44-.06-.9-.1-1.36-.1z"/></svg></button>
+    <button class="top-squircle-btn" id="btnAudioToggle" onclick="toggleAudio()" title="الصوت" aria-label="تبديل الصوت" style="width:36px;height:36px;"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg></button>
   </div>
 </header>
 
@@ -813,7 +815,7 @@ body.dark-theme .soft-mistake-box { background: rgba(239,68,68,0.15); color: #fe
 
   <div style="display:flex; gap:8px; margin-top:4px;">
     <button class="btn-nav" onclick="openRelatedActivityFromSheet()" style="flex:1.4; background:var(--primary); color:#fff; border-color:var(--primary); border-radius:999px;">🧪 جرّب في النشاط</button>
-    <button class="btn-nav" id="btnPlaySpeech" onclick="playCurrentTextAudio()" style="flex:0.9; border-radius:999px;">🔊 استمع</button>
+    <button class="btn-nav" id="btnPlaySpeech" onclick="playCurrentTextAudio()" style="flex:0.9; border-radius:999px; display:inline-flex; align-items:center; justify-content:center; gap:6px;"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02z"/></svg><span>استمع</span></button>
     <button class="btn-nav" onclick="closeTextSheet()" style="flex:0.8; border-radius:999px;">إغلاق ‹</button>
   </div>
 </div>
@@ -958,6 +960,7 @@ window.THAKER_CURRICULUM_G12_BIOLOGY = {"manifest": {"schema_version": "2.0.0", 
 
 const CURR_DATA = window.THAKER_CURRICULUM_G12_BIOLOGY;
 const BOOK_SUBJECT_KEY = "biology";
+const BOOK_STORAGE_KEY = "biology_12th";
 const BOOK_TITLE_MAIN = "كتاب ومعمل الأحياء التفاعلي الذكي";
 const BOOK_LAB_HTML = "biology-12th-lab.html";
 const DEFAULT_DIAG_REF = "diag-bio-hydra";
@@ -3377,9 +3380,12 @@ function playClickSound() { playTone(800, 'triangle', 0.05); }
 function playDingSound() { playTone(1046.5, 'sine', 0.5); }
 function playSnapSound() { playTone(220, 'square', 0.09); }
 
+const _SVG_AUDIO_ON = '<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg>';
+const _SVG_AUDIO_OFF = '<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M16.5 12c0-1.77-1.02-3.29-2.5-4.03v2.21l2.45 2.45c.03-.2.05-.41.05-.63zm2.5 0c0 .94-.2 1.82-.54 2.64l1.51 1.51A8.8 8.8 0 0 0 21 12c0-4.28-2.99-7.86-7-8.77v2.06c2.89.86 5 3.54 5 6.71zM4.27 3L3 4.27 7.73 9H3v6h4l5 5v-6.73l4.25 4.25c-.67.52-1.42.93-2.25 1.18v2.06a8.99 8.99 0 0 0 3.69-1.81L19.73 21 21 19.73l-9-9L4.27 3zM12 4L9.91 6.09 12 8.18V4z"/></svg>';
 function toggleAudio() {
   state.audioEnabled = !state.audioEnabled;
-  document.getElementById('btnAudioToggle').textContent = state.audioEnabled ? '🔊' : '🔇';
+  const audioBtn = document.getElementById('btnAudioToggle');
+  if (audioBtn) audioBtn.innerHTML = state.audioEnabled ? _SVG_AUDIO_ON : _SVG_AUDIO_OFF;
   showToast(state.audioEnabled ? 'تم تفعيل الصوت' : 'تم كتم الصوت');
   if (!state.audioEnabled) stopSpeech();
 }
@@ -4423,7 +4429,7 @@ function drawMath2DFallback(data, sliderVal, ctx, w, h) {
   const py = y => h / 2 - y * (h / 12);
   const txt = (s, x, y, color, size) => {
     ctx.fillStyle = color || '#e2e8f0';
-    ctx.font = `bold ${size || 14}px Tajawal, sans-serif`;
+    ctx.font = `bold ${size || 14}px Cairo, sans-serif`;
     ctx.textAlign = 'center';
     ctx.fillText(s, x, y);
   };
@@ -5040,12 +5046,12 @@ function drawLab2DFallback(data, sliderVal) {
   }
   ctx.stroke();
   ctx.fillStyle = '#e2e8f0';
-  ctx.font = 'bold 15px Tajawal, sans-serif';
+  ctx.font = 'bold 15px Cairo, sans-serif';
   ctx.textAlign = 'center';
   ctx.fillText(data ? data.title : 'محاكاة علمية تفاعلية', w / 2, h * 0.24);
   if (data && data.formula) {
     ctx.fillStyle = '#34d399';
-    ctx.font = 'bold 13px Tajawal, sans-serif';
+    ctx.font = 'bold 13px Cairo, sans-serif';
     ctx.fillText(data.formula, w / 2, h * 0.82);
   }
 }
@@ -5610,23 +5616,24 @@ nextAssessmentExercise = function() {
 // --------------------------------------------------------
 // V2 READER CONSISTENCY OVERRIDES (240 DPI, SCOPED STORAGE, TABS)
 // --------------------------------------------------------
+const STORAGE_NS = (typeof BOOK_STORAGE_KEY !== 'undefined' && BOOK_STORAGE_KEY) ? BOOK_STORAGE_KEY : BOOK_SUBJECT_KEY;
 getVisitedPagesSet = function() {
   try {
-    return new Set(JSON.parse(localStorage.getItem('thaker_visited_' + BOOK_SUBJECT_KEY) || '[]'));
+    return new Set(JSON.parse(localStorage.getItem('thaker_visited_' + STORAGE_NS) || '[]'));
   } catch (e) { return new Set(); }
 };
 markPageVisited = function(bookPage) {
   try {
     const s = getVisitedPagesSet();
     s.add(bookPage);
-    localStorage.setItem('thaker_visited_' + BOOK_SUBJECT_KEY, JSON.stringify([...s]));
+    localStorage.setItem('thaker_visited_' + STORAGE_NS, JSON.stringify([...s]));
   } catch (e) {}
 };
 toggleBookmarkPage = function() {
   const p = PAGES[state.curPageIdx];
   if (!p) return;
   try {
-    const key = 'thaker_bookmarks_' + BOOK_SUBJECT_KEY;
+    const key = 'thaker_bookmarks_' + STORAGE_NS;
     const bms = JSON.parse(localStorage.getItem(key) || '[]');
     const existsIdx = bms.findIndex(b => b.page_id === p.page_id);
     if (existsIdx >= 0) {
@@ -5642,7 +5649,7 @@ toggleBookmarkPage = function() {
 };
 updateBookmarkButtonUI = function(pageId) {
   try {
-    const bms = JSON.parse(localStorage.getItem('thaker_bookmarks_' + BOOK_SUBJECT_KEY) || '[]');
+    const bms = JSON.parse(localStorage.getItem('thaker_bookmarks_' + STORAGE_NS) || '[]');
     const marked = bms.some(b => b.page_id === pageId);
     const btn = document.getElementById('btnBookmarkPage');
     if (btn) btn.classList.toggle('bookmarked', marked);
@@ -5650,7 +5657,7 @@ updateBookmarkButtonUI = function(pageId) {
 };
 saveStudentProgress = function() {
   try {
-    const key = 'thaker_student_' + BOOK_SUBJECT_KEY;
+    const key = 'thaker_student_' + STORAGE_NS;
     const cur = JSON.parse(localStorage.getItem(key) || '{}');
     cur.lastPage = PAGES[state.curPageIdx]?.book_page || PAGES[0]?.book_page || 4;
     cur.updatedAt = new Date().toISOString();
@@ -6064,7 +6071,7 @@ initApp = function() {
       const foundIdx = PAGES.findIndex(pg => pg.book_page === targetBp);
       if (foundIdx !== -1) startIdx = foundIdx;
     } else if (raw.includes('restore=1')) {
-      const saved = JSON.parse(localStorage.getItem('thaker_student_' + BOOK_SUBJECT_KEY) || '{}');
+      const saved = JSON.parse(localStorage.getItem('thaker_student_' + ((typeof BOOK_STORAGE_KEY !== 'undefined' && BOOK_STORAGE_KEY) ? BOOK_STORAGE_KEY : BOOK_SUBJECT_KEY)) || '{}');
       if (saved.lastPage) {
         const savedIdx = PAGES.findIndex(pg => pg.book_page === saved.lastPage);
         if (savedIdx !== -1) startIdx = savedIdx;

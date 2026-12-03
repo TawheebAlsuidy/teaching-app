@@ -1,5 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
 <shape xmlns:android="http://schemas.android.com/apk/res/android">
-    <solid android:color="#ECFDF5"/>
-    <corners android:radius="16dp"/>
-    <stroke android:width="2dp" android:color="#059669"/>
+    <solid android:color="?attr/thakerQuizRightBg" />
+    <stroke android:width="2dp" android:color="?attr/thakerQuizRightStroke" />
+    <corners android:radius="18dp" />
 </shape>

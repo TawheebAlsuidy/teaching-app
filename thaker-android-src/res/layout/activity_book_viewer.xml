@@ -2,102 +2,106 @@
 <FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#E6EFEA"
+    android:background="?attr/thakerBg"
     android:layoutDirection="rtl">
 
     <ImageView
         android:id="@+id/pdf_image_view"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:scaleType="matrix"/>
+        android:scaleType="matrix" />
 
     <ProgressBar
         android:id="@+id/pdf_progress"
         android:layout_width="48dp"
         android:layout_height="48dp"
         android:layout_gravity="center"
-        android:visibility="gone"/>
+        android:visibility="gone" />
 
-    <!-- Top Emerald Floating Bar -->
     <LinearLayout
         android:id="@+id/top_toolbar"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_gravity="top"
-        android:layout_margin="10dp"
-        android:background="@drawable/viewer_bar_pill"
-        android:elevation="8dp"
+        android:layout_marginStart="12dp"
+        android:layout_marginTop="12dp"
+        android:layout_marginEnd="12dp"
+        android:background="@drawable/toolbar_floating"
+        android:elevation="10dp"
         android:gravity="center_vertical"
         android:orientation="horizontal"
-        android:padding="8dp">
+        android:padding="10dp">
 
-        <Button
+        <ImageButton
             android:id="@+id/btn_back_viewer"
-            android:layout_width="40dp"
-            android:layout_height="40dp"
-            android:background="@drawable/pill_white_translucent"
-            android:text="→"
-            android:textColor="#FFFFFF"
-            android:textSize="18sp"
-            android:textStyle="bold"/>
+            android:layout_width="38dp"
+            android:layout_height="38dp"
+            android:background="@drawable/bg_toolbar_btn"
+            android:contentDescription="رجوع"
+            android:padding="8dp"
+            android:src="@drawable/ic_back_rtl"
+            android:tint="@color/white" />
 
         <LinearLayout
             android:layout_width="0dp"
             android:layout_height="wrap_content"
+            android:layout_marginStart="10dp"
             android:layout_weight="1"
-            android:orientation="vertical"
-            android:paddingStart="10dp"
-            android:paddingEnd="8dp">
+            android:orientation="vertical">
+
             <TextView
                 android:id="@+id/tv_viewer_book_title"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:singleLine="true"
+                android:ellipsize="end"
+                android:maxLines="1"
                 android:text="الكتاب المدرسي"
-                android:textColor="#FFFFFF"
-                android:textSize="14sp"
-                android:textStyle="bold"/>
+                android:textColor="@color/white"
+                android:textSize="15sp"
+                android:textStyle="bold" />
+
             <TextView
                 android:id="@+id/tv_viewer_unit_name"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:singleLine="true"
-                android:text="الوحدة"
-                android:textColor="#A7F3D0"
-                android:textSize="11sp"/>
+                android:ellipsize="end"
+                android:maxLines="1"
+                android:text="الوحدة الأولى"
+                android:textColor="@color/emerald_200"
+                android:textSize="11sp" />
         </LinearLayout>
 
-        <Button
+        <ImageButton
             android:id="@+id/btn_open_unit_index"
-            android:layout_width="wrap_content"
-            android:layout_height="36dp"
+            android:layout_width="38dp"
+            android:layout_height="38dp"
             android:layout_marginEnd="6dp"
-            android:background="@drawable/pill_gold"
-            android:paddingLeft="12dp"
-            android:paddingRight="12dp"
-            android:text="الفهرس"
-            android:textColor="#92400E"
-            android:textSize="12sp"
-            android:textStyle="bold"/>
+            android:background="@drawable/bg_toolbar_btn"
+            android:contentDescription="الفهرس"
+            android:padding="8dp"
+            android:src="@drawable/ic_index_list"
+            android:tint="@color/white" />
 
-        <Button
+        <ImageButton
             android:id="@+id/btn_reset_zoom"
-            android:layout_width="36dp"
-            android:layout_height="36dp"
-            android:background="@drawable/pill_white_translucent"
-            android:text="⌖"
-            android:textColor="#FFFFFF"
-            android:textSize="16sp"/>
+            android:layout_width="38dp"
+            android:layout_height="38dp"
+            android:background="@drawable/bg_toolbar_btn"
+            android:contentDescription="إعادة ضبط التكبير"
+            android:padding="8dp"
+            android:src="@drawable/ic_zoom_reset"
+            android:tint="@color/white" />
     </LinearLayout>
 
-    <!-- Bottom Page Scrubber Pill -->
     <LinearLayout
         android:id="@+id/bottom_toolbar"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_gravity="bottom"
-        android:layout_margin="12dp"
-        android:background="@drawable/bottom_dock_pill"
+        android:layout_marginStart="12dp"
+        android:layout_marginEnd="12dp"
+        android:layout_marginBottom="14dp"
+        android:background="@drawable/toolbar_floating"
         android:elevation="10dp"
         android:orientation="vertical"
         android:padding="10dp">
@@ -105,7 +109,7 @@
         <SeekBar
             android:id="@+id/page_seekbar"
             android:layout_width="match_parent"
-            android:layout_height="wrap_content"/>
+            android:layout_height="wrap_content" />
 
         <LinearLayout
             android:layout_width="match_parent"
@@ -113,38 +117,49 @@
             android:layout_marginTop="4dp"
             android:gravity="center_vertical"
             android:orientation="horizontal">
-            <Button
+
+            <TextView
                 android:id="@+id/btn_prev_page"
                 android:layout_width="wrap_content"
-                android:layout_height="38dp"
-                android:background="@drawable/pill_mint"
-                android:paddingLeft="14dp"
-                android:paddingRight="14dp"
+                android:layout_height="wrap_content"
+                android:background="@drawable/bg_toolbar_btn"
+                android:clickable="true"
+                android:focusable="true"
+                android:paddingStart="12dp"
+                android:paddingTop="6dp"
+                android:paddingEnd="12dp"
+                android:paddingBottom="6dp"
                 android:text="السابق"
-                android:textColor="#065F46"
+                android:textColor="@color/white"
                 android:textSize="12sp"
-                android:textStyle="bold"/>
+                android:textStyle="bold" />
+
             <TextView
                 android:id="@+id/tv_page_indicator"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
                 android:gravity="center"
-                android:text="صفحة 1 من 1"
-                android:textColor="?attr/thakerTextPrimary"
+                android:text="1 / 100"
+                android:textColor="@color/white"
                 android:textSize="13sp"
-                android:textStyle="bold"/>
-            <Button
+                android:textStyle="bold" />
+
+            <TextView
                 android:id="@+id/btn_next_page"
                 android:layout_width="wrap_content"
-                android:layout_height="38dp"
-                android:background="@drawable/pill_emerald_btn"
-                android:paddingLeft="14dp"
-                android:paddingRight="14dp"
+                android:layout_height="wrap_content"
+                android:background="@drawable/bg_toolbar_btn"
+                android:clickable="true"
+                android:focusable="true"
+                android:paddingStart="12dp"
+                android:paddingTop="6dp"
+                android:paddingEnd="12dp"
+                android:paddingBottom="6dp"
                 android:text="التالي"
-                android:textColor="#FFFFFF"
+                android:textColor="@color/white"
                 android:textSize="12sp"
-                android:textStyle="bold"/>
+                android:textStyle="bold" />
         </LinearLayout>
     </LinearLayout>
 </FrameLayout>

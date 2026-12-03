@@ -439,7 +439,7 @@ function draw2DOverlay() {
   const py = y => cy - y * (h / 12);
   const label = (s, x, y, color, size) => {
     ctx.fillStyle = color || '#E2E8F0';
-    ctx.font = `bold ${size || 13}px Tajawal, sans-serif`;
+    ctx.font = `bold ${size || 13}px Cairo, sans-serif`;
     ctx.textAlign = 'center';
     ctx.fillText(s, x, y);
   };
@@ -585,6 +585,7 @@ def main():
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=2.0, user-scalable=yes">
 <title>معمل الرياضيات التفاعلي 3D — الصف الثالث الثانوي (ذاكر)</title>
+<link rel="stylesheet" href="engine/vendor/fonts/fonts.css">
 <style>
 {v3_css}
 </style>

@@ -1,49 +1,46 @@
 package com.thaker.app;
 
-import android.annotation.SuppressLint;
 import android.app.Activity;
 import android.os.Bundle;
-import android.speech.tts.TextToSpeech;
 import android.view.View;
 import android.webkit.JavascriptInterface;
 import android.webkit.WebChromeClient;
 import android.webkit.WebSettings;
 import android.webkit.WebView;
 import android.webkit.WebViewClient;
-import java.util.Locale;
+import android.widget.ImageButton;
+import android.widget.ProgressBar;
+import android.widget.TextView;
+import android.widget.Toast;
 
 public class LabActivity extends Activity {
+    private WebView web;
+    private String currentAsset = "chemistry-12th-book.html";
 
-    private WebView webView;
-    private String htmlAsset = "thaker-interactive-book.html";
-    private TextToSpeech tts;
-    private volatile boolean ttsReady = false;
-
-    @SuppressLint({"SetJavaScriptEnabled", "JavascriptInterface"})
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         ThemeUtil.apply(this);
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_lab);
+        FontUtil.applyArabicFont(this);
 
-        tts = new TextToSpeech(this, new TextToSpeech.OnInitListener() {
-            @Override
-            public void onInit(int status) {
-                ttsReady = (status == TextToSpeech.SUCCESS);
-            }
-        });
+        currentAsset = getIntent().getStringExtra("asset_file");
+        if (currentAsset == null || currentAsset.isEmpty()) currentAsset = "chemistry-12th-book.html";
+        String customTitle = getIntent().getStringExtra("title");
 
-        String requested = getIntent().getStringExtra("html_asset");
-        if (requested != null && !requested.trim().isEmpty()) {
-            htmlAsset = requested.trim();
+        TextView tvTitle = findViewById(R.id.tv_lab_title);
+        if (tvTitle != null) {
+            tvTitle.setText(customTitle != null && !customTitle.isEmpty() ? customTitle : getBookTitleForAsset(currentAsset));
         }
-        int startPage = getIntent().getIntExtra("start_page", 0);
-        String startTab = getIntent().getStringExtra("start_tab");
 
-        ThakerStore.unlockLabBadge(this);
+        ImageButton btnBack = findViewById(R.id.btn_back_lab);
+        if (btnBack != null) btnBack.setOnClickListener(v -> finish());
 
-        webView = findViewById(R.id.webview);
-        WebSettings ws = webView.getSettings();
+        ImageButton btnReload = findViewById(R.id.btn_lab_reload);
+        final ProgressBar pb = findViewById(R.id.lab_progress);
+
+        web = findViewById(R.id.lab_webview);
+        WebSettings ws = web.getSettings();
         ws.setJavaScriptEnabled(true);
         ws.setDomStorageEnabled(true);
         ws.setAllowFileAccess(true);
@@ -51,134 +48,87 @@ public class LabActivity extends Activity {
         ws.setAllowUniversalAccessFromFileURLs(true);
         ws.setBuiltInZoomControls(true);
         ws.setDisplayZoomControls(false);
-        ws.setUseWideViewPort(true);
-        ws.setLoadWithOverviewMode(true);
-        webView.setLayerType(View.LAYER_TYPE_HARDWARE, null);
 
-        webView.addJavascriptInterface(new Object() {
-            @JavascriptInterface
-            public void returnToHome() {
-                runOnUiThread(new Runnable() {
-                    @Override
-                    public void run() {
-                        finish();
-                    }
-                });
-            }
-
-            @JavascriptInterface
-            public void updateProgress(String bookTitle, int pageNum, int pct, String unitId, String sectionTitle) {
-                String cleanTitle = (bookTitle != null && !bookTitle.trim().isEmpty()) ? bookTitle.trim() : getBookTitleForAsset(htmlAsset);
-                String sub = (sectionTitle != null && !sectionTitle.trim().isEmpty())
-                        ? (sectionTitle.trim() + " · صفحة " + pageNum)
-                        : ("صفحة " + pageNum);
-                ThakerStore.saveReadingProgress(LabActivity.this, assetToKey(htmlAsset), cleanTitle, sub, "html", htmlAsset, pageNum, pct);
-                if (unitId != null && !unitId.trim().isEmpty()) {
-                    int lvl = pct >= 70 ? 3 : (pct >= 25 ? 2 : 1);
-                    ThakerStore.setUnitMastery(LabActivity.this, unitId.trim(), Math.max(lvl, ThakerStore.getUnitMastery(LabActivity.this, unitId.trim(), 0)));
+        web.addJavascriptInterface(new ThakerWebBridge(), "ThakerAndroid");
+        web.setWebChromeClient(new WebChromeClient() {
+            @Override
+            public void onProgressChanged(WebView view, int newProgress) {
+                if (pb != null) {
+                    pb.setVisibility(newProgress < 100 ? View.VISIBLE : View.GONE);
                 }
             }
-
-            @JavascriptInterface
-            public boolean isTtsAvailable() {
-                return ttsReady && tts != null;
+        });
+        web.setWebViewClient(new WebViewClient() {
+            @Override
+            public void onPageFinished(WebView view, String url) {
+                if (pb != null) pb.setVisibility(View.GONE);
+                String k = assetToKey(currentAsset);
+                String t = getBookTitleForAsset(currentAsset);
+                ThakerStore.saveReadingProgress(LabActivity.this, k, t, "مفتوح حالياً للتصفح التفاعلي", "html", currentAsset, 1, Math.max(15, ThakerStore.getMastery(LabActivity.this, k)));
             }
+        });
 
-            @JavascriptInterface
-            public boolean speak(final String text, final String lang) {
-                if (!ttsReady || tts == null || text == null || text.trim().isEmpty()) {
-                    return false;
-                }
-                final String tag = (lang == null || lang.trim().isEmpty()) ? "en-GB" : lang.trim();
-                final Locale loc = Locale.forLanguageTag(tag.replace('_', '-'));
-                int res = tts.setLanguage(loc);
-                if (res == TextToSpeech.LANG_MISSING_DATA || res == TextToSpeech.LANG_NOT_SUPPORTED) {
-                    if (tag.toLowerCase(Locale.US).startsWith("en")) {
-                        res = tts.setLanguage(Locale.US);
-                    }
-                }
-                if (res == TextToSpeech.LANG_MISSING_DATA || res == TextToSpeech.LANG_NOT_SUPPORTED) {
-                    return false;
-                }
-                tts.speak(text.trim(), TextToSpeech.QUEUE_FLUSH, null, "thaker_tts");
-                return true;
-            }
-        }, "ThakerBridge");
+        if (btnReload != null) btnReload.setOnClickListener(v -> web.reload());
 
-        webView.setWebViewClient(new WebViewClient());
-        webView.setWebChromeClient(new WebChromeClient());
-
-        StringBuilder url = new StringBuilder("file:///android_asset/").append(htmlAsset);
-        if (startPage > 0 || (startTab != null && !startTab.isEmpty())) {
-            url.append("#");
-            boolean needAmp = false;
-            if (startPage > 0) {
-                url.append("page=").append(startPage);
-                needAmp = true;
-            }
-            if (startTab != null && !startTab.isEmpty()) {
-                if (needAmp) url.append("&");
-                url.append("tab=").append(startTab);
-            }
-        }
-        webView.loadUrl(url.toString());
+        String url = "file:///android_asset/" + currentAsset;
+        web.loadUrl(url);
     }
 
-    private String assetToKey(String asset) {
-        if (asset.contains("thaker-interactive")) return "sci_p2";
-        if (asset.contains("science-9th")) return "sci_p1_lab";
-        if (asset.contains("math-9th")) return "math_lab";
-        if (asset.contains("math-12th")) return "math_12";
-        if (asset.contains("arabic-literature-12th")) return "arabic_lit";
-        if (asset.contains("quran-12th")) return "quran";
-        if (asset.contains("physics-12th")) return "phys_12";
-        if (asset.contains("biology-12th")) return "bio_12";
-        if (asset.contains("chemistry-12th") || asset.contains("chem-lab")) return "chem_12";
+    public class ThakerWebBridge {
+        @JavascriptInterface
+        public void saveBookmark(String title, String subtitle, String targetFile) {
+            runOnUiThread(() -> {
+                ThakerStore.addBookmark(LabActivity.this, title, subtitle, "html", targetFile != null && !targetFile.isEmpty() ? targetFile : currentAsset);
+                Toast.makeText(LabActivity.this, "تم الحفظ في المحفوظات", Toast.LENGTH_SHORT).show();
+            });
+        }
+    }
+
+    public static String assetToKey(String asset) {
+        if (asset == null) return "chem_12";
+        if (asset.contains("chem-lab")) return "chem_lab";
+        if (asset.contains("chemistry")) return "chem_12";
+        if (asset.contains("physics-12th-lab")) return "physics_lab";
+        if (asset.contains("physics")) return "physics";
+        if (asset.contains("biology-12th-lab")) return "bio_lab";
+        if (asset.contains("biology")) return "bio";
+        if (asset.contains("math-12th-lab")) return "math_lab";
+        if (asset.contains("math-12th")) return "math12";
+        if (asset.contains("arabic-literature")) return "lit";
+        if (asset.contains("arabic-reading")) return "reading";
+        if (asset.contains("arabic-grammar")) return "grammar";
+        if (asset.contains("quran")) return "quran";
+        if (asset.contains("iman")) return "iman";
+        if (asset.contains("hadith")) return "hadith";
+        if (asset.contains("fikh")) return "fikh";
+        if (asset.contains("sirah")) return "sirah";
         return "chem_12";
     }
 
-    private String getBookTitleForAsset(String asset) {
-        if (asset.contains("thaker-interactive")) return "العلوم - الجزء الثاني";
-        if (asset.contains("science-9th")) return "العلوم 3D - الصف التاسع";
-        if (asset.contains("math-9th")) return "الرياضيات 3D - الصف التاسع";
-        if (asset.contains("math-12th")) return "الرياضيات - الثالث الثانوي";
-        if (asset.contains("arabic-literature-12th")) return "الأدب والنصوص - الثالث الثانوي";
-        if (asset.contains("quran-12th")) return "القرآن الكريم وعلومه - الثالث الثانوي";
-        if (asset.contains("physics-12th")) return "الفيزياء - الثالث الثانوي";
-        if (asset.contains("biology-12th")) return "الأحياء - الثالث الثانوي";
-        if (asset.contains("chem-lab")) return "مختبر الكيمياء 3D - الثالث الثانوي";
-        return "الكيمياء - الثالث الثانوي";
+    public static String getBookTitleForAsset(String asset) {
+        if (asset == null) return "الكتاب التفاعلي";
+        if (asset.contains("chem-lab")) return "مختبر الكيمياء ثلاثي الأبعاد";
+        if (asset.contains("chemistry")) return "الكيمياء — الثالث الثانوي";
+        if (asset.contains("physics-12th-lab")) return "مختبر الفيزياء ثلاثي الأبعاد";
+        if (asset.contains("physics")) return "الفيزياء — الثالث الثانوي";
+        if (asset.contains("biology-12th-lab")) return "مختبر الأحياء ثلاثي الأبعاد";
+        if (asset.contains("biology")) return "الأحياء — الثالث الثانوي";
+        if (asset.contains("math-12th-lab")) return "مختبر الرياضيات ثلاثي الأبعاد";
+        if (asset.contains("math-12th")) return "الرياضيات — الثالث الثانوي";
+        if (asset.contains("arabic-literature")) return "الأدب والنصوص — الثالث الثانوي";
+        if (asset.contains("arabic-reading")) return "القراءة — الثالث الثانوي";
+        if (asset.contains("arabic-grammar")) return "النحو والصرف — الثالث الثانوي";
+        if (asset.contains("quran")) return "القرآن الكريم — الثالث الثانوي";
+        if (asset.contains("iman")) return "الإيمان — الثالث الثانوي";
+        if (asset.contains("hadith")) return "الحديث الشريف — الثالث الثانوي";
+        if (asset.contains("fikh")) return "الفقه الإسلامي — الثالث الثانوي";
+        if (asset.contains("sirah")) return "السيرة النبوية — الثالث الثانوي";
+        return "الكتاب التفاعلي";
     }
 
     @Override
     public void onBackPressed() {
-        if (webView != null && webView.canGoBack()) {
-            webView.goBack();
-        } else {
-            super.onBackPressed();
-        }
-    }
-
-    @Override
-    protected void onPause() {
-        super.onPause();
-        if (tts != null) tts.stop();
-        if (webView != null) webView.onPause();
-    }
-
-    @Override
-    protected void onResume() {
-        super.onResume();
-        if (webView != null) webView.onResume();
-    }
-
-    @Override
-    protected void onDestroy() {
-        if (tts != null) {
-            tts.stop();
-            tts.shutdown();
-        }
-        if (webView != null) webView.destroy();
-        super.onDestroy();
+        if (web != null && web.canGoBack()) web.goBack();
+        else super.onBackPressed();
     }
 }

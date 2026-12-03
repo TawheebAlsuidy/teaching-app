@@ -1,56 +1,58 @@
 package com.thaker.app;
 
 import android.app.Activity;
-import android.content.Intent;
+import android.graphics.Color;
 import android.view.View;
+import android.widget.ImageView;
 import android.widget.TextView;
 
 public class NavBarHelper {
-
     public interface TabListener {
-        void onTabSelected(String tabKey);
+        void onTabSelected(int tabId);
     }
 
-    public static void setup(final Activity activity, String activeTab, final TabListener inActivityListener) {
-        View dock = activity.findViewById(R.id.bottom_dock);
-        if (dock == null) return;
-
-        int activeCol = 0xFF059669;
-        int mutedCol = ThakerStore.isDarkMode(activity) ? 0xFF9BC4B0 : 0xFF5A7267;
-
-        TextView lblSubj = dock.findViewById(R.id.nav_lbl_subjects);
-        TextView lblLib = dock.findViewById(R.id.nav_lbl_library);
-        TextView lblBook = dock.findViewById(R.id.nav_lbl_bookmarks);
-        TextView lblSet = dock.findViewById(R.id.nav_lbl_settings);
-
-        if (lblSubj != null) lblSubj.setTextColor("subjects".equals(activeTab) ? activeCol : mutedCol);
-        if (lblLib != null) lblLib.setTextColor("library".equals(activeTab) ? activeCol : mutedCol);
-        if (lblBook != null) lblBook.setTextColor("bookmarks".equals(activeTab) ? activeCol : mutedCol);
-        if (lblSet != null) lblSet.setTextColor("settings".equals(activeTab) ? activeCol : mutedCol);
-
-        bindTab(activity, dock, R.id.nav_tab_home, "home", inActivityListener);
-        bindTab(activity, dock, R.id.nav_tab_subjects, "subjects", inActivityListener);
-        bindTab(activity, dock, R.id.nav_tab_library, "library", inActivityListener);
-        bindTab(activity, dock, R.id.nav_tab_bookmarks, "bookmarks", inActivityListener);
-        bindTab(activity, dock, R.id.nav_tab_settings, "settings", inActivityListener);
-    }
-
-    private static void bindTab(final Activity activity, View dock, int viewId, final String tabKey, final TabListener listener) {
-        View v = dock.findViewById(viewId);
-        if (v == null) return;
-        v.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View view) {
-                if (listener != null) {
-                    listener.onTabSelected(tabKey);
-                } else {
-                    Intent i = new Intent(activity, MainActivity.class);
-                    i.putExtra("open_tab", tabKey);
-                    i.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_SINGLE_TOP);
-                    activity.startActivity(i);
-                    activity.finish();
-                }
+    public static void setup(final Activity act, final int activeId, final TabListener listener) {
+        int[] containerIds = { R.id.nav_home, R.id.nav_subjects, R.id.nav_library, R.id.nav_bookmarks, R.id.nav_settings };
+        for (final int id : containerIds) {
+            View v = act.findViewById(id);
+            if (v != null) {
+                v.setOnClickListener(view -> listener.onTabSelected(id));
             }
-        });
+        }
+        updateActive(act, activeId);
+    }
+
+    public static void updateActive(Activity act, int activeId) {
+        int activeColor = ThemeUtil.resolveColor(act, R.attr.thakerPrimary, 0xFF059669);
+        int mutedColor = ThemeUtil.resolveColor(act, R.attr.thakerTextMuted, 0xFF64748B);
+
+        int[][] sideTabs = {
+            { R.id.nav_subjects, R.id.nav_subjects_icon, R.id.nav_subjects_lbl, R.id.nav_subjects_dot },
+            { R.id.nav_library, R.id.nav_library_icon, R.id.nav_library_lbl, R.id.nav_library_dot },
+            { R.id.nav_bookmarks, R.id.nav_bookmarks_icon, R.id.nav_bookmarks_lbl, R.id.nav_bookmarks_dot },
+            { R.id.nav_settings, R.id.nav_settings_icon, R.id.nav_settings_lbl, R.id.nav_settings_dot }
+        };
+
+        for (int[] row : sideTabs) {
+            boolean isAct = (row[0] == activeId);
+            View tab = act.findViewById(row[0]);
+            ImageView ic = act.findViewById(row[1]);
+            TextView lbl = act.findViewById(row[2]);
+            View dot = act.findViewById(row[3]);
+            if (tab != null) tab.setBackgroundResource(isAct ? R.drawable.nav_active_pill : 0);
+            if (ic != null) ic.setColorFilter(isAct ? activeColor : mutedColor);
+            if (lbl != null) lbl.setTextColor(isAct ? activeColor : mutedColor);
+            if (dot != null) dot.setVisibility(isAct ? View.VISIBLE : View.INVISIBLE);
+        }
+
+        View homeBtn = act.findViewById(R.id.nav_home);
+        if (homeBtn != null) {
+            boolean homeAct = (activeId == R.id.nav_home);
+            homeBtn.animate().scaleX(homeAct ? 1.06f : 0.96f).scaleY(homeAct ? 1.06f : 0.96f).setDuration(180).start();
+            ImageView hIc = act.findViewById(R.id.nav_home_icon);
+            TextView hLb = act.findViewById(R.id.nav_home_lbl);
+            if (hIc != null) hIc.setColorFilter(Color.WHITE);
+            if (hLb != null) hLb.setTextColor(Color.WHITE);
+        }
     }
 }

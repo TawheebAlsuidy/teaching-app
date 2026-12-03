@@ -6,47 +6,40 @@ import android.os.Bundle;
 import android.os.Handler;
 import android.os.Looper;
 import android.view.View;
+import android.view.animation.OvershootInterpolator;
 
 public class SplashActivity extends Activity {
-    private boolean navigated = false;
-    private final Handler handler = new Handler(Looper.getMainLooper());
-    private final Runnable autoAdvance = new Runnable() {
-        @Override
-        public void run() {
-            goNext();
-        }
-    };
-
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_splash);
+        FontUtil.applyArabicFont(this);
 
-        View root = findViewById(R.id.splash_root);
-        if (root != null) {
-            root.setOnClickListener(new View.OnClickListener() {
-                @Override
-                public void onClick(View v) {
-                    goNext();
-                }
-            });
+        View logo = findViewById(R.id.splash_logo_card);
+        View title = findViewById(R.id.splash_title);
+        View badge = findViewById(R.id.splash_badge);
+        if (logo != null) {
+            logo.setScaleX(0.7f);
+            logo.setScaleY(0.7f);
+            logo.setAlpha(0f);
+            logo.animate().scaleX(1f).scaleY(1f).alpha(1f).setDuration(680)
+                .setInterpolator(new OvershootInterpolator(1.2f)).start();
         }
-        handler.postDelayed(autoAdvance, 1400);
-    }
+        if (title != null) {
+            title.setTranslationY(24f);
+            title.setAlpha(0f);
+            title.animate().translationY(0f).alpha(1f).setStartDelay(180).setDuration(550).start();
+        }
+        if (badge != null) {
+            badge.setAlpha(0f);
+            badge.animate().alpha(1f).setStartDelay(320).setDuration(500).start();
+        }
 
-    private void goNext() {
-        if (navigated) return;
-        navigated = true;
-        handler.removeCallbacks(autoAdvance);
-        Class<?> target = ThakerStore.isOnboarded(this) ? MainActivity.class : OnboardingActivity.class;
-        startActivity(new Intent(this, target));
-        overridePendingTransition(android.R.anim.fade_in, android.R.anim.fade_out);
-        finish();
-    }
-
-    @Override
-    protected void onDestroy() {
-        handler.removeCallbacks(autoAdvance);
-        super.onDestroy();
+        new Handler(Looper.getMainLooper()).postDelayed(() -> {
+            Class<?> next = ThakerStore.isOnboarded(this) ? MainActivity.class : OnboardingActivity.class;
+            startActivity(new Intent(this, next));
+            overridePendingTransition(android.R.anim.fade_in, android.R.anim.fade_out);
+            finish();
+        }, 1450);
     }
 }

@@ -1,24 +1,66 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="emerald_deep">#064E3B</color>
-    <color name="emerald_mid">#047857</color>
-    <color name="emerald_action">#059669</color>
-    <color name="mint_canvas">#F2F7F4</color>
-    <color name="mint_pill_bg">#D1FAE5</color>
-    <color name="mint_pill_text">#065F46</color>
-    <color name="gold_pill_bg">#FEF3C7</color>
-    <color name="gold_pill_text">#92400E</color>
-    <color name="amber_accent">#F59E0B</color>
-    <color name="card_white">#FFFFFF</color>
-    <color name="card_cream">#FFFBEB</color>
-    <color name="stroke_soft">#DCE8E0</color>
-    <color name="text_dark">#0F291E</color>
-    <color name="text_muted">#5A7267</color>
+    <!-- Emerald Core Scale -->
+    <color name="emerald_50">#ECFDF5</color>
+    <color name="emerald_100">#D1FAE5</color>
+    <color name="emerald_200">#A7F3D0</color>
+    <color name="emerald_300">#6EE7B7</color>
+    <color name="emerald_400">#34D399</color>
+    <color name="emerald_500">#10B981</color>
+    <color name="emerald_600">#059669</color>
+    <color name="emerald_700">#047857</color>
+    <color name="emerald_800">#065F46</color>
+    <color name="emerald_900">#064E3B</color>
+    <color name="emerald_950">#022C22</color>
 
-    <color name="dark_canvas">#0A1410</color>
-    <color name="dark_card">#11221B</color>
-    <color name="dark_card_alt">#162C23</color>
-    <color name="dark_stroke">#244537</color>
-    <color name="dark_text">#ECFAF2</color>
-    <color name="dark_text_muted">#9BC4B0</color>
+    <!-- Accents & Status -->
+    <color name="gold_50">#FFFBEB</color>
+    <color name="gold_200">#FDE68A</color>
+    <color name="gold_500">#F59E0B</color>
+    <color name="gold_700">#B45309</color>
+    <color name="sky_50">#EFF6FF</color>
+    <color name="sky_700">#0369A1</color>
+    <color name="rose_50">#FFF1F2</color>
+    <color name="rose_500">#EF4444</color>
+    <color name="rose_700">#BE123C</color>
+
+    <!-- Light Theme Surfaces -->
+    <color name="bg_light">#F4FBF7</color>
+    <color name="surface_light">#FFFFFF</color>
+    <color name="surface_alt_light">#ECFDF5</color>
+    <color name="dock_light">#FAFFFD</color>
+    <color name="stroke_light">#DCECE4</color>
+    <color name="segment_light">#E5F4ED</color>
+    <color name="ring_track_light">#E2EFE9</color>
+    <color name="ink_900">#0F172A</color>
+    <color name="ink_600">#475569</color>
+    <color name="ink_500">#64748B</color>
+
+    <!-- Dark Obsidian-Emerald Theme Surfaces -->
+    <color name="bg_dark">#08120E</color>
+    <color name="surface_dark">#0F1F18</color>
+    <color name="surface_alt_dark">#162D23</color>
+    <color name="surface_elevated_dark">#152A21</color>
+    <color name="dock_dark">#0D1D16</color>
+    <color name="stroke_dark">#1F3B2E</color>
+    <color name="segment_dark">#12241C</color>
+    <color name="ring_track_dark">#1E382C</color>
+    <color name="header_dark">#033B2C</color>
+    <color name="tint_emerald_dark">#0D3B2B</color>
+    <color name="tint_cream_dark">#2B210C</color>
+    <color name="stroke_cream_dark">#785012</color>
+    <color name="tint_blue_dark">#0E2438</color>
+    <color name="tint_rose_dark">#30121C</color>
+    <color name="quiz_right_dark">#0A3626</color>
+    <color name="quiz_wrong_dark">#38131A</color>
+    <color name="ink_dark_primary">#F1F5F9</color>
+    <color name="ink_dark_secondary">#CBD5E1</color>
+    <color name="ink_dark_muted">#94A3B8</color>
+
+    <!-- Common -->
+    <color name="white">#FFFFFF</color>
+    <color name="gold_light">#FCD34D</color>
+    <color name="sky_light">#7DD3FC</color>
+    <color name="rose_light">#FDA4AF</color>
+    <color name="viewer_bar">#F2091E16</color>
 </resources>

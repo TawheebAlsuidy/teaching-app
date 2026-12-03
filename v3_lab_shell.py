@@ -35,7 +35,7 @@ def build_v3_lab_css(accent_hex="#38BDF8", accent_rgb="56, 189, 248"):
 html, body {{
   width: 100%; height: 100dvh; max-height: 100dvh; overflow: hidden;
   background: var(--stage-radial); color: var(--text);
-  font-family: 'Tajawal', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  font-family: 'Cairo', 'Amiri', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
 }}
 
 /* Shell Container (Responsive 5-step guided layout) */
@@ -156,8 +156,8 @@ html, body {{
 
 /* Interactive Property Discovery Chips on Stage (Step 1) */
 .act-prop-stack {{
-  position: absolute; right: 12px; top: 12px; z-index: 7;
-  display: flex; flex-direction: column; gap: 6px; align-items: flex-start; max-width: 65%;
+  position: absolute; right: 12px; top: 52px; z-index: 7;
+  display: flex; flex-direction: column; gap: 6px; align-items: flex-start; max-width: 72%;
 }}
 .act-prop-chip {{
   background: rgba(15, 29, 46, 0.88); backdrop-filter: blur(8px);
@@ -348,7 +348,7 @@ def build_v3_lab_body_html(header_title, book_back_label="إلى الكتاب"):
   <!-- Top Navigation Bar & 5 Segmented Step Bars -->
   <div class="act-head-wrap">
     <div class="act-top-bar">
-      <button class="act-sq-btn" onclick="goBack()" title="{book_back_label}">◀</button>
+      <button class="act-sq-btn" onclick="goBack()" title="{book_back_label}" aria-label="{book_back_label}"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M8.59 16.59L13.17 12 8.59 7.41 10 6l6 6-6 6-1.41-1.41z"/></svg></button>
       <div class="act-header-meta">
         <div class="act-title" id="hudTitle">{header_title}</div>
         <div class="act-sub-row">
@@ -356,7 +356,7 @@ def build_v3_lab_body_html(header_title, book_back_label="إلى الكتاب"):
           <button type="button" class="act-exp-pill" onclick="toggleLabMoreMenu(true)">تبديل التجربة ▾</button>
         </div>
       </div>
-      <button class="act-sq-btn" onclick="toggleLabMoreMenu(true)" title="قائمة التجارب والخيارات">···</button>
+      <button class="act-sq-btn" onclick="toggleLabMoreMenu(true)" title="قائمة التجارب والخيارات" aria-label="القائمة"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M6 10c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2zm12 0c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2zm-6 0c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2z"/></svg></button>
     </div>
     <div class="act-seg-row">
       <div class="act-seg-bars" id="actSegBars">

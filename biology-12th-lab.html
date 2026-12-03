@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=2.0, user-scalable=yes">
 <title>معمل الأحياء التفاعلي 3D والأنشطة العملية — ثالث ثانوي</title>
+<link rel="stylesheet" href="engine/vendor/fonts/fonts.css">
 <style>
 
 :root {
@@ -26,7 +27,7 @@
 html, body {
   width: 100%; height: 100dvh; max-height: 100dvh; overflow: hidden;
   background: var(--stage-radial); color: var(--text);
-  font-family: 'Tajawal', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  font-family: 'Cairo', 'Amiri', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
 }
 
 /* Shell Container (Responsive 5-step guided layout) */
@@ -147,8 +148,8 @@ html, body {
 
 /* Interactive Property Discovery Chips on Stage (Step 1) */
 .act-prop-stack {
-  position: absolute; right: 12px; top: 12px; z-index: 7;
-  display: flex; flex-direction: column; gap: 6px; align-items: flex-start; max-width: 65%;
+  position: absolute; right: 12px; top: 52px; z-index: 7;
+  display: flex; flex-direction: column; gap: 6px; align-items: flex-start; max-width: 72%;
 }
 .act-prop-chip {
   background: rgba(15, 29, 46, 0.88); backdrop-filter: blur(8px);
@@ -339,7 +340,7 @@ input[type=range].lab-slider {
   <!-- Top Navigation Bar & 5 Segmented Step Bars -->
   <div class="act-head-wrap">
     <div class="act-top-bar">
-      <button class="act-sq-btn" onclick="goBack()" title="إلى كتاب الأحياء">◀</button>
+      <button class="act-sq-btn" onclick="goBack()" title="إلى كتاب الأحياء" aria-label="إلى كتاب الأحياء"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M8.59 16.59L13.17 12 8.59 7.41 10 6l6 6-6 6-1.41-1.41z"/></svg></button>
       <div class="act-header-meta">
         <div class="act-title" id="hudTitle">معمل الأحياء التفاعلي 3D</div>
         <div class="act-sub-row">
@@ -347,7 +348,7 @@ input[type=range].lab-slider {
           <button type="button" class="act-exp-pill" onclick="toggleLabMoreMenu(true)">تبديل التجربة ▾</button>
         </div>
       </div>
-      <button class="act-sq-btn" onclick="toggleLabMoreMenu(true)" title="قائمة التجارب والخيارات">···</button>
+      <button class="act-sq-btn" onclick="toggleLabMoreMenu(true)" title="قائمة التجارب والخيارات" aria-label="القائمة"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M6 10c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2zm12 0c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2zm-6 0c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2z"/></svg></button>
     </div>
     <div class="act-seg-row">
       <div class="act-seg-bars" id="actSegBars">
@@ -656,7 +657,7 @@ function draw2DOverlay() {
 
   const st = curExp.simType, cx = w / 2, cy = h / 2;
   ctx.save();
-  ctx.font = 'bold 13px Tajawal, sans-serif';
+  ctx.font = 'bold 13px Cairo, sans-serif';
 
   if (st === 'bio_neuron') {
     // Live Action Potential Graph Box
@@ -826,7 +827,7 @@ function getExperiment5StepMeta(exp) {
     step1Btn: exp.step1Btn || 'افحص الأدوات والعينات',
     props: exp.props || tools,
     step2H: exp.step2H || `2. اضبط المتغيرات وتوقع النتيجة`,
-    step2P: exp.step2P || `${(exp.steps && exp.steps[0] ? exp.steps[0].desc : 'جهّز المنظومة واضبط القيم المطلوبة')}. <b>ماذا تتوقع أن يحدث عند التشغيل؟</b>`,
+    step2P: exp.step2P || `${(exp.steps && exp.steps[1] ? exp.steps[1].desc : 'جهّز المنظومة واضبط القيم المطلوبة')}. <b>ماذا تتوقع أن يحدث عند التشغيل؟</b>`,
     step2Btn: exp.step2Btn || 'شغّل التجربة الآن',
     predictions: defaultPreds,
     step3H: exp.step3H || `3. حدوث التجربة والملاحظة الحية!`,

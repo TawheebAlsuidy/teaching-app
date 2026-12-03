@@ -1,4 +1,9 @@
-<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="oval">
-    <gradient android:startColor="#10B981" android:endColor="#047857" android:angle="270"/>
-    <stroke android:width="3dp" android:color="#FFFFFF"/>
+<?xml version="1.0" encoding="utf-8"?>
+<shape xmlns:android="http://schemas.android.com/apk/res/android">
+    <gradient
+        android:angle="135"
+        android:startColor="@color/emerald_400"
+        android:endColor="@color/emerald_700" />
+    <stroke android:width="3dp" android:color="?attr/thakerDockBg" />
+    <corners android:radius="34dp" />
 </shape>

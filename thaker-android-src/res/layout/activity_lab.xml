@@ -2,9 +2,68 @@
 <FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#F2F7F4">
+    android:background="?attr/thakerBg"
+    android:layoutDirection="rtl">
+
     <WebView
-        android:id="@+id/webview"
+        android:id="@+id/lab_webview"
         android:layout_width="match_parent"
-        android:layout_height="match_parent"/>
+        android:layout_height="match_parent" />
+
+    <LinearLayout
+        android:id="@+id/lab_top_bar"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_gravity="top"
+        android:layout_marginStart="12dp"
+        android:layout_marginTop="10dp"
+        android:layout_marginEnd="12dp"
+        android:background="@drawable/toolbar_floating"
+        android:elevation="12dp"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:padding="8dp">
+
+        <ImageButton
+            android:id="@+id/btn_back_lab"
+            android:layout_width="36dp"
+            android:layout_height="36dp"
+            android:background="@drawable/bg_toolbar_btn"
+            android:contentDescription="رجوع"
+            android:padding="7dp"
+            android:src="@drawable/ic_back_rtl"
+            android:tint="@color/white" />
+
+        <TextView
+            android:id="@+id/tv_lab_title"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="10dp"
+            android:layout_weight="1"
+            android:ellipsize="end"
+            android:maxLines="1"
+            android:text="الكتاب التفاعلي"
+            android:textColor="@color/white"
+            android:textSize="14sp"
+            android:textStyle="bold" />
+
+        <ImageButton
+            android:id="@+id/btn_lab_reload"
+            android:layout_width="36dp"
+            android:layout_height="36dp"
+            android:background="@drawable/bg_toolbar_btn"
+            android:contentDescription="تحديث"
+            android:padding="7dp"
+            android:src="@drawable/ic_mistake_refresh"
+            android:tint="@color/emerald_200" />
+    </LinearLayout>
+
+    <ProgressBar
+        android:id="@+id/lab_progress"
+        style="?android:attr/progressBarStyleHorizontal"
+        android:layout_width="match_parent"
+        android:layout_height="4dp"
+        android:layout_gravity="top"
+        android:indeterminate="true"
+        android:visibility="gone" />
 </FrameLayout>

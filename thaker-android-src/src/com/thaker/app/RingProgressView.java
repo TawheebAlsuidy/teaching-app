@@ -1,68 +1,70 @@
 package com.thaker.app;
 
+import android.animation.ValueAnimator;
 import android.content.Context;
 import android.graphics.Canvas;
+import android.graphics.LinearGradient;
 import android.graphics.Paint;
 import android.graphics.RectF;
+import android.graphics.Shader;
+import android.util.AttributeSet;
 import android.view.View;
+import android.view.animation.DecelerateInterpolator;
 
 public class RingProgressView extends View {
-    private int progress = 0;
-    private int max = 100;
-    private String centerText = "0%";
-    private int ringColor = 0xFF059669;
-    private int trackColor = 0xFFDCE8E0;
-    private int textColor = 0xFF0F291E;
-
+    private float targetPct = 0f;
+    private float curPct = 0f;
     private final Paint trackPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
     private final Paint arcPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
-    private final Paint textPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
-    private final RectF arcBounds = new RectF();
+    private final RectF oval = new RectF();
+    private LinearGradient grad;
 
-    public RingProgressView(Context context) {
-        super(context);
-        float dp = context.getResources().getDisplayMetrics().density;
+    public RingProgressView(Context c) { super(c); init(c); }
+    public RingProgressView(Context c, AttributeSet a) { super(c, a); init(c); }
+    public RingProgressView(Context c, AttributeSet a, int d) { super(c, a, d); init(c); }
+
+    private void init(Context c) {
+        float sw = 12f * getResources().getDisplayMetrics().density;
         trackPaint.setStyle(Paint.Style.STROKE);
-        trackPaint.setStrokeWidth(6.5f * dp);
-        trackPaint.setStrokeCap(Paint.Cap.ROUND);
+        trackPaint.setStrokeWidth(sw);
+        trackPaint.setColor(ThemeUtil.resolveColor(c, R.attr.thakerRingTrack, 0xFFE2EFE9));
 
         arcPaint.setStyle(Paint.Style.STROKE);
-        arcPaint.setStrokeWidth(6.5f * dp);
+        arcPaint.setStrokeWidth(sw);
         arcPaint.setStrokeCap(Paint.Cap.ROUND);
-
-        textPaint.setTextAlign(Paint.Align.CENTER);
-        textPaint.setTextSize(14f * dp);
-        textPaint.setFakeBoldText(true);
+        arcPaint.setColor(0xFF059669);
     }
 
-    public void configure(int progress, int max, String label, int ringColor, int textColor) {
-        this.progress = Math.max(0, progress);
-        this.max = Math.max(1, max);
-        this.centerText = label != null ? label : (progress + "%");
-        this.ringColor = ringColor;
-        this.textColor = textColor;
-        invalidate();
+    public void setProgress(int pct) {
+        targetPct = Math.max(0f, Math.min(100f, pct));
+        ValueAnimator anim = ValueAnimator.ofFloat(0f, targetPct);
+        anim.setDuration(850);
+        anim.setInterpolator(new DecelerateInterpolator());
+        anim.addUpdateListener(a -> {
+            curPct = (float) a.getAnimatedValue();
+            invalidate();
+        });
+        anim.start();
+    }
+
+    @Override
+    protected void onSizeChanged(int w, int h, int oldw, int oldh) {
+        super.onSizeChanged(w, h, oldw, oldh);
+        if (w > 0 && h > 0) {
+            grad = new LinearGradient(0, 0, w, h, 0xFF34D399, 0xFF059669, Shader.TileMode.CLAMP);
+            arcPaint.setShader(grad);
+        }
     }
 
     @Override
     protected void onDraw(Canvas canvas) {
         super.onDraw(canvas);
-        float w = getWidth();
-        float h = getHeight();
-        float stroke = arcPaint.getStrokeWidth();
-        float pad = stroke / 2f + 2f;
-        arcBounds.set(pad, pad, w - pad, h - pad);
-
-        trackPaint.setColor(trackColor);
-        arcPaint.setColor(ringColor);
-        textPaint.setColor(textColor);
-
-        canvas.drawOval(arcBounds, trackPaint);
-        float sweep = 360f * Math.min(progress, max) / (float) max;
-        canvas.drawArc(arcBounds, -90f, sweep, false, arcPaint);
-
-        Paint.FontMetrics fm = textPaint.getFontMetrics();
-        float ty = h / 2f - (fm.ascent + fm.descent) / 2f;
-        canvas.drawText(centerText, w / 2f, ty, textPaint);
+        float pad = trackPaint.getStrokeWidth() * 0.75f;
+        oval.set(pad, pad, getWidth() - pad, getHeight() - pad);
+        canvas.drawOval(oval, trackPaint);
+        float sweep = (curPct / 100f) * 360f;
+        if (sweep > 0.5f) {
+            canvas.drawArc(oval, -90f, sweep, false, arcPaint);
+        }
     }
 }

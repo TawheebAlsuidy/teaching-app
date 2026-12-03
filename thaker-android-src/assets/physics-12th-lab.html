@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=2.0, user-scalable=yes">
 <title>معمل الفيزياء التفاعلي 3D — الصف الثالث الثانوي (ذاكر)</title>
+<link rel="stylesheet" href="engine/vendor/fonts/fonts.css">
 <style>
 
 :root {
@@ -26,7 +27,7 @@
 html, body {
   width: 100%; height: 100dvh; max-height: 100dvh; overflow: hidden;
   background: var(--stage-radial); color: var(--text);
-  font-family: 'Tajawal', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  font-family: 'Cairo', 'Amiri', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
 }
 
 /* Shell Container (Responsive 5-step guided layout) */
@@ -147,8 +148,8 @@ html, body {
 
 /* Interactive Property Discovery Chips on Stage (Step 1) */
 .act-prop-stack {
-  position: absolute; right: 12px; top: 12px; z-index: 7;
-  display: flex; flex-direction: column; gap: 6px; align-items: flex-start; max-width: 65%;
+  position: absolute; right: 12px; top: 52px; z-index: 7;
+  display: flex; flex-direction: column; gap: 6px; align-items: flex-start; max-width: 72%;
 }
 .act-prop-chip {
   background: rgba(15, 29, 46, 0.88); backdrop-filter: blur(8px);
@@ -339,7 +340,7 @@ input[type=range].lab-slider {
   <!-- Top Navigation Bar & 5 Segmented Step Bars -->
   <div class="act-head-wrap">
     <div class="act-top-bar">
-      <button class="act-sq-btn" onclick="goBack()" title="إلى كتاب الفيزياء">◀</button>
+      <button class="act-sq-btn" onclick="goBack()" title="إلى كتاب الفيزياء" aria-label="إلى كتاب الفيزياء"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M8.59 16.59L13.17 12 8.59 7.41 10 6l6 6-6 6-1.41-1.41z"/></svg></button>
       <div class="act-header-meta">
         <div class="act-title" id="hudTitle">معمل الفيزياء التفاعلي 3D</div>
         <div class="act-sub-row">
@@ -347,7 +348,7 @@ input[type=range].lab-slider {
           <button type="button" class="act-exp-pill" onclick="toggleLabMoreMenu(true)">تبديل التجربة ▾</button>
         </div>
       </div>
-      <button class="act-sq-btn" onclick="toggleLabMoreMenu(true)" title="قائمة التجارب والخيارات">···</button>
+      <button class="act-sq-btn" onclick="toggleLabMoreMenu(true)" title="قائمة التجارب والخيارات" aria-label="القائمة"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M6 10c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2zm12 0c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2zm-6 0c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2z"/></svg></button>
     </div>
     <div class="act-seg-row">
       <div class="act-seg-bars" id="actSegBars">
@@ -768,7 +769,7 @@ function draw2DOverlay() {
     ctx.lineTo(x2 - 10 * Math.cos(ang + 0.4), y2 - 10 * Math.sin(ang + 0.4));
     ctx.closePath(); ctx.fill();
     if (lbl) {
-      ctx.font = 'bold 13px Tajawal, sans-serif';
+      ctx.font = 'bold 13px Cairo, sans-serif';
       ctx.fillText(lbl, (x1+x2)/2 - 10, (y1+y2)/2 - 10);
     }
   };
@@ -846,7 +847,7 @@ function draw2DOverlay() {
     for (let i = 0; i < 3; i++) drawArrow(cx + 40, cy - 75 + i*18, gl ? cx - 35 : cx - 80, cy - 30 + i*18, '#c084fc', i===0?'أشعة UV':'');
     if (ejects) drawArrow(cx - 70, cy + 20, cx + 60, cy + 20, '#4ade80', 'e⁻ متحررة');
     else {
-      ctx.font = 'bold 13px Tajawal, sans-serif'; ctx.fillStyle = '#fca5a5';
+      ctx.font = 'bold 13px Cairo, sans-serif'; ctx.fillStyle = '#fca5a5';
       ctx.fillText(gl ? 'الزجاج يحجب UV' : (ch>0?'شحنة موجبة':'تردد دون العتبة'), cx - 55, cy + 45);
     }
   } else if (st === 'nuclear') {
@@ -856,13 +857,13 @@ function draw2DOverlay() {
     ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 2.5;
     ctx.beginPath(); ctx.moveTo(cx, cy + 75); ctx.quadraticCurveTo(cx + 15, cy, cx + 105 * mag, cy - 85); ctx.stroke();
     drawArrow(cx, cy + 75, cx, cy - 90, '#fde047', 'γ');
-    ctx.font = 'bold 12px Tajawal, sans-serif';
+    ctx.font = 'bold 12px Cairo, sans-serif';
     ctx.fillStyle = '#fdba74'; ctx.fillText('α (+)', cx - 65 * mag - 25, cy - 75);
     ctx.fillStyle = '#7dd3fc'; ctx.fillText('β (-)', cx + 105 * mag + 8, cy - 75);
   } else if (!webglReady) {
     ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 2;
     ctx.beginPath(); ctx.arc(cx, cy, 46, 0, Math.PI*2); ctx.stroke();
-    ctx.font = 'bold 14px Tajawal, sans-serif'; ctx.fillStyle = '#38bdf8';
+    ctx.font = 'bold 14px Cairo, sans-serif'; ctx.fillStyle = '#38bdf8';
     ctx.fillText('محاكاة ' + (curExp.title || ''), cx - 90, cy + 75);
   }
   ctx.restore();

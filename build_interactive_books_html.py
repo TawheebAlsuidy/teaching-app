@@ -140,7 +140,7 @@ MATH_SOLUTION_MODAL_HTML = """
 LITERARY_MODAL_HTML = """
 <style id="arabic-lit-modal-responsive">
 #g12LiteraryModal { height: 100dvh; max-height: 100dvh; overflow: hidden; }
-#g12LiteraryModal .lit-sheet { max-height: min(78dvh, 700px); overflow-y: auto; -webkit-overflow-scrolling: touch; font-family: 'Amiri', 'Tajawal', serif; }
+#g12LiteraryModal .lit-sheet { max-height: min(78dvh, 700px); overflow-y: auto; -webkit-overflow-scrolling: touch; font-family: 'Amiri', 'Cairo', serif; }
 @media (max-width: 480px) {
   #g12LiteraryModal .lit-sheet { max-height: 84dvh; padding-bottom: calc(18px + env(safe-area-inset-bottom, 0px)); }
 }
@@ -151,17 +151,17 @@ LITERARY_MODAL_HTML = """
     <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:10px;">
       <div style="min-width:0;">
         <div id="litModalTitle" style="font-size:19px; font-weight:800; color:#92400E; line-height:1.5;">تحليل جمالي</div>
-        <div id="litModalMeta" style="font-size:12.5px; color:#B45309; margin-top:2px; font-family:'Tajawal',sans-serif; font-weight:700;"></div>
+        <div id="litModalMeta" style="font-size:12.5px; color:#B45309; margin-top:2px; font-family:'Cairo',sans-serif; font-weight:700;"></div>
       </div>
       <button onclick="closeLiteraryModal()" style="width:40px; height:40px; border-radius:12px; background:#FFFBEB; border:1px solid rgba(180,83,9,0.22); color:#92400E; font-size:18px; cursor:pointer; flex-shrink:0;">✕</button>
     </div>
     <div id="litSourceLine" style="margin-top:12px; padding:11px 13px; border-radius:14px; background:#FFFBEB; border-right:3px solid #D97706; font-size:14px; line-height:1.8;"></div>
     <div id="litAxes" style="margin-top:12px; display:flex; flex-direction:column; gap:8px;"></div>
-    <div id="litNote" style="display:none; margin-top:10px; font-size:12px; line-height:1.7; color:#92400E; font-family:'Tajawal',sans-serif;"></div>
+    <div id="litNote" style="display:none; margin-top:10px; font-size:12px; line-height:1.7; color:#92400E; font-family:'Cairo',sans-serif;"></div>
     <div style="display:flex; gap:8px; margin-top:14px; flex-wrap:wrap;">
-      <button id="litNextBtn" onclick="revealNextLitAxis()" style="flex:1; min-width:150px; background:linear-gradient(135deg,#D97706,#B45309); color:#fff; border:none; border-radius:999px; padding:12px; font-size:14px; font-weight:800; cursor:pointer; font-family:'Tajawal',sans-serif;">اكشف المحور التالي ‹</button>
-      <button onclick="speakLiteraryText()" style="flex:0.6; min-width:110px; background:#FFFBEB; border:1px solid rgba(180,83,9,0.25); color:#92400E; border-radius:999px; padding:12px; font-size:13.5px; font-weight:800; cursor:pointer; font-family:'Tajawal',sans-serif;">استمع</button>
-      <button onclick="closeLiteraryModal()" style="flex:0.5; min-width:90px; background:transparent; border:1px solid rgba(180,83,9,0.25); color:#92400E; border-radius:999px; padding:12px; font-size:13.5px; font-weight:800; cursor:pointer; font-family:'Tajawal',sans-serif;">إغلاق</button>
+      <button id="litNextBtn" onclick="revealNextLitAxis()" style="flex:1; min-width:150px; background:linear-gradient(135deg,#D97706,#B45309); color:#fff; border:none; border-radius:999px; padding:12px; font-size:14px; font-weight:800; cursor:pointer; font-family:'Cairo',sans-serif;">اكشف المحور التالي ‹</button>
+      <button onclick="speakLiteraryText()" style="flex:0.6; min-width:110px; background:#FFFBEB; border:1px solid rgba(180,83,9,0.25); color:#92400E; border-radius:999px; padding:12px; font-size:13.5px; font-weight:800; cursor:pointer; font-family:'Cairo',sans-serif;">استمع</button>
+      <button onclick="closeLiteraryModal()" style="flex:0.5; min-width:90px; background:transparent; border:1px solid rgba(180,83,9,0.25); color:#92400E; border-radius:999px; padding:12px; font-size:13.5px; font-weight:800; cursor:pointer; font-family:'Cairo',sans-serif;">إغلاق</button>
     </div>
   </div>
 </div>
@@ -201,7 +201,7 @@ function openLiteraryAnalysis(ref) {
     const box = document.createElement('div');
     box.className = 'lit-axis';
     box.style.cssText = 'display:none; padding:11px 13px; border-radius:14px; background:#FFFBEB; border:1px solid rgba(180,83,9,0.18);';
-    box.innerHTML = '<div style="font-family:Tajawal,sans-serif; font-size:12.5px; font-weight:800; color:#B45309;">' + (idx + 1) + '. ' + (axis.label || '') + '</div><div style="font-size:14px; line-height:1.85; margin-top:4px;">' + (axis.prompt || '') + '</div>';
+    box.innerHTML = '<div style="font-family:Cairo,sans-serif; font-size:12.5px; font-weight:800; color:#B45309;">' + (idx + 1) + '. ' + (axis.label || '') + '</div><div style="font-size:14px; line-height:1.85; margin-top:4px;">' + (axis.prompt || '') + '</div>';
     document.getElementById('litAxes').appendChild(box);
   });
   document.getElementById('litNextBtn').style.display = (item.axes || []).length ? 'block' : 'none';
@@ -229,7 +229,7 @@ function openAuthorCard(ref) {
     const box = document.createElement('div');
     box.className = 'lit-axis';
     box.style.cssText = 'display:none; padding:11px 13px; border-radius:14px; background:#FFFBEB; border:1px solid rgba(180,83,9,0.18);';
-    box.innerHTML = '<div style="font-family:Tajawal,sans-serif; font-size:12.5px; font-weight:800; color:#B45309;">' + field[0] + '</div><div style="font-size:14px; line-height:1.85; margin-top:4px;">' + field[1] + '</div>';
+    box.innerHTML = '<div style="font-family:Cairo,sans-serif; font-size:12.5px; font-weight:800; color:#B45309;">' + field[0] + '</div><div style="font-size:14px; line-height:1.85; margin-top:4px;">' + field[1] + '</div>';
     document.getElementById('litAxes').appendChild(box);
   });
   document.getElementById('litNextBtn').style.display = 'block';
@@ -644,7 +644,7 @@ function drawMath2DFallback(data, sliderVal, ctx, w, h) {
   const py = y => h / 2 - y * (h / 12);
   const txt = (s, x, y, color, size) => {
     ctx.fillStyle = color || '#e2e8f0';
-    ctx.font = `bold ${size || 14}px Tajawal, sans-serif`;
+    ctx.font = `bold ${size || 14}px Cairo, sans-serif`;
     ctx.textAlign = 'center';
     ctx.fillText(s, x, y);
   };
@@ -1259,12 +1259,12 @@ function drawLab2DFallback(data, sliderVal) {
   }
   ctx.stroke();
   ctx.fillStyle = '#e2e8f0';
-  ctx.font = 'bold 15px Tajawal, sans-serif';
+  ctx.font = 'bold 15px Cairo, sans-serif';
   ctx.textAlign = 'center';
   ctx.fillText(data ? data.title : 'محاكاة علمية تفاعلية', w / 2, h * 0.24);
   if (data && data.formula) {
     ctx.fillStyle = '#34d399';
-    ctx.font = 'bold 13px Tajawal, sans-serif';
+    ctx.font = 'bold 13px Cairo, sans-serif';
     ctx.fillText(data.formula, w / 2, h * 0.82);
   }
 }
@@ -1829,23 +1829,24 @@ nextAssessmentExercise = function() {
 // --------------------------------------------------------
 // V2 READER CONSISTENCY OVERRIDES (240 DPI, SCOPED STORAGE, TABS)
 // --------------------------------------------------------
+const STORAGE_NS = (typeof BOOK_STORAGE_KEY !== 'undefined' && BOOK_STORAGE_KEY) ? BOOK_STORAGE_KEY : BOOK_SUBJECT_KEY;
 getVisitedPagesSet = function() {
   try {
-    return new Set(JSON.parse(localStorage.getItem('thaker_visited_' + BOOK_SUBJECT_KEY) || '[]'));
+    return new Set(JSON.parse(localStorage.getItem('thaker_visited_' + STORAGE_NS) || '[]'));
   } catch (e) { return new Set(); }
 };
 markPageVisited = function(bookPage) {
   try {
     const s = getVisitedPagesSet();
     s.add(bookPage);
-    localStorage.setItem('thaker_visited_' + BOOK_SUBJECT_KEY, JSON.stringify([...s]));
+    localStorage.setItem('thaker_visited_' + STORAGE_NS, JSON.stringify([...s]));
   } catch (e) {}
 };
 toggleBookmarkPage = function() {
   const p = PAGES[state.curPageIdx];
   if (!p) return;
   try {
-    const key = 'thaker_bookmarks_' + BOOK_SUBJECT_KEY;
+    const key = 'thaker_bookmarks_' + STORAGE_NS;
     const bms = JSON.parse(localStorage.getItem(key) || '[]');
     const existsIdx = bms.findIndex(b => b.page_id === p.page_id);
     if (existsIdx >= 0) {
@@ -1861,7 +1862,7 @@ toggleBookmarkPage = function() {
 };
 updateBookmarkButtonUI = function(pageId) {
   try {
-    const bms = JSON.parse(localStorage.getItem('thaker_bookmarks_' + BOOK_SUBJECT_KEY) || '[]');
+    const bms = JSON.parse(localStorage.getItem('thaker_bookmarks_' + STORAGE_NS) || '[]');
     const marked = bms.some(b => b.page_id === pageId);
     const btn = document.getElementById('btnBookmarkPage');
     if (btn) btn.classList.toggle('bookmarked', marked);
@@ -1869,7 +1870,7 @@ updateBookmarkButtonUI = function(pageId) {
 };
 saveStudentProgress = function() {
   try {
-    const key = 'thaker_student_' + BOOK_SUBJECT_KEY;
+    const key = 'thaker_student_' + STORAGE_NS;
     const cur = JSON.parse(localStorage.getItem(key) || '{}');
     cur.lastPage = PAGES[state.curPageIdx]?.book_page || PAGES[0]?.book_page || 4;
     cur.updatedAt = new Date().toISOString();
@@ -2283,7 +2284,7 @@ initApp = function() {
       const foundIdx = PAGES.findIndex(pg => pg.book_page === targetBp);
       if (foundIdx !== -1) startIdx = foundIdx;
     } else if (raw.includes('restore=1')) {
-      const saved = JSON.parse(localStorage.getItem('thaker_student_' + BOOK_SUBJECT_KEY) || '{}');
+      const saved = JSON.parse(localStorage.getItem('thaker_student_' + ((typeof BOOK_STORAGE_KEY !== 'undefined' && BOOK_STORAGE_KEY) ? BOOK_STORAGE_KEY : BOOK_SUBJECT_KEY)) || '{}');
       if (saved.lastPage) {
         const savedIdx = PAGES.findIndex(pg => pg.book_page === saved.lastPage);
         if (savedIdx !== -1) startIdx = savedIdx;
@@ -2324,6 +2325,7 @@ def build_book(subject_key, title_main, title_sub, primary_color, primary_dark, 
 
 const CURR_DATA = {bundle_js_var};
 const BOOK_SUBJECT_KEY = {json.dumps(subject_key)};
+const BOOK_STORAGE_KEY = {json.dumps(out_filename.replace(".html", "").replace("-book", "").replace("-", "_"))};
 const BOOK_TITLE_MAIN = {json.dumps(title_main, ensure_ascii=False)};
 const BOOK_LAB_HTML = {json.dumps(lab_html_file)};
 const DEFAULT_DIAG_REF = {json.dumps(default_diag)};
@@ -2351,12 +2353,20 @@ const UNITS = CURR_DATA?.units || [];
     html_new = html_new.replace("فهرس وحدات الجزء الثاني", f"فهرس وحدات {title_sub}")
     html_new = html_new.replace("المعادلات الكيميائية المرتبطة:", eq_label)
 
+    reader_theme_css = (
+        ":root{--font-base:'Cairo','Amiri',sans-serif} "
+        "body{font-family:'Cairo','Amiri',sans-serif} "
+        "#topBar,#bottomDock{backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);box-shadow:0 8px 28px rgba(4,120,87,0.10)} "
+        ".btn-nav,.top-squircle-btn,.hotspot-summary-pill{transition:transform .16s ease,box-shadow .16s ease} "
+        ".btn-nav:active,.top-squircle-btn:active{transform:scale(0.95)}"
+    )
     if subject_key in ("arabic_lit", "arabic_reading", "arabic_grammar", "quran"):
-        html_new = html_new.replace(
-            "</head>",
-            '<link rel="stylesheet" href="engine/vendor/fonts/fonts.css">\n<style id="arabic-lit-reader-theme">:root{--font-base:\'Cairo\',\'Amiri\',sans-serif} body{font-family:\'Cairo\',\'Amiri\',sans-serif} .title-main{font-family:\'Amiri\',\'Cairo\',serif}</style>\n</head>',
-            1,
-        )
+        reader_theme_css += " .title-main{font-family:'Amiri','Cairo',serif}"
+    html_new = html_new.replace(
+        "</head>",
+        f'<style id="arabic-lit-reader-theme">{reader_theme_css}</style>\n</head>',
+        1,
+    )
 
     old_pill = """    <button class="hotspot-summary-pill" id="hotspotSummaryPill" onclick="cyclePageHotspot()">
       <span id="hotspotCountText">✨ النقاط التفاعلية · 0</span>

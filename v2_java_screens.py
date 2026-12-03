@@ -1,11 +1,8 @@
 #!/usr/bin/env python3
 """
-V2 Screen Activities for Thaker (ذاكر):
-- MainActivity.java (03-home + موادي + المكتبة + المفضلة + الإعدادات)
-- SubjectActivity.java (04-subject + Part RingProgress + Exam/Mistakes/Summary actions)
-- ProgressActivity.java (11-progress + Weekly Goal Ring + Mastery Grid + Mistake Reminder + Badges)
-- SummaryActivity.java (09-summary + Color-Striped Concept/Formula/Factors/Mistake cards)
-- QuizActivity.java (10-quiz + Instant Feedback + Why Wrong + Review Page + Lab shortcut)
+V2/V3 Flagship Android Activity Screens Generator for Thaker (ذاكر).
+Emits SubjectCatalog (12 Grade-12 + 4 Grade-9 books, summaries & question banks),
+MainActivity, SubjectActivity, ProgressActivity, SummaryActivity, and QuizActivity.
 """
 import os
 
@@ -13,25 +10,354 @@ import os
 def _w(path, content):
     os.makedirs(os.path.dirname(path), exist_ok=True)
     with open(path, "w", encoding="utf-8") as f:
-        f.write(content.lstrip("\n"))
+        f.write(content.strip() + "\n")
 
 
 def write_v2_screens_java(base_dir):
-    src = f"{base_dir}/src/com/thaker/app"
+    pkg = f"{base_dir}/src/com/thaker/app"
 
-    # 1. MainActivity.java
-    _w(f"{src}/MainActivity.java", r"""package com.thaker.app;
+    # =========================================================================
+    # 1. SubjectCatalog.java — Single Authoritative Metadata, Summaries & Quizzes
+    # =========================================================================
+    _w(f"{pkg}/SubjectCatalog.java", '''package com.thaker.app;
+
+import android.content.Context;
+import android.content.Intent;
+import org.json.JSONArray;
+import org.json.JSONObject;
+import java.util.ArrayList;
+import java.util.List;
+
+public class SubjectCatalog {
+    public static class Info {
+        public final String key;
+        public final String title;
+        public final String subtitle;
+        public final String stage;    // "sec" or "prep"
+        public final String category; // "science", "arabic", "islamic", "prep"
+        public final int coverRes;
+        public final int iconRes;
+        public final String bookTarget; // filename.html or "pdf:sci_p1"
+        public final String labFile;    // nullable
+
+        public Info(String key, String title, String subtitle, String stage, String category,
+                    int coverRes, int iconRes, String bookTarget, String labFile) {
+            this.key = key;
+            this.title = title;
+            this.subtitle = subtitle;
+            this.stage = stage;
+            this.category = category;
+            this.coverRes = coverRes;
+            this.iconRes = iconRes;
+            this.bookTarget = bookTarget;
+            this.labFile = labFile;
+        }
+
+        public boolean isPdf() {
+            return bookTarget != null && bookTarget.startsWith("pdf:");
+        }
+    }
+
+    public static final Info[] ALL = {
+        // Grade 12 Scientific & Interactive
+        new Info("chem_12", "الكيمياء", "الكيمياء الكهربائية، الحرارية والعضوية", "sec", "science",
+            R.drawable.ic_cover_chem, R.drawable.ic_subj_chem, "chemistry-12th-book.html", "chem-lab-book.html"),
+        new Info("physics", "الفيزياء", "الميكانيكا، الكهرباء المترددة والفيزياء الحديثة", "sec", "science",
+            R.drawable.ic_cover_physics, R.drawable.ic_subj_physics, "physics-12th-book.html", "physics-12th-lab.html"),
+        new Info("bio", "الأحياء", "التكوين الجنيني، الوراثة، الأيض والتقانة", "sec", "science",
+            R.drawable.ic_cover_bio, R.drawable.ic_subj_bio, "biology-12th-book.html", "biology-12th-lab.html"),
+        new Info("math12", "الرياضيات", "التفاضل، التكامل، الأعداد المركبة والقطوع", "sec", "science",
+            R.drawable.ic_cover_math12, R.drawable.ic_subj_math12, "math-12th-book.html", "math-12th-lab.html"),
+
+        // Grade 12 Arabic Language
+        new Info("lit", "الأدب والنصوص", "تطور الشعر والنثر، المدارس الأدبية والنقد", "sec", "arabic",
+            R.drawable.ic_cover_literature, R.drawable.ic_subj_literature, "arabic-literature-12th-book.html", null),
+        new Info("reading", "القراءة", "النصوص القرائية، القيم الفكرية والتحليل اللغوي", "sec", "arabic",
+            R.drawable.ic_cover_reading, R.drawable.ic_subj_reading, "arabic-reading-12th-book.html", null),
+        new Info("grammar", "النحو والصرف", "التوابع، الأساليب النحوية وأبنية الصرف", "sec", "arabic",
+            R.drawable.ic_cover_grammar, R.drawable.ic_subj_grammar, "arabic-grammar-12th-book.html", null),
+
+        // Grade 12 Islamic Studies
+        new Info("quran", "القرآن الكريم", "التجويد، التفسير الموضوعي وعلوم القرآن", "sec", "islamic",
+            R.drawable.ic_cover_quran, R.drawable.ic_subj_quran, "quran-12th-book.html", null),
+        new Info("iman", "الإيمان", "أصول العقيدة، التوحيد والقيم الإيمانية", "sec", "islamic",
+            R.drawable.ic_cover_iman, R.drawable.ic_subj_iman, "iman-12th-book.html", null),
+        new Info("hadith", "الحديث الشريف", "الأحاديث النبوية، مصطلح الحديث والأخلاق", "sec", "islamic",
+            R.drawable.ic_cover_hadith, R.drawable.ic_subj_hadith, "hadith-12th-book.html", null),
+        new Info("fikh", "الفقه الإسلامي", "المعاملات، الأحوال الشخصية والأحكام الفقهية", "sec", "islamic",
+            R.drawable.ic_cover_fikh, R.drawable.ic_subj_fikh, "fikh-12th-book.html", null),
+        new Info("sirah", "السيرة النبوية", "الدعوة، الغزوات وبناء المجتمع النبوي", "sec", "islamic",
+            R.drawable.ic_cover_sirah, R.drawable.ic_subj_sirah, "sirah-12th-book.html", null),
+
+        // Grade 9 Preparatory PDFs
+        new Info("sci_p1", "العلوم (الجزء الأول)", "الصف التاسع • المادة، الكيمياء والحركة", "prep", "prep",
+            R.drawable.ic_cover_science, R.drawable.ic_subj_science, "pdf:sci_p1", null),
+        new Info("sci_p2", "العلوم (الجزء الثاني)", "الصف التاسع • الكهرباء، الوراثة والبيئة", "prep", "prep",
+            R.drawable.ic_cover_science, R.drawable.ic_subj_science, "pdf:sci_p2", null),
+        new Info("math_p1", "الرياضيات (الجزء الأول)", "الصف التاسع • الجبر، التحليل والمعادلات", "prep", "prep",
+            R.drawable.ic_cover_math, R.drawable.ic_subj_math, "pdf:math_p1", null),
+        new Info("math_p2", "الرياضيات (الجزء الثاني)", "الصف التاسع • الهندسة المستوية والمثلثات", "prep", "prep",
+            R.drawable.ic_cover_math, R.drawable.ic_subj_math, "pdf:math_p2", null),
+    };
+
+    public static Info find(String key) {
+        if (key != null) {
+            for (Info info : ALL) {
+                if (info.key.equals(key)) return info;
+            }
+        }
+        return ALL[0];
+    }
+
+    public static List<Info> byStage(String stage) {
+        List<Info> list = new ArrayList<>();
+        for (Info info : ALL) {
+            if (stage == null || "all".equals(stage) || info.stage.equals(stage)) {
+                list.add(info);
+            }
+        }
+        return list;
+    }
+
+    public static String[] allSecKeys() {
+        return new String[] {
+            "chem_12", "physics", "bio", "math12",
+            "lit", "reading", "grammar",
+            "quran", "iman", "hadith", "fikh", "sirah"
+        };
+    }
+
+    public static String[] allPrepKeys() {
+        return new String[] { "sci_p1", "sci_p2", "math_p1", "math_p2" };
+    }
+
+    public static void openTarget(Context c, String openType, String target, String title) {
+        if ("pdf".equals(openType) || (target != null && target.startsWith("pdf:"))) {
+            String key = target != null && target.startsWith("pdf:") ? target.substring(4) : target;
+            Intent i = new Intent(c, BookViewerActivity.class);
+            i.putExtra("book_key", key);
+            i.putExtra("unit_num", 1);
+            c.startActivity(i);
+        } else {
+            Intent i = new Intent(c, LabActivity.class);
+            i.putExtra("asset_file", target);
+            if (title != null) i.putExtra("title", title);
+            c.startActivity(i);
+        }
+    }
+
+    public static String[] getUnits(String key) {
+        switch (key) {
+            case "chem_12": return new String[] { "العناصر الانتقالية", "الكيمياء الحرارية", "الكيمياء الكهربائية", "الحركية الكيميائية", "الكيمياء العضوية", "الكيمياء النووية" };
+            case "physics": return new String[] { "كمية التحرك والمقذوفات", "التيار المتردد", "الإلكترونيات", "الفيزياء الذرية والأطياف", "الفيزياء النووية" };
+            case "bio": return new String[] { "الدعامة والتنسيق العصبي", "التكاثر والتكوين الجنيني", "الوراثة والجينات", "التقانة الحيوية" };
+            case "math12": return new String[] { "الأعداد المركبة", "مبدأ العد والتوافيق", "القطوع المخروطية", "النهايات والاشتقاق", "التكامل وتطبيقاته" };
+            case "lit": return new String[] { "الشعر العربي الحديث", "المدارس الأدبية", "المقالة والقصة والمسرحية", "النقد الأدبي والذوق" };
+            case "reading": return new String[] { "الفكر العلمي والحضاري", "قضايا الشباب والمجتمع", "اللغة العربية وتحديات العصر", "التنمية والإبداع" };
+            case "grammar": return new String[] { "التوابع (النعت والتوكيد)", "أسلوب التعجب والمدح والذم", "النداء والاستثناء", "المصادر والمشتقات والإعلال" };
+            case "quran": return new String[] { "أحكام التجويد والمدود", "التفسير الموضوعي للآيات", "علوم القرآن الكريم", "القيم الأخلاقية والاجتماعية" };
+            case "iman": return new String[] { "حقيقة الإيمان وتجديده", "توحيد الألوهية والربوبية", "الإيمان باليوم الآخر والقدر", "أثر العقيدة في بناء السلوك" };
+            case "hadith": return new String[] { "مصطلح الحديث والرواية", "أحاديث إصلاح القلب والنية", "أحاديث التكافل الاجتماعي", "آداب المسلم وحقوق الأخوة" };
+            case "fikh": return new String[] { "فقه المعاملات المالية المعاصرة", "البيوع والربا وأحكامها", "فقه الأسرة والأحوال الشخصية", "مقاصد الشريعة والقضاء" };
+            case "sirah": return new String[] { "العهد المكي وبناء العقيدة", "الهجرة وتأسيس الدولة المدنية", "الغزوات الكبرى والدروس العسكرية", "حجة الوداع ووفاة النبي ﷺ" };
+            case "sci_p1": return new String[] { "المحاليل والأحماض والقواعد", "التفاعلات الكيميائية", "القوة والحركة", "الضغط والموائع" };
+            case "sci_p2": return new String[] { "الكهرباء والمغناطيسية", "الوراثة والتكيف", "الكائنات والبيئة", "الأرض والغلاف الجوي" };
+            case "math_p1": return new String[] { "المجموعات والعلاقات", "تحليل المقادير الجبرية", "المعادلات والمتراجحات", "الكسور الجبرية" };
+            default: return new String[] { "الدائرة وزواياها", "التشابه والمثلثات القائمة", "النسب المثلثية", "الإحصاء والاحتمالات" };
+        }
+    }
+
+    public static String[][] getSummaryCards(String key) {
+        switch (key) {
+            case "chem_12":
+                return new String[][] {
+                    { "الخلية الجلفانية وفرق الجهد", "E°cell = E°cathode - E°anode | يحدث الأكسدة عند الأنود والاختزال عند الكاثود وتنتقل الإلكترونات من الأنود للكاثود." },
+                    { "قوانين فاراداي للتحليل الكهربائي", "كمية الكهرباء Q = I × t (كولوم). الفاراداي الواحد 96500 كولوم يرسب مكافئاً غرامياً واحداً من المادة." },
+                    { "سرعة التفاعل والاتزان", "يزيد ارتفاع الحرارة والتركيز والسطح المعرض والعامل الحفاز من سرعة التفاعل دون تغيير موضع الاتزان." },
+                    { "الهيدروكربونات والمجموعات الوظيفية", "الألكانات CnH2n+2 مشبعة، الألكينات CnH2n رابطة مزدوجة، والكحولات تحتوي مجموعة الهيدروكسيل -OH." }
+                };
+            case "physics":
+                return new String[][] {
+                    { "كمية التحرك الخطي والدفع", "P = m × v وتقاس بـ (كجم.م/ث). الدفع I = F × Δt = ΔP ويُحفظ الزخم في التصادمات المعزولة." },
+                    { "دوائر التيار المتردد R-L-C", "المعاوقة الكلية Z = √(R² + (XL - XC)²) وتتحقق حالة الرنين عندما XL = XC وعندها تصبح الزاوية صفراً." },
+                    { "الظاهرة الكهروضوئية", "طاقة الفوتون E = h × f. تنطلق الإلكترونات إذا كان تردد الضوء الساقط أكبر من التردد الحرج للمعدن." },
+                    { "طاقة الربط النووية", "ΔE = Δm × 931.5 MeV، وتفسر استقرار النوى الثقيلة والخفيفة عبر التفاعلات النووية والانشطار." }
+                };
+            case "bio":
+                return new String[][] {
+                    { "السيال العصبي والتشابك", "يبلغ جهد الراحة قرابة -70mV، وينتقل التنبيه عبر القنوات الأيونية والناقلات الكيميائية في الشق التشابكي." },
+                    { "وراثة مندل والجينات", "قانون الانعزال والتوزيع الحر، وتُحمل صفات مثل عمى الألوان على الكروموسوم الجنسي X." },
+                    { "تخليق البروتين", "تُنسخ الشيفرة من DNA إلى mRNA في النواة، ثم تُترجم في الريبوسومات بواسطة tRNA لبناء سلسلة الببتيد." }
+                };
+            case "math12":
+                return new String[][] {
+                    { "الأعداد المركبة ونظرية ديموافر", "z = r(cos θ + i sin θ) حيث r = √(x²+y²)، و zⁿ = rⁿ(cos nθ + i sin nθ) لتحليل القوى والجذور." },
+                    { "المشتقات والتكامل", "التكامل عكس التفاضل: ∫xⁿ dx = xⁿ⁺¹/(n+1) + C، ويُستخدم لحساب المساحات المحصورة والحجوم الدورانية." },
+                    { "القطوع المخروطية", "القطع المكافئ (e=1)، القطع الناقص (e<1: x²/a² + y²/b² = 1)، والقطع الزائد (e>1)." }
+                };
+            case "lit":
+                return new String[][] {
+                    { "المدرسة الكلاسيكية والإحياء", "أعادت للشعر العربي رصانته وبناءه الخليلي مع معالجة قضايا الأمة والنهضة مثل شوقي وحافظ." },
+                    { "التجديد والشعر الحر", "تحرر من القافية الموحدة واعتمد التفعيلة الواحدة والرمز للتعبير عن التجربة الإنسانية الحديثة." },
+                    { "القصة والمسرحية النثرية", "تقوم القصة على الحدث والشخصيات والزمان والمكان والعقدة والحل بلغة سردية مكثفة." }
+                };
+            case "reading":
+                return new String[][] {
+                    { "مهارات الاستيعاب والتحليل", "استخلاص الفكرة الرئيسة والأفكار الجزئية، التمييز بين الحقيقة والرأي، وفهم الدلالات السياقية." },
+                    { "اللغة والتفكير العلمي", "يعتمد النص العلمي على الدقة الموضوعية والاستدلال المنطقي بعيداً عن المبالغة اللفظية." }
+                };
+            case "grammar":
+                return new String[][] {
+                    { "الاستثناء وأركانه", "المستثنى بـ(إلا) يُنصب وجوباً في التام المثبت، ويجوز النصب أو البدل في التام المنفي، ويعرب حسب موقعه في الناقص المنفي." },
+                    { "أساليب المدح والذم والتعجب", "للتعجب صيغتان قياسيتان: ما أفعله وأفعل به، وللمدح (نِعم/حبذا) وللذم (بئس/لا حبذا)." },
+                    { "الإعلال والإبدال", "تغييرات صرفية تطرأ على حروف العلة أو الصوامت طلباً للخفة والانسجام الصوتي في الكلمة العربية." }
+                };
+            case "quran":
+                return new String[][] {
+                    { "أحكام المدود", "المد اللازم الكلمي والحرفي يُمد ست حركات لزوماً، والمد المتصل 4-5 حركات وجوباً لاتصاله بالهمز." },
+                    { "التفسير الموضوعي", "جمع الآيات ذات الموضوع القرآني الواحد ودراسة سياقها ومقاصدها التشريعية والتربوية." }
+                };
+            case "iman":
+                return new String[][] {
+                    { "التوحيد الخالص ومقتضياته", "إفراد الله تعالى بالربوبية والألوهية والأسماء والصفات هو أساس صلاح الفرد والمجتمع." },
+                    { "الإيمان والعمل الصالح", "الإيمان قول باللسان واعتقاد بالجنان وعمل بالأركان، يزيد بالطاعة وينقص بالمعصية." },
+                    { "اليوم الآخر وأثره التربوي", "استحضار الحساب والجزاء يورث الاستقامة والأمانة ويحرر الإنسان من الظلم واليأس." }
+                };
+            case "hadith":
+                return new String[][] {
+                    { "ضوابط الحديث الصحيح", "ما اتصل سنده بنقل العدل الضابط عن مثله إلى منتهاه من غير شذوذ ولا علة قادحة." },
+                    { "حديث النية والإخلاص", "«إنما الأعمال بالنيات» ميزان الأعمال الباطنية؛ به تتفاوت الدرجات وتُقبل الطاعات." },
+                    { "التكافل وحق المسلم", "المؤمن للمؤمن كالبنيان يشد بعضه بعضاً؛ قوامه الرحمة، التناصح، ونبذ الحسد والقطيعة." }
+                };
+            case "fikh":
+                return new String[][] {
+                    { "أحكام البيوع والمعاملات", "يشترط لصحة البيع الرضا، إباحة المبيع، ملك البائع له، والقدرة على تسليمه والبعد عن الغرر والربا." },
+                    { "الربا وأنواعه", "ربا الفضل وربا النسيئة محرمان بالنصوص القطعية لما يسببانه من ظلم اقتصادي وتكديس الثروة." },
+                    { "مقاصد الشريعة الخمسة", "حفظ الدين، والنفس، والعقل، والنسل، والمال هي الكليات التي جاءت التشريعات لحمايتها." }
+                };
+            case "sirah":
+                return new String[][] {
+                    { "دروس الهجرة النبوية", "تجلت في التخطيط الدقيق والأخذ بالأسباب مع صدق التوكل على الله وبناء المؤاخاة في المدينة." },
+                    { "وثيقة المدينة", "أرست أسس المواطنة والعدل والتعايش والدفاع المشترك بين جميع مكونات المجتمع المدني." },
+                    { "صلح الحديبية والفتح المبين", "كان الصلح فتحاً دبلوماسياً مهّد لانتشار الإسلام ودخول الناس فيه أفواجاً." }
+                };
+            default:
+                return new String[][] {
+                    { "ملخص الأساسيات المركزة", "راجع التعريفات والرموز، درّب يدك على المسائل المحلولة، واختبر حفظك بانتظام." },
+                    { "استراتيجية الحل في الامتحان", "اقرأ المعطيات بعناية، وحّد الوحدات قبل التعويض، وتحقق من منطقية النتيجة النهائية." }
+                };
+        }
+    }
+
+    public static JSONArray getQuestions(String key) {
+        JSONArray arr = new JSONArray();
+        String[][] bank = getRawQuestions(key);
+        for (String[] item : bank) {
+            try {
+                JSONObject o = new JSONObject();
+                o.put("q", item[0]);
+                JSONArray opts = new JSONArray();
+                opts.put(item[1]);
+                opts.put(item[2]);
+                opts.put(item[3]);
+                opts.put(item[4]);
+                o.put("opts", opts);
+                o.put("ans", Integer.parseInt(item[5]));
+                o.put("exp", item[6]);
+                arr.put(o);
+            } catch (Exception ignored) {}
+        }
+        return arr;
+    }
+
+    private static String[][] getRawQuestions(String key) {
+        switch (key) {
+            case "chem_12":
+                return new String[][] {
+                    {"في الخلية الجلفانية، عند أي قطب تحدث عملية الأكسدة؟", "الأنود (المصعد)", "الكاثود (المهبط)", "القنطرة الملحية", "الإلكتروليت", "0", "تحدث الأكسدة (فقد الإلكترونات) دائماً عند الأنود، والاختزال عند الكاثود."},
+                    {"ما وحدة قياس كمية الكهرباء في النظام الدولي؟", "الأمبير", "الفولت", "الكولوم", "الأوم", "2", "كمية الكهرباء Q = I × t وتُقاس بالكولوم."},
+                    {"أي من الآتي صيغة الألكينات العامة؟", "CnH2n+2", "CnH2n", "CnH2n-2", "CnH2n+1OH", "1", "الألكينات تحتوي على رابطة مزدوجة واحدة وصيغتها العامة CnH2n."}
+                };
+            case "physics":
+                return new String[][] {
+                    {"في دائرة رنين كهربائي متردد، متى تكون شدة التيار أكبر ما يمكن؟", "عندما تكون XL > XC", "عندما تكون XL = XC", "عندما تكون R = 0 فقط", "عندما ينعدم التردد", "1", "في الرنين تتساوى الممانعة الحثية والسعوية XL = XC فتصبح المعاوقة Z = R وهي أقل قيمة."},
+                    {"ما وحدة قياس كمية التحرك الخطي؟", "نيوتن.ث", "جول/ث", "واط.م", "كجم/م²", "0", "الدفع = التغير في كمية التحرك، ووحدته نيوتن.ث أو كجم.م/ث."},
+                    {"تفسر الظاهرة الكهروضوئية طبيعة الضوء:", "الموجية فقط", "الجسيمية (الفوتونات)", "الكهربائية الساكنة", "المغناطيسية", "1", "أثبت أينشتاين أن الضوء يتكون من كمات طاقة (فوتونات) E = hf."}
+                };
+            case "bio":
+                return new String[][] {
+                    {"ما العضية الخلوية المسؤولة عن ترجمة الشيفرة الوراثية وبناء البروتين؟", "الميتوكوندريا", "الريبوسوم", "أجسام جولجي", "الليسوسوم", "1", "الريبوسومات هي مصنع تخليق البروتين بربط الأحماض الأمينية وفق تسلسل mRNA."},
+                    {"كم يبلغ جهد الراحة في الخلية العصبية تقريباً؟", "+35 ملي فولت", "0 ملي فولت", "-70 ملي فولت", "-120 ملي فولت", "2", "في حالة الراحة يكون السطح الداخلي للغشاء سالباً بحوالي -70mV."}
+                };
+            case "math12":
+                return new String[][] {
+                    {"ما قيمة i² في مجموعة الأعداد المركبة؟", "1", "-1", "i", "0", "1", "العدد التخيلي i معرف بحيث i = √(-1) وبالتالي i² = -1."},
+                    {"ما الاختلاف المركزي للقطع المكافئ؟", "أصغر من 1", "يساوي 1", "أكبر من 1", "يساوي صفر", "1", "القطع المكافئ اختلافه المركزي e = 1 دائماً."}
+                };
+            case "quran":
+                return new String[][] {
+                    {"كم حركة يُمد المد اللازم اتفاقاً بين القراء؟", "حركتان", "أربع حركات", "ست حركات", "ثلاث حركات", "2", "المد اللازم يمد ست حركات لزوماً لسكون ما بعد حرف المد."},
+                    {"نوع المد في كلمة (السماء) هو مد:", "منفصل جائز", "متصل واجب", "عارض للسكون", "بدل", "1", "اجتمع حرف المد والهمزة في كلمة واحدة فهو مد متصل واجب."}
+                };
+            case "iman":
+                return new String[][] {
+                    {"أي من الآتي يمثل توحيد الألوهية؟", "إفراد الله بالخلق والرزق", "إفراد الله بالعبادة والطاعة", "إثبات الأسماء الحسنى", "تدبر الكون فقط", "1", "توحيد الألوهية هو إفراد الله وحده بجميع أنواع العبادة كالدعاء والرجاء والتوكل."},
+                    {"أثر الإيمان باليوم الآخر على سلوك المؤمن أنه يثمر:", "الاستقامة والأمانة ومراقبة الله", "التكاسل عن العمل", "اليأس من التوبة", "الانغماس في الدنيا", "0", "يقين المؤمن بالبعث والحساب يدفعه للإحسان وضبط السلوك في السر والعلن."}
+                };
+            case "hadith":
+                return new String[][] {
+                    {"من شروط الحديث الصحيح التي تضمن عدم شذوذه:", "كثرة الرواة في كل طبقة فقط", "اتصال السند وعدالة الرواة وضبطهم مع السلامة من الشذوذ والعلة", "أن يروى في كتب التاريخ فقط", "أن يكون موقوفاً", "1", "الحديث الصحيح يجمع خمسة شروط: اتصال السند، عدالة الرواة، الضبط التام، انتفاء الشذوذ، وانتفاء العلة."},
+                    {"الحديث الجامع «إنما الأعمال بالنيات» يركز على أصل:", "السرعة في الأداء", "الإخلاص ومتابعة النية", "الكثرة العددية", "الاجتهاد اللغوي", "1", "النية الصالحة المخلصة لله هي شرط قبول كل عمل وسبب بركته."}
+                };
+            case "fikh":
+                return new String[][] {
+                    {"أين يقع تحريم الربا في الفقه الإسلامي؟", "مكروه تنزيهاً", "مباح للحاجة", "من كبائر المحرمات القطعية", "خلاف فيه يسير", "2", "الربا محرم بالقرآن والسنة والإجماع لما فيه من أكل أموال الناس بالباطل."},
+                    {"من المقاصد الكلية الخمسة للشريعة:", "حفظ الدين والنفس والعقل والنسل والمال", "حفظ اللغة والشعر", "حفظ العادات المحلية", "حفظ السفر والترحال", "0", "أجمع العلماء على أن الضرورات الخمس هي الدين والنفس والعقل والنسل والمال."}
+                };
+            case "sirah":
+                return new String[][] {
+                    {"أول عمل أساسي قام به النبي ﷺ عند وصوله المدينة لبناء الأمة:", "إنشاء الأسواق الخارجية", "بناء المسجد والمؤاخاة وكتابة الوثيقة", "توجيه السرايا البعيدة فقط", "عزل المهاجرين", "1", "بدأ ﷺ ببناء المسجد جامعاً ومركزاً للأمة، والمؤاخاة، ووثيقة المدينة لتنظيم الحقوق."},
+                    {"ما الوصف القرآني لصلح الحديبية؟", "النصر الأخير", "فتحاً مبيناً", "هدنة مؤقتة", "اختباراً عسيراً", "1", "نزل قوله تعالى: «إنا فتحنا لك فتحاً مبيناً» تعبيراً عن عظيم أثر صلح الحديبية."}
+                };
+            case "lit":
+                return new String[][] {
+                    {"من أبرز شعراء مدرسة الإحياء والكلاسيكية:", "أحمد شوقي وحافظ إبراهيم", "بدر شاكر السياب", "نزار قباني", "أدونيس", "0", "أحمد شوقي وحافظ إبراهيم من أعلام مدرسة الإحياء والبعث."},
+                    {"ما المقصود بالشعر الحر (التفعيلة)؟", "الاعتماد على تفعيلة واحدة دون التزام بعدد ثابت في السطر", "إلغاء الوزن والموسيقى تماماً", "كتابة النثر المسجوع", "الالتزام بالقافية الموحدة", "0", "الشعر الحر يقوم على وحدة التفعيلة مع التنوع في طول الأسطر وتجديد القوافي."}
+                };
+            case "grammar":
+                return new String[][] {
+                    {"في جملة: (حضر الطلابُ إلا طالباً)، ما إعراب (طالباً)؟", "فاعل مرفوع", "مستثنى منصوب وجوباً", "بدل مرفوع", "خبر منصوب", "1", "الكلام تام مثبت، فيجب نصب المستثنى بإلا."},
+                    {"ما صيغتا التعجب القياسيتان؟", "ما أفعله وأفعل به", "فعل ويفعل", "نعم وبئس", "يا ليت وهل", "0", "يتعجب قياسياً على وزن (ما أفعلَه) و(أفعِلْ به)."}
+                };
+            case "reading":
+                return new String[][] {
+                    {"من أهم مقومات التفكير العلمي المنضبط:", "التسرع والانطباع", "الموضوعية والاعتماد على الدليل والتجربة", "تكرار الشائعات", "تجنب النقد", "1", "يقوم المنهج العلمي على الملاحظة الدقيقة والدليل التجريبي والحياد."}
+                };
+            default:
+                return new String[][] {
+                    {"تتفاعل الأحماض مع القواعد لتكوين:", "أكاسيد فقط", "ملح وماء", "هيدروكربون", "غاز النيتروجين", "1", "تفاعل التعادل بين الحمض والقاعدة ينتج ملحاً وماء."},
+                    {"وحدة قياس شدة التيار الكهربائي هي:", "الفولت", "الأوم", "الأمبير", "الواط", "2", "تُقاس شدة التيار الكهربائي بوحدة الأمبير (A)."}
+                };
+        }
+    }
+}
+''')
+
+    # =========================================================================
+    # 2. MainActivity.java (Flagship Multi-Tab UI: Hero Lab, Instant Stage Switcher,
+    #    12 Subjects + Filters + Search, Bookmarks CRUD, Settings Editors)
+    # =========================================================================
+    _w(f"{pkg}/MainActivity.java", '''package com.thaker.app;
 
 import android.app.Activity;
 import android.app.AlertDialog;
-import android.content.DialogInterface;
 import android.content.Intent;
 import android.os.Bundle;
+import android.text.Editable;
+import android.text.TextWatcher;
 import android.view.Gravity;
-import android.view.MotionEvent;
 import android.view.View;
-import android.view.animation.DecelerateInterpolator;
-import android.widget.CompoundButton;
+import android.widget.Button;
 import android.widget.EditText;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
@@ -39,1977 +365,1256 @@ import android.widget.ProgressBar;
 import android.widget.Switch;
 import android.widget.TextView;
 import android.widget.Toast;
-import java.util.Calendar;
-import java.util.List;
+import org.json.JSONArray;
+import org.json.JSONObject;
 
 public class MainActivity extends Activity {
-
-    private String currentTab = "home";
-    private View pageHome, pageSubjects, pageLibrary, pageBookmarks, pageSettings;
-    private TextView tvGreeting, tvCountdown, tvResumeTitle, tvResumeSubtitle, tvResumePct, btnStreakPill;
-    private ProgressBar progResume;
-    private TextView chkTask1, chkTask2;
-    private LinearLayout homeSubjectsContainer, allSubjectsContainer, libraryContainer, bookmarksContainer, settingsContainer;
-    private float dp;
-    private int tileEnterIndex;
+    private int currentTabId = R.id.nav_home;
+    private String homeStageView = "sec";
+    private String subjFilterCat = "all";
+    private String libFilterCat = "all";
+    private String subjSearchQ = "";
+    private String libSearchQ = "";
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         ThemeUtil.apply(this);
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_main);
-        dp = getResources().getDisplayMetrics().density;
+        FontUtil.applyArabicFont(this);
+        ThakerStore.recordDailyActivity(this);
 
-        pageHome = findViewById(R.id.page_home);
-        pageSubjects = findViewById(R.id.page_subjects);
-        pageLibrary = findViewById(R.id.page_library);
-        pageBookmarks = findViewById(R.id.page_bookmarks);
-        pageSettings = findViewById(R.id.page_settings);
+        homeStageView = ThakerStore.getStage(this);
 
-        tvGreeting = findViewById(R.id.tv_home_greeting);
-        tvCountdown = findViewById(R.id.tv_home_countdown);
-        tvResumeTitle = findViewById(R.id.tv_resume_title);
-        tvResumeSubtitle = findViewById(R.id.tv_resume_subtitle);
-        tvResumePct = findViewById(R.id.tv_resume_pct);
-        progResume = findViewById(R.id.prog_resume_bar);
-        btnStreakPill = findViewById(R.id.btn_home_streak_pill);
-
-        chkTask1 = findViewById(R.id.chk_task_1);
-        chkTask2 = findViewById(R.id.chk_task_2);
-
-        homeSubjectsContainer = findViewById(R.id.home_subjects_container);
-        allSubjectsContainer = findViewById(R.id.all_subjects_container);
-        libraryContainer = findViewById(R.id.library_container);
-        bookmarksContainer = findViewById(R.id.bookmarks_container);
-        settingsContainer = findViewById(R.id.settings_container);
-
-        View.OnClickListener openProgress = new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                startActivity(new Intent(MainActivity.this, ProgressActivity.class));
-            }
-        };
-        findViewById(R.id.btn_home_avatar).setOnClickListener(openProgress);
-        findViewById(R.id.btn_home_progress_bell).setOnClickListener(openProgress);
-        btnStreakPill.setOnClickListener(openProgress);
-
-        findViewById(R.id.btn_resume_reading).setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                openLastRead();
-            }
-        });
-
-        findViewById(R.id.card_task_1).setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                boolean next = !ThakerStore.isTaskDone(MainActivity.this, 1);
-                ThakerStore.setTaskDone(MainActivity.this, 1, next);
-                if (next) ThakerStore.bumpStudyStreak(MainActivity.this);
-                refreshHomeHeaderAndTasks();
-            }
-        });
-        findViewById(R.id.card_task_2).setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                boolean next = !ThakerStore.isTaskDone(MainActivity.this, 2);
-                ThakerStore.setTaskDone(MainActivity.this, 2, next);
-                if (next) ThakerStore.bumpStudyStreak(MainActivity.this);
-                refreshHomeHeaderAndTasks();
-            }
-        });
-
-        findViewById(R.id.btn_view_all_subjects).setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                switchTab("subjects");
-            }
-        });
-
-        String reqTab = getIntent().getStringExtra("open_tab");
-        if (reqTab != null && !reqTab.isEmpty()) currentTab = reqTab;
-        refreshAllTabs();
-        switchTab(currentTab);
-    }
-
-    @Override
-    protected void onNewIntent(Intent intent) {
-        super.onNewIntent(intent);
-        setIntent(intent);
-        String reqTab = intent.getStringExtra("open_tab");
-        if (reqTab != null && !reqTab.isEmpty()) {
-            switchTab(reqTab);
-        }
+        NavBarHelper.setup(this, R.id.nav_home, this::switchTab);
+        setupHeaderActions();
+        setupHeroLabs();
+        setupStageSwitcher();
+        setupSearchAndFilters();
+        setupSettingsView();
+        refreshAllDynamicViews();
     }
 
     @Override
     protected void onResume() {
         super.onResume();
-        refreshAllTabs();
+        refreshAllDynamicViews();
     }
 
-    private void switchTab(String tab) {
-        currentTab = tab;
-        pageHome.setVisibility("home".equals(tab) ? View.VISIBLE : View.GONE);
-        pageSubjects.setVisibility("subjects".equals(tab) ? View.VISIBLE : View.GONE);
-        pageLibrary.setVisibility("library".equals(tab) ? View.VISIBLE : View.GONE);
-        pageBookmarks.setVisibility("bookmarks".equals(tab) ? View.VISIBLE : View.GONE);
-        pageSettings.setVisibility("settings".equals(tab) ? View.VISIBLE : View.GONE);
+    private void switchTab(int tabId) {
+        currentTabId = tabId;
+        int[] viewIds = { R.id.view_home, R.id.view_subjects, R.id.view_library, R.id.view_bookmarks, R.id.view_settings };
+        int[] tabIds  = { R.id.nav_home,  R.id.nav_subjects,  R.id.nav_library,  R.id.nav_bookmarks,  R.id.nav_settings };
+        for (int i = 0; i < viewIds.length; i++) {
+            View v = findViewById(viewIds[i]);
+            if (v != null) v.setVisibility(tabIds[i] == tabId ? View.VISIBLE : View.GONE);
+        }
+        NavBarHelper.updateActive(this, tabId);
+        if (tabId == R.id.nav_bookmarks) populateBookmarks();
+        if (tabId == R.id.nav_subjects) populateSubjectsTab();
+        if (tabId == R.id.nav_library) populateLibraryTab();
+    }
 
-        NavBarHelper.setup(this, tab, new NavBarHelper.TabListener() {
-            @Override
-            public void onTabSelected(String tabKey) {
-                switchTab(tabKey);
+    private void setupHeaderActions() {
+        View btnSearch = findViewById(R.id.btn_top_search);
+        if (btnSearch != null) btnSearch.setOnClickListener(v -> {
+            switchTab(R.id.nav_subjects);
+            EditText et = findViewById(R.id.et_search_subjects);
+            if (et != null) et.requestFocus();
+        });
+
+        View btnProg = findViewById(R.id.btn_top_progress);
+        if (btnProg != null) btnProg.setOnClickListener(v -> startActivity(new Intent(this, ProgressActivity.class)));
+
+        View btnDark = findViewById(R.id.btn_top_dark);
+        ImageView ivDark = findViewById(R.id.iv_top_dark_icon);
+        if (ivDark != null) ivDark.setImageResource(ThakerStore.isDark(this) ? R.drawable.ic_sun : R.drawable.ic_moon);
+        if (btnDark != null) btnDark.setOnClickListener(v -> {
+            ThakerStore.setDark(this, !ThakerStore.isDark(this));
+            recreate();
+        });
+
+        View btnCountdown = findViewById(R.id.btn_countdown_pill);
+        if (btnCountdown != null) btnCountdown.setOnClickListener(v -> showNumberEditDialog("تحديث الأيام المتبقية للامتحان", ThakerStore.getDaysLeft(this), val -> {
+            ThakerStore.setDaysLeft(this, val);
+            refreshHeaderAndResume();
+        }));
+
+        View qProg = findViewById(R.id.btn_quick_progress);
+        if (qProg != null) qProg.setOnClickListener(v -> startActivity(new Intent(this, ProgressActivity.class)));
+
+        View qMistakes = findViewById(R.id.btn_quick_mistakes);
+        if (qMistakes != null) qMistakes.setOnClickListener(v -> {
+            if (ThakerStore.getMistakes(this).length() == 0) {
+                Toast.makeText(this, "رائع! بنك الأخطاء فارغ حالياً", Toast.LENGTH_SHORT).show();
+            } else {
+                Intent i = new Intent(this, QuizActivity.class);
+                i.putExtra("mode", "mistakes");
+                startActivity(i);
             }
         });
-    }
 
-    private void refreshAllTabs() {
-        refreshHomeHeaderAndTasks();
-        buildHomeSubjectsGrid();
-        buildAllSubjectsTab();
-        buildLibraryTab();
-        buildBookmarksTab();
-        buildSettingsTab();
-    }
-
-    private void refreshHomeHeaderAndTasks() {
-        int hour = Calendar.getInstance().get(Calendar.HOUR_OF_DAY);
-        String salutation = (hour >= 4 && hour < 12) ? "صباح الخير يا " : "مساء الخير يا ";
-        tvGreeting.setText(salutation + ThakerStore.getStudentName(this));
-
-        String cert = ThakerStore.getStage(this) == 1 ? "امتحان الثانوية العامة" : "امتحان الشهادة الأساسية";
-        tvCountdown.setText("📅 باقي " + ThakerStore.getExamDaysLeft(this) + " يوماً على " + cert);
-
-        tvResumeTitle.setText(ThakerStore.getLastTitle(this));
-        tvResumeSubtitle.setText(ThakerStore.getLastSubtitle(this));
-        int pct = ThakerStore.getLastPct(this);
-        progResume.setProgress(pct);
-        tvResumePct.setText(pct + "% من الجزء");
-
-        btnStreakPill.setText("🔥 " + ThakerStore.getStreakDays(this) + " من " + ThakerStore.getWeeklyGoal(this) + " أيام");
-
-        boolean t1 = ThakerStore.isTaskDone(this, 1);
-        chkTask1.setBackgroundResource(t1 ? R.drawable.pill_mint : R.drawable.pill_gray);
-        chkTask1.setText(t1 ? "✓" : "");
-
-        boolean t2 = ThakerStore.isTaskDone(this, 2);
-        chkTask2.setBackgroundResource(t2 ? R.drawable.pill_mint : R.drawable.pill_gray);
-        chkTask2.setText(t2 ? "✓" : "");
-    }
-
-    private void openLastRead() {
-        String type = ThakerStore.getLastType(this);
-        String target = ThakerStore.getLastAsset(this);
-        int pg = ThakerStore.getLastPage(this);
-        if ("pdf".equals(type)) {
-            Intent i = new Intent(this, BookViewerActivity.class);
-            i.putExtra("book_key", target);
-            i.putExtra("start_page", Math.max(0, pg - 1));
+        View qSummary = findViewById(R.id.btn_quick_summary);
+        if (qSummary != null) qSummary.setOnClickListener(v -> {
+            String[] res = ThakerStore.getLastResume(this);
+            Intent i = new Intent(this, SummaryActivity.class);
+            i.putExtra("subject_key", res[0]);
             startActivity(i);
-        } else {
-            Intent i = new Intent(this, LabActivity.class);
-            i.putExtra("html_asset", target);
-            i.putExtra("start_page", pg);
-            i.putExtra("start_tab", "reader");
-            startActivity(i);
-        }
-    }
-
-    private void buildHomeSubjectsGrid() {
-        homeSubjectsContainer.removeAllViews();
-        tileEnterIndex = 0;
-        if (ThakerStore.getStage(this) == 0) {
-            LinearLayout row = makeRow();
-            row.addView(makeSubjectTile("العلوم", "جزءان · تفاعلي 3D", R.drawable.ic_cover_science, R.drawable.card_mint_tint, "science", true));
-            row.addView(makeSpace(10));
-            row.addView(makeSubjectTile("الرياضيات", "جزءان · هندسة وجبر", R.drawable.ic_cover_math, R.drawable.card_cream_tint, "math", true));
-            homeSubjectsContainer.addView(row);
-        } else {
-            LinearLayout row1 = makeRow();
-            row1.addView(makeSubjectTile("الكيمياء 3D", "كتاب + معمل 10 تجارب", R.drawable.ic_cover_chem, R.drawable.card_mint_tint, "chemistry", true));
-            row1.addView(makeSpace(10));
-            row1.addView(makeSubjectTile("الفيزياء 3D", "منهج تفاعلي", R.drawable.ic_cover_physics, R.drawable.card_cream_tint, "physics", true));
-            homeSubjectsContainer.addView(row1);
-
-            LinearLayout row2 = makeRow();
-            row2.setPadding(0, (int) (10 * dp), 0, 0);
-            row2.addView(makeSubjectTile("الأحياء 3D", "منهج تفاعلي", R.drawable.ic_cover_bio, R.drawable.card_mint_tint, "biology", true));
-            row2.addView(makeSpace(10));
-            row2.addView(makeSubjectTile("الرياضيات 3D", "250 صفحة + 13 مجسماً", R.drawable.ic_cover_math12, R.drawable.card_white_rounded, "math12", true));
-            homeSubjectsContainer.addView(row2);
-
-            LinearLayout row3 = makeRow();
-            row3.setPadding(0, (int) (10 * dp), 0, 0);
-            row3.addView(makeSubjectTile("الأدب والنصوص", "212 صفحة + تحليل جمالي", R.drawable.ic_cover_literature, R.drawable.card_cream_tint, "arabic_lit", true));
-            row3.addView(makeSpace(10));
-            row3.addView(makeSubjectTile("القرآن الكريم", "188 ص + الحصري + تقويمات", R.drawable.ic_cover_quran, R.drawable.card_mint_tint, "quran", true));
-            homeSubjectsContainer.addView(row3);
-
-            LinearLayout row4 = makeRow();
-            row4.setPadding(0, (int) (10 * dp), 0, 0);
-            row4.addView(makeSubjectTile("القراءة", "109 صفحات + 15 نصاً", R.drawable.ic_cover_reading, R.drawable.card_mint_tint, "arabic_reading", true));
-            row4.addView(makeSpace(10));
-            row4.addView(makeSubjectTile("النحو والصرف", "203 صفحات + 31 درساً", R.drawable.ic_cover_grammar, R.drawable.card_cream_tint, "arabic_grammar", true));
-            homeSubjectsContainer.addView(row4);
-        }
-    }
-
-    private void buildAllSubjectsTab() {
-        allSubjectsContainer.removeAllViews();
-        tileEnterIndex = 0;
-        addSectionTitle(allSubjectsContainer, "📚 موادي الدراسية");
-        addMutedSub(allSubjectsContainer, "اختر أي مادة لفتح كتبها وملخصاتها واختباراتها");
-
-        addSubSectionLabel(allSubjectsContainer, "المرحلة الإعدادية (الصف التاسع)");
-        LinearLayout r1 = makeRow();
-        r1.addView(makeSubjectTile("العلوم", "15 وحدة · تفاعلي + PDF", R.drawable.ic_cover_science, R.drawable.card_mint_tint, "science", true));
-        r1.addView(makeSpace(10));
-        r1.addView(makeSubjectTile("الرياضيات", "الجبر + الدائرة والمثلثات", R.drawable.ic_cover_math, R.drawable.card_cream_tint, "math", true));
-        allSubjectsContainer.addView(r1);
-
-        addSubSectionLabel(allSubjectsContainer, "المرحلة الثانوية (الثالث الثانوي العلمي)");
-        LinearLayout r2 = makeRow();
-        r2.addView(makeSubjectTile("الكيمياء 3D", "187 صفحة + معمل 10 تجارب", R.drawable.ic_cover_chem, R.drawable.card_mint_tint, "chemistry", true));
-        r2.addView(makeSpace(10));
-        r2.addView(makeSubjectTile("الفيزياء 3D", "213 صفحة + معمل 18 تجربة", R.drawable.ic_cover_physics, R.drawable.card_cream_tint, "physics", true));
-        allSubjectsContainer.addView(r2);
-
-        LinearLayout r3 = makeRow();
-        r3.setPadding(0, (int) (10 * dp), 0, 0);
-        r3.addView(makeSubjectTile("الأحياء 3D", "219 صفحة + معمل 18 تجربة", R.drawable.ic_cover_bio, R.drawable.card_mint_tint, "biology", true));
-        r3.addView(makeSpace(10));
-        r3.addView(makeSubjectTile("الرياضيات 3D", "250 صفحة + معمل 13 مجسماً", R.drawable.ic_cover_math12, R.drawable.card_white_rounded, "math12", true));
-        allSubjectsContainer.addView(r3);
-
-        LinearLayout r4 = makeRow();
-        r4.setPadding(0, (int) (10 * dp), 0, 0);
-        r4.addView(makeSubjectTile("الأدب والنصوص", "212 صفحة + 36 تحليلاً جمالياً", R.drawable.ic_cover_literature, R.drawable.card_cream_tint, "arabic_lit", true));
-        r4.addView(makeSpace(10));
-        r4.addView(makeSubjectTile("القرآن الكريم", "188 ص + 120 تلاوة للحصري", R.drawable.ic_cover_quran, R.drawable.card_mint_tint, "quran", true));
-        allSubjectsContainer.addView(r4);
-
-        LinearLayout r5 = makeRow();
-        r5.setPadding(0, (int) (10 * dp), 0, 0);
-        r5.addView(makeSubjectTile("القراءة", "109 صفحات · 15 نصاً · فهرس ذكي", R.drawable.ic_cover_reading, R.drawable.card_mint_tint, "arabic_reading", true));
-        r5.addView(makeSpace(10));
-        r5.addView(makeSubjectTile("النحو والصرف", "203 صفحات · 31 درساً · تقويمات", R.drawable.ic_cover_grammar, R.drawable.card_cream_tint, "arabic_grammar", true));
-        allSubjectsContainer.addView(r5);
-    }
-
-    private void buildLibraryTab() {
-        libraryContainer.removeAllViews();
-        addSectionTitle(libraryContainer, "📖 المكتبة الشاملة");
-        addMutedSub(libraryContainer, "جميع الكتب التفاعلية 3D والملفات الرسمية بلا إنترنت");
-
-        LinearLayout progBanner = makeListCard("📊 تقدمي وخريطة الإتقان", "تابع هدفك الأسبوعي، وحداتك المتقنة، وأخطاءك للمراجعة", R.drawable.card_mint_tint);
-        progBanner.setOnClickListener(new View.OnClickListener() {
-            @Override public void onClick(View v) { startActivity(new Intent(MainActivity.this, ProgressActivity.class)); }
         });
-        libraryContainer.addView(progBanner);
 
-        addSubSectionLabel(libraryContainer, "الكتب التفاعلية المطوّرة 3D (إصدار 2.0)");
-        addHtmlBookItem("🧪 العلوم 9 - الجزء الثاني التفاعلي (148 صفحة)", "شروح مفصلة، تجارب 3D متحركة، ملخصات واختبارات", "thaker-interactive-book.html");
-        addHtmlBookItem("⚗️ الكيمياء 12 التفاعلي (187 صفحة + معمل)", "العناصر الانتقالية، الكيمياء الحرارية والكهربية، النووية والعضوية", "chemistry-12th-book.html");
-        addHtmlBookItem("⚡ الفيزياء 12 التفاعلي (213 صفحة)", "كمية التحرك، التيار المتردد، الذرة والفيزياء النووية", "physics-12th-book.html");
-        addHtmlBookItem("🔬 معمل الفيزياء التفاعلي 3D (18 تجربة)", "تطبيقات تفاعلية متدرجة الخطوات لجميع وحدات الفيزياء 1–9", "physics-12th-lab.html");
-        addHtmlBookItem("🧬 الأحياء 12 التفاعلي (219 صفحة)", "الجهاز العصبي، الوراثة، DNA والتقانة الحيوية", "biology-12th-book.html");
-        addHtmlBookItem("🧪 معمل الأحياء التفاعلي 3D (18 تجربة)", "تطبيقات تفاعلية متدرجة الخطوات لجميع وحدات الأحياء 1–8", "biology-12th-lab.html");
-        addHtmlBookItem("📐 الرياضيات 12 التفاعلي (250 صفحة + حلول)", "الأعداد المركبة، القطوع، الهندسة الفضائية، الاحتمالات، المشتقات والتكامل", "math-12th-book.html");
-        addHtmlBookItem("🧊 معمل الرياضيات التفاعلي 3D (13 مجسماً)", "مستوى أرغاند، القطوع، المجسمات، الاحتمالات، المشتقات والتكامل", "math-12th-lab.html");
-        addHtmlBookItem("الأدب والنصوص 12 التفاعلي (212 صفحة)", "36 موضوعاً، تحليل جمالي، بطاقات نصوص، وفهرس النقد الأدبي", "arabic-literature-12th-book.html");
-        addHtmlBookItem("📘 القراءة 12 التفاعلية (109 صفحات)", "15 نصاً مقرراً، شروح مستخرجة من الكتاب، نقاط تفاعلية وتقويمات", "arabic-reading-12th-book.html");
-        addHtmlBookItem("📗 النحو والصرف 12 التفاعلي (203 صفحات)", "31 درساً، أمثلة وإعراب، شروح وتقويمات مرتبطة بالصفحات الأصلية", "arabic-grammar-12th-book.html");
-        addHtmlBookItem("🕌 القرآن الكريم وعلومه 12 التفاعلي (188 صفحة)", "سورة النور، علوم القرآن، التلاوة والتجويد، 120 تلاوة للحصري", "quran-12th-book.html");
-        addHtmlBookItem("🕋 الإيمان 12 التفاعلي", "أصول الإيمان والغيب واليوم الآخر مع الشروح والتقويمات", "iman-12th-book.html");
-        addHtmlBookItem("📜 الحديث 12 التفاعلي", "الأحاديث المقررة وعلوم الحديث مع الشرح والتطبيق", "hadith-12th-book.html");
-        addHtmlBookItem("⚖️ الفقه 12 التفاعلي", "أحكام المعاملات والأسرة والجنايات مع التقويمات", "fikh-12th-book.html");
-        addHtmlBookItem("🌿 السيرة 12 التفاعلي (86 صفحة)", "12 درساً في السيرة النبوية مع الأهداف والتحليل", "sirah-12th-book.html");
-        addHtmlBookItem("⚗️ مختبر الكيمياء 3D (10 تجارب تفاعلية)", "معمل كيمياء ثلاثي الأبعاد مربوط مباشرة بكتاب الكيمياء", "chem-lab-book.html");
-        addHtmlBookItem("🔬 المعمل التفاعلي 3D لعلوم التاسع", "13 درساً وتجربة علمية ثلاثية الأبعاد", "science-9th-book.html");
-        addHtmlBookItem("📐 كتاب الرياضيات التفاعلي 3D (التاسع)", "نماذج هندسية تفاعلية للمبرهنات والدائرة", "math-9th-book.html");
-
-        addSubSectionLabel(libraryContainer, "الكتب المدرسية الرسمية الكاملة (PDF)");
-        addPdfBookItem("📘 العلوم 9 - الجزء الأول (PDF الرسمي)", "sci_p1");
-        addPdfBookItem("📗 العلوم 9 - الجزء الثاني (PDF الرسمي)", "sci_p2");
-        addPdfBookItem("📙 الرياضيات 9 - الجزء الأول (PDF الرسمي)", "math_p1");
-        addPdfBookItem("📕 الرياضيات 9 - الجزء الثاني (PDF الرسمي)", "math_p2");
+        View btnExplore = findViewById(R.id.btn_explore_books);
+        if (btnExplore != null) btnExplore.setOnClickListener(v -> switchTab(R.id.nav_library));
     }
 
-    private void buildBookmarksTab() {
-        bookmarksContainer.removeAllViews();
-        addSectionTitle(bookmarksContainer, "⭐ المفضلة");
-        addMutedSub(bookmarksContainer, "الدروس والملخصات التي حفظتها للوصول السريع");
+    private void setupHeroLabs() {
+        int[][] pills = {
+            { R.id.pill_lab_chem, 0 },
+            { R.id.pill_lab_phys, 1 },
+            { R.id.pill_lab_bio,  2 },
+            { R.id.pill_lab_math, 3 }
+        };
+        final String[] files = { "chem-lab-book.html", "physics-12th-lab.html", "biology-12th-lab.html", "math-12th-lab.html" };
+        final String[] titles = { "مختبر الكيمياء ثلاثي الأبعاد", "مختبر الفيزياء ثلاثي الأبعاد", "مختبر الأحياء ثلاثي الأبعاد", "مختبر الرياضيات ثلاثي الأبعاد" };
+        for (final int[] p : pills) {
+            View v = findViewById(p[0]);
+            if (v != null) {
+                v.setOnClickListener(view -> SubjectCatalog.openTarget(this, "html", files[p[1]], titles[p[1]]));
+            }
+        }
+    }
 
-        List<String> list = ThakerStore.getBookmarks(this);
-        if (list.isEmpty()) {
-            LinearLayout empty = makeListCard("لا توجد عناصر محفوظة بعد", "اضغط على زر (⭐ احفظ) في صفحة أي ملخص أو كتاب لإضافتها هنا.", R.drawable.card_white_rounded);
-            empty.setOnClickListener(new View.OnClickListener() {
-                @Override public void onClick(View v) {
-                    Intent i = new Intent(MainActivity.this, SummaryActivity.class);
-                    i.putExtra("summary_subject", "science");
-                    startActivity(i);
+    private void setupStageSwitcher() {
+        final TextView bSec = findViewById(R.id.btn_home_seg_sec);
+        final TextView bPrep = findViewById(R.id.btn_home_seg_prep);
+        View.OnClickListener switcher = v -> {
+            homeStageView = (v.getId() == R.id.btn_home_seg_sec) ? "sec" : "prep";
+            ThakerStore.setStage(this, homeStageView);
+            styleStageSwitcher();
+            populateHomeSections();
+            refreshHeaderAndResume();
+        };
+        if (bSec != null) bSec.setOnClickListener(switcher);
+        if (bPrep != null) bPrep.setOnClickListener(switcher);
+        styleStageSwitcher();
+    }
+
+    private void styleStageSwitcher() {
+        TextView bSec = findViewById(R.id.btn_home_seg_sec);
+        TextView bPrep = findViewById(R.id.btn_home_seg_prep);
+        boolean isSec = "sec".equals(homeStageView);
+        int white = 0xFFFFFFFF;
+        int secColor = ThemeUtil.resolveColor(this, R.attr.thakerTextSecondary, 0xFF475569);
+        if (bSec != null) {
+            bSec.setBackgroundResource(isSec ? R.drawable.bg_segment_active : 0);
+            bSec.setTextColor(isSec ? white : secColor);
+        }
+        if (bPrep != null) {
+            bPrep.setBackgroundResource(!isSec ? R.drawable.bg_segment_active : 0);
+            bPrep.setTextColor(!isSec ? white : secColor);
+        }
+    }
+
+    private void refreshAllDynamicViews() {
+        refreshHeaderAndResume();
+        populateHomeSections();
+        populateSubjectsTab();
+        populateLibraryTab();
+        populateBookmarks();
+        refreshSettingsLabels();
+    }
+
+    private void refreshHeaderAndResume() {
+        TextView tvGreet = findViewById(R.id.tv_greeting);
+        TextView tvStage = findViewById(R.id.tv_stage_badge);
+        TextView tvCount = findViewById(R.id.tv_countdown);
+        TextView tvStreak = findViewById(R.id.tv_home_streak);
+        TextView tvGoal = findViewById(R.id.tv_home_goal_progress);
+        ProgressBar pbGoal = findViewById(R.id.pb_home_goal);
+
+        if (tvGreet != null) tvGreet.setText("أهلاً يا " + ThakerStore.getName(this) + "!");
+        if (tvStage != null) tvStage.setText("sec".equals(homeStageView) ? "الثالث الثانوي • طريق التميز" : "الصف التاسع الأساسي • أساس التفوق");
+        if (tvCount != null) tvCount.setText("متبقي " + ThakerStore.getDaysLeft(this) + " يوماً للامتحان");
+        if (tvStreak != null) tvStreak.setText("سلسلتك: " + ThakerStore.getStreak(this) + " يوم");
+
+        int goalTarget = ThakerStore.getDailyGoalTarget(this);
+        int goalSolved = ThakerStore.getDailySolvedToday(this);
+        if (tvGoal != null) tvGoal.setText("الهدف اليومي: " + goalSolved + " من " + goalTarget + " سؤالاً");
+        if (pbGoal != null) pbGoal.setProgress(Math.min(100, Math.round((goalSolved * 100f) / Math.max(1, goalTarget))));
+
+        final String[] res = ThakerStore.getLastResume(this);
+        SubjectCatalog.Info info = SubjectCatalog.find(res[0]);
+        ImageView ivCover = findViewById(R.id.iv_resume_cover);
+        TextView tvSubj = findViewById(R.id.tv_resume_subject);
+        TextView tvUnit = findViewById(R.id.tv_resume_unit);
+        TextView tvPct = findViewById(R.id.tv_resume_pct);
+        ProgressBar pbRes = findViewById(R.id.pb_resume);
+        Button btnRes = findViewById(R.id.btn_resume_book);
+        final ImageView btnBm = findViewById(R.id.btn_resume_bookmark);
+
+        if (ivCover != null) ivCover.setImageResource(info.coverRes);
+        if (tvSubj != null) tvSubj.setText(res[1]);
+        if (tvUnit != null) tvUnit.setText(res[2]);
+        int pct = 20;
+        try { pct = Integer.parseInt(res[5]); } catch (Exception ignored) {}
+        if (tvPct != null) tvPct.setText(pct + "%");
+        if (pbRes != null) pbRes.setProgress(pct);
+        if (btnRes != null) btnRes.setOnClickListener(v -> SubjectCatalog.openTarget(this, res[3], res[4], res[1]));
+
+        if (btnBm != null) {
+            boolean saved = ThakerStore.isBookmarkSaved(this, res[4]);
+            btnBm.setImageResource(saved ? R.drawable.ic_bookmark_star : R.drawable.ic_bookmark_outline);
+            btnBm.setOnClickListener(v -> {
+                boolean nowSaved = ThakerStore.toggleBookmark(this, res[1], res[2], res[3], res[4]);
+                btnBm.setImageResource(nowSaved ? R.drawable.ic_bookmark_star : R.drawable.ic_bookmark_outline);
+                Toast.makeText(this, nowSaved ? "تم الحفظ في المحفوظات" : "أُزيل من المحفوظات", Toast.LENGTH_SHORT).show();
+            });
+        }
+    }
+
+    private void populateHomeSections() {
+        LinearLayout sec12 = findViewById(R.id.ll_grade12_section);
+        LinearLayout sec9 = findViewById(R.id.ll_grade9_section);
+        LinearLayout c12 = findViewById(R.id.ll_grade12_cards);
+        LinearLayout c9 = findViewById(R.id.ll_grade9_cards);
+        boolean isSec = "sec".equals(homeStageView);
+
+        if (sec12 != null) sec12.setVisibility(isSec ? View.VISIBLE : View.GONE);
+        if (sec9 != null) sec9.setVisibility(!isSec ? View.VISIBLE : View.GONE);
+
+        if (c12 != null && isSec) {
+            c12.removeAllViews();
+            for (SubjectCatalog.Info info : SubjectCatalog.byStage("sec")) {
+                c12.addView(buildSubjectCard(info, false));
+            }
+        }
+        if (c9 != null && !isSec) {
+            c9.removeAllViews();
+            for (SubjectCatalog.Info info : SubjectCatalog.byStage("prep")) {
+                c9.addView(buildSubjectCard(info, false));
+            }
+        }
+    }
+
+    private void setupSearchAndFilters() {
+        final EditText etSubj = findViewById(R.id.et_search_subjects);
+        final View clrSubj = findViewById(R.id.btn_clear_search_subjects);
+        if (etSubj != null) {
+            etSubj.addTextChangedListener(new TextWatcher() {
+                public void beforeTextChanged(CharSequence s, int a, int b, int c) {}
+                public void onTextChanged(CharSequence s, int a, int b, int c) {}
+                public void afterTextChanged(Editable s) {
+                    subjSearchQ = s.toString().trim();
+                    if (clrSubj != null) clrSubj.setVisibility(subjSearchQ.isEmpty() ? View.GONE : View.VISIBLE);
+                    populateSubjectsTab();
                 }
             });
-            bookmarksContainer.addView(empty);
-        } else {
-            for (String item : list) {
-                final String[] parts = item.split("\\|");
-                String label = parts.length > 0 ? parts[0] : item;
-                final String kind = parts.length > 1 ? parts[1] : "summary";
-                final String target = parts.length > 2 ? parts[2] : "science";
-                LinearLayout card = makeListCard("⭐ " + label, "اضغط للفتح مباشرة", R.drawable.card_white_rounded);
-                card.setOnClickListener(new View.OnClickListener() {
-                    @Override public void onClick(View v) {
-                        if ("html".equals(kind)) {
-                            Intent i = new Intent(MainActivity.this, LabActivity.class);
-                            i.putExtra("html_asset", target);
-                            startActivity(i);
-                        } else {
-                            Intent i = new Intent(MainActivity.this, SummaryActivity.class);
-                            i.putExtra("summary_subject", target);
-                            startActivity(i);
-                        }
-                    }
-                });
-                bookmarksContainer.addView(card);
-            }
+        }
+        if (clrSubj != null) clrSubj.setOnClickListener(v -> { if (etSubj != null) etSubj.setText(""); });
+
+        final EditText etLib = findViewById(R.id.et_search_library);
+        final View clrLib = findViewById(R.id.btn_clear_search_library);
+        if (etLib != null) {
+            etLib.addTextChangedListener(new TextWatcher() {
+                public void beforeTextChanged(CharSequence s, int a, int b, int c) {}
+                public void onTextChanged(CharSequence s, int a, int b, int c) {}
+                public void afterTextChanged(Editable s) {
+                    libSearchQ = s.toString().trim();
+                    if (clrLib != null) clrLib.setVisibility(libSearchQ.isEmpty() ? View.GONE : View.VISIBLE);
+                    populateLibraryTab();
+                }
+            });
+        }
+        if (clrLib != null) clrLib.setOnClickListener(v -> { if (etLib != null) etLib.setText(""); });
+
+        renderFilterChips(R.id.ll_subjects_filter_chips, true);
+        renderFilterChips(R.id.ll_library_filter_chips, false);
+    }
+
+    private void renderFilterChips(final int containerId, final boolean isSubjects) {
+        LinearLayout ll = findViewById(containerId);
+        if (ll == null) return;
+        ll.removeAllViews();
+        String[][] chips = {
+            { "all", "الكل" },
+            { "science", "علمية" },
+            { "arabic", "لغة عربية" },
+            { "islamic", "شرعية" },
+            { "prep", "الصف التاسع" }
+        };
+        String activeKey = isSubjects ? subjFilterCat : libFilterCat;
+        float d = getResources().getDisplayMetrics().density;
+        for (final String[] ch : chips) {
+            boolean act = ch[0].equals(activeKey);
+            TextView tv = new TextView(this);
+            tv.setText(ch[1]);
+            tv.setTextSize(12);
+            tv.setTypeface(FontUtil.getKufiBold(this));
+            tv.setPadding((int)(14*d), (int)(7*d), (int)(14*d), (int)(7*d));
+            tv.setBackgroundResource(act ? R.drawable.bg_segment_active : (ch[0].equals("science") ? R.drawable.pill_blue_soft : R.drawable.pill_gray));
+            tv.setTextColor(act ? 0xFFFFFFFF : ThemeUtil.resolveColor(this, R.attr.thakerTextPrimary, 0xFF0F172A));
+            LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(LinearLayout.LayoutParams.WRAP_CONTENT, LinearLayout.LayoutParams.WRAP_CONTENT);
+            lp.setMarginEnd((int)(8*d));
+            tv.setLayoutParams(lp);
+            tv.setOnClickListener(v -> {
+                if (isSubjects) {
+                    subjFilterCat = ch[0];
+                    renderFilterChips(containerId, true);
+                    populateSubjectsTab();
+                } else {
+                    libFilterCat = ch[0];
+                    renderFilterChips(containerId, false);
+                    populateLibraryTab();
+                }
+            });
+            ll.addView(tv);
         }
     }
 
-    private void buildSettingsTab() {
-        settingsContainer.removeAllViews();
-        addSectionTitle(settingsContainer, "⚙️ الإعدادات");
-        addMutedSub(settingsContainer, "تخصيص الحساب الدراسي والمظهر");
-
-        LinearLayout profCard = makeListCard("👤 الملف الشخصي: " + ThakerStore.getStudentName(this),
-            ThakerStore.getGradeLabel(this) + " · متبقي " + ThakerStore.getExamDaysLeft(this) + " يوماً للامتحان", R.drawable.card_white_rounded);
-        profCard.setOnClickListener(new View.OnClickListener() {
-            @Override public void onClick(View v) {
-                final EditText et = new EditText(MainActivity.this);
-                et.setText(ThakerStore.getStudentName(MainActivity.this));
-                new AlertDialog.Builder(MainActivity.this)
-                    .setTitle("تعديل اسم الطالب")
-                    .setView(et)
-                    .setPositiveButton("حفظ", new DialogInterface.OnClickListener() {
-                        @Override public void onClick(DialogInterface dialog, int which) {
-                            ThakerStore.setStudentName(MainActivity.this, et.getText().toString());
-                            refreshAllTabs();
-                        }
-                    }).setNegativeButton("إلغاء", null).show();
-            }
-        });
-        settingsContainer.addView(profCard);
-
-        LinearLayout themeRow = new LinearLayout(this);
-        themeRow.setBackgroundResource(R.drawable.card_white_rounded);
-        themeRow.setGravity(Gravity.CENTER_VERTICAL);
-        themeRow.setOrientation(LinearLayout.HORIZONTAL);
-        int p = (int) (14 * dp);
-        themeRow.setPadding(p, p, p, p);
-        LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(-1, -2);
-        lp.topMargin = (int) (10 * dp);
-        themeRow.setLayoutParams(lp);
-        TextView tvTheme = new TextView(this);
-        tvTheme.setText("🌙 الوضع الليلي الداكن");
-        tvTheme.setTextColor(ThakerStore.isDarkMode(this) ? 0xFFECFAF2 : 0xFF0F291E);
-        tvTheme.setTextSize(15);
-        tvTheme.setLayoutParams(new LinearLayout.LayoutParams(0, -2, 1f));
-        Switch sw = new Switch(this);
-        sw.setChecked(ThakerStore.isDarkMode(this));
-        sw.setOnCheckedChangeListener(new CompoundButton.OnCheckedChangeListener() {
-            @Override public void onCheckedChanged(CompoundButton buttonView, boolean isChecked) {
-                ThemeUtil.toggleDarkMode(MainActivity.this, isChecked);
-            }
-        });
-        themeRow.addView(tvTheme);
-        themeRow.addView(sw);
-        settingsContainer.addView(themeRow);
-
-        LinearLayout stageCard = makeListCard("🎓 تغيير المرحلة والصف والهدف", "إعادة فتح شاشة الإعداد الترحيبية", R.drawable.card_white_rounded);
-        stageCard.setOnClickListener(new View.OnClickListener() {
-            @Override public void onClick(View v) {
-                startActivity(new Intent(MainActivity.this, OnboardingActivity.class));
-            }
-        });
-        settingsContainer.addView(stageCard);
-
-        LinearLayout resetCard = makeListCard("🔄 إعادة تعيين التقدم والأخطاء", "مسح إحصائيات المذاكرة الحالية والبدء من جديد", R.drawable.card_white_rounded);
-        resetCard.setOnClickListener(new View.OnClickListener() {
-            @Override public void onClick(View v) {
-                new AlertDialog.Builder(MainActivity.this)
-                    .setTitle("تأكيد المسح")
-                    .setMessage("هل تريد إعادة تعيين جميع نقاط التقدم وسجل الأخطاء؟")
-                    .setPositiveButton("نعم، امسح", new DialogInterface.OnClickListener() {
-                        @Override public void onClick(DialogInterface dialog, int which) {
-                            ThakerStore.resetAll(MainActivity.this);
-                            ThakerStore.setOnboarded(MainActivity.this, true);
-                            refreshAllTabs();
-                            Toast.makeText(MainActivity.this, "تمت إعادة التعيين", Toast.LENGTH_SHORT).show();
-                        }
-                    }).setNegativeButton("إلغاء", null).show();
-            }
-        });
-        settingsContainer.addView(resetCard);
-
-        LinearLayout about = makeListCard("💚 عن تطبيق ذاكر (الإصدار 2.0)", "تطبيق تعليمي يمني شامل وتفاعلي ثلاثي الأبعاد يعمل بالكامل بلا إنترنت.", R.drawable.card_mint_tint);
-        settingsContainer.addView(about);
+    private void populateSubjectsTab() {
+        LinearLayout list = findViewById(R.id.ll_subjects_list);
+        if (list == null) return;
+        list.removeAllViews();
+        int count = 0;
+        for (SubjectCatalog.Info info : SubjectCatalog.ALL) {
+            if (!"all".equals(subjFilterCat) && !info.category.equals(subjFilterCat)) continue;
+            if (!subjSearchQ.isEmpty() && !info.title.contains(subjSearchQ) && !info.subtitle.contains(subjSearchQ)) continue;
+            list.addView(buildSubjectCard(info, false));
+            count++;
+        }
+        if (count == 0) addEmptyFilterHint(list, "لا توجد مواد مطابقة للبحث الحالي");
     }
 
-    private LinearLayout makeRow() {
-        LinearLayout r = new LinearLayout(this);
-        r.setOrientation(LinearLayout.HORIZONTAL);
-        return r;
+    private void populateLibraryTab() {
+        LinearLayout list = findViewById(R.id.ll_library_list);
+        if (list == null) return;
+        list.removeAllViews();
+        int count = 0;
+        for (SubjectCatalog.Info info : SubjectCatalog.ALL) {
+            if (!"all".equals(libFilterCat) && !info.category.equals(libFilterCat)) continue;
+            if (!libSearchQ.isEmpty() && !info.title.contains(libSearchQ) && !info.subtitle.contains(libSearchQ)) continue;
+            list.addView(buildSubjectCard(info, true));
+            count++;
+        }
+        if (count == 0) addEmptyFilterHint(list, "لا توجد كتب مطابقة للبحث الحالي");
     }
 
-    private View makeSpace(int widthDp) {
-        View v = new View(this);
-        v.setLayoutParams(new LinearLayout.LayoutParams((int) (widthDp * dp), 1));
-        return v;
+    private void addEmptyFilterHint(LinearLayout parent, String msg) {
+        float d = getResources().getDisplayMetrics().density;
+        TextView tv = new TextView(this);
+        tv.setText(msg);
+        tv.setGravity(Gravity.CENTER);
+        tv.setPadding((int)(20*d), (int)(40*d), (int)(20*d), (int)(20*d));
+        tv.setTextColor(ThemeUtil.resolveColor(this, R.attr.thakerTextSecondary, 0xFF475569));
+        tv.setTypeface(FontUtil.getSansMedium(this));
+        parent.addView(tv);
     }
 
-    private LinearLayout makeSubjectTile(String title, String sub, int coverRes, int bgRes, final String subjectKey, boolean weighted) {
+    private View buildSubjectCard(final SubjectCatalog.Info info, final boolean libraryMode) {
+        float d = getResources().getDisplayMetrics().density;
+        int mastery = ThakerStore.getMastery(this, info.key);
+
         LinearLayout card = new LinearLayout(this);
-        card.setOrientation(LinearLayout.VERTICAL);
-        card.setGravity(Gravity.CENTER_HORIZONTAL);
-        card.setBackgroundResource(bgRes);
-        card.setElevation(2 * dp);
-        int pad = (int) (12 * dp);
-        card.setPadding(pad, pad, pad, pad);
-        card.setLayoutParams(weighted ? new LinearLayout.LayoutParams(0, -2, 1f) : new LinearLayout.LayoutParams(-1, -2));
+        card.setOrientation(LinearLayout.HORIZONTAL);
+        card.setGravity(Gravity.CENTER_VERTICAL);
+        card.setBackgroundResource(R.drawable.card_surface);
+        card.setPadding((int)(12*d), (int)(12*d), (int)(12*d), (int)(12*d));
+        card.setElevation(2 * d);
+        LinearLayout.LayoutParams clp = new LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT);
+        clp.bottomMargin = (int)(10 * d);
+        card.setLayoutParams(clp);
 
-        ImageView iv = new ImageView(this);
-        int cw = (int) (78 * dp);
-        int ch = (int) (104 * dp);
-        iv.setLayoutParams(new LinearLayout.LayoutParams(cw, ch));
-        iv.setScaleType(ImageView.ScaleType.FIT_CENTER);
-        iv.setImageResource(coverRes);
-        card.addView(iv);
+        ImageView icon = new ImageView(this);
+        icon.setImageResource(libraryMode ? info.coverRes : info.iconRes);
+        LinearLayout.LayoutParams ilp = new LinearLayout.LayoutParams((int)((libraryMode ? 62 : 52) * d), (int)((libraryMode ? 82 : 52) * d));
+        icon.setLayoutParams(ilp);
+        icon.setScaleType(ImageView.ScaleType.FIT_CENTER);
+        card.addView(icon);
 
-        TextView tvT = new TextView(this);
-        tvT.setText(title);
-        tvT.setTextColor(ThakerStore.isDarkMode(this) ? 0xFFECFAF2 : 0xFF0F291E);
-        tvT.setTextSize(15);
-        tvT.setGravity(Gravity.CENTER);
-        tvT.setPadding(0, (int) (6 * dp), 0, 0);
-        tvT.getPaint().setFakeBoldText(true);
-        card.addView(tvT);
+        LinearLayout mid = new LinearLayout(this);
+        mid.setOrientation(LinearLayout.VERTICAL);
+        LinearLayout.LayoutParams mlp = new LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f);
+        mlp.setMarginStart((int)(12 * d));
+        mlp.setMarginEnd((int)(8 * d));
+        mid.setLayoutParams(mlp);
 
-        TextView tvS = new TextView(this);
-        tvS.setText(sub);
-        tvS.setTextColor(ThakerStore.isDarkMode(this) ? 0xFF9BC4B0 : 0xFF5A7267);
-        tvS.setTextSize(10);
-        tvS.setGravity(Gravity.CENTER);
-        tvS.setPadding(0, (int) (2 * dp), 0, 0);
-        card.addView(tvS);
+        LinearLayout titleRow = new LinearLayout(this);
+        titleRow.setOrientation(LinearLayout.HORIZONTAL);
+        titleRow.setGravity(Gravity.CENTER_VERTICAL);
 
-        card.setAlpha(0f);
-        card.setTranslationY(10 * dp);
-        final long delay = (long) ((tileEnterIndex++ % 8) * 45);
-        card.post(new Runnable() {
-            @Override public void run() {
-                card.animate().alpha(1f).translationY(0f).setDuration(320).setStartDelay(delay).setInterpolator(new DecelerateInterpolator());
-            }
-        });
-        card.setOnTouchListener(new View.OnTouchListener() {
-            @Override public boolean onTouch(View v, MotionEvent event) {
-                if (event.getAction() == MotionEvent.ACTION_DOWN) {
-                    v.animate().scaleX(0.96f).scaleY(0.96f).setDuration(110).setInterpolator(new DecelerateInterpolator());
-                } else if (event.getAction() == MotionEvent.ACTION_UP || event.getAction() == MotionEvent.ACTION_CANCEL) {
-                    v.animate().scaleX(1f).scaleY(1f).setDuration(180).setInterpolator(new DecelerateInterpolator());
-                }
-                return false;
-            }
-        });
-        card.setOnClickListener(new View.OnClickListener() {
-            @Override public void onClick(View v) {
-                Intent i = new Intent(MainActivity.this, SubjectActivity.class);
-                i.putExtra("subject_key", subjectKey);
+        TextView tvTitle = new TextView(this);
+        tvTitle.setText(info.title);
+        tvTitle.setTextSize(15);
+        tvTitle.setTypeface(FontUtil.getKufiBold(this));
+        tvTitle.setTextColor(ThemeUtil.resolveColor(this, R.attr.thakerTextPrimary, 0xFF0F172A));
+        titleRow.addView(tvTitle);
+
+        if (info.labFile != null) {
+            TextView labTag = new TextView(this);
+            labTag.setText("مختبر 3D");
+            labTag.setTextSize(10);
+            labTag.setTypeface(FontUtil.getKufiBold(this));
+            labTag.setBackgroundResource(R.drawable.pill_gold);
+            labTag.setTextColor(ThemeUtil.resolveColor(this, R.attr.thakerGoldText, 0xFFB45309));
+            labTag.setPadding((int)(7*d), (int)(2*d), (int)(7*d), (int)(2*d));
+            LinearLayout.LayoutParams tlp = new LinearLayout.LayoutParams(LinearLayout.LayoutParams.WRAP_CONTENT, LinearLayout.LayoutParams.WRAP_CONTENT);
+            tlp.setMarginStart((int)(7*d));
+            labTag.setLayoutParams(tlp);
+            titleRow.addView(labTag);
+        }
+        mid.addView(titleRow);
+
+        TextView tvSub = new TextView(this);
+        tvSub.setText(info.subtitle);
+        tvSub.setTextSize(12);
+        tvSub.setMaxLines(1);
+        tvSub.setTypeface(FontUtil.getSansMedium(this));
+        tvSub.setTextColor(ThemeUtil.resolveColor(this, R.attr.thakerTextSecondary, 0xFF475569));
+        mid.addView(tvSub);
+
+        LinearLayout progRow = new LinearLayout(this);
+        progRow.setOrientation(LinearLayout.HORIZONTAL);
+        progRow.setGravity(Gravity.CENTER_VERTICAL);
+        LinearLayout.LayoutParams prlp = new LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT);
+        prlp.topMargin = (int)(6 * d);
+        progRow.setLayoutParams(prlp);
+
+        ProgressBar pb = new ProgressBar(this, null, android.R.attr.progressBarStyleHorizontal);
+        pb.setMax(100);
+        pb.setProgress(mastery);
+        pb.setProgressDrawable(getResources().getDrawable(R.drawable.progress_mini_emerald, getTheme()));
+        pb.setLayoutParams(new LinearLayout.LayoutParams(0, (int)(5 * d), 1f));
+        progRow.addView(pb);
+
+        TextView tvPct = new TextView(this);
+        tvPct.setText(mastery + "%");
+        tvPct.setTextSize(11);
+        tvPct.setTypeface(FontUtil.getKufiBold(this));
+        tvPct.setTextColor(ThemeUtil.resolveColor(this, R.attr.thakerPrimary, 0xFF059669));
+        LinearLayout.LayoutParams plp = new LinearLayout.LayoutParams(LinearLayout.LayoutParams.WRAP_CONTENT, LinearLayout.LayoutParams.WRAP_CONTENT);
+        plp.setMarginStart((int)(8 * d));
+        tvPct.setLayoutParams(plp);
+        progRow.addView(tvPct);
+        mid.addView(progRow);
+
+        card.addView(mid);
+
+        ImageView chev = new ImageView(this);
+        chev.setImageResource(libraryMode ? R.drawable.ic_book_open : R.drawable.ic_chevron_left);
+        chev.setColorFilter(ThemeUtil.resolveColor(this, libraryMode ? R.attr.thakerPrimary : R.attr.thakerTextMuted, 0xFF059669));
+        chev.setLayoutParams(new LinearLayout.LayoutParams((int)(20 * d), (int)(20 * d)));
+        card.addView(chev);
+
+        card.setOnClickListener(v -> {
+            if (libraryMode) {
+                SubjectCatalog.openTarget(this, info.isPdf() ? "pdf" : "html", info.bookTarget, info.title);
+            } else {
+                Intent i = new Intent(this, SubjectActivity.class);
+                i.putExtra("subject_key", info.key);
                 startActivity(i);
             }
         });
         return card;
     }
 
-    private void addHtmlBookItem(String title, String sub, final String assetName) {
-        LinearLayout c = makeListCard(title, sub, R.drawable.card_white_rounded);
-        c.setOnClickListener(new View.OnClickListener() {
-            @Override public void onClick(View v) {
-                Intent i = new Intent(MainActivity.this, LabActivity.class);
-                i.putExtra("html_asset", assetName);
-                startActivity(i);
+    private void populateBookmarks() {
+        LinearLayout list = findViewById(R.id.ll_bookmarks_list);
+        View empty = findViewById(R.id.ll_bookmarks_empty);
+        TextView tvCount = findViewById(R.id.tv_bookmarks_count);
+        if (list == null) return;
+        list.removeAllViews();
+
+        JSONArray arr = ThakerStore.getBookmarks(this);
+        if (tvCount != null) tvCount.setText("عدد العناصر المحفوظة: " + arr.length());
+        if (empty != null) empty.setVisibility(arr.length() == 0 ? View.VISIBLE : View.GONE);
+
+        float d = getResources().getDisplayMetrics().density;
+        for (int i = arr.length() - 1; i >= 0; i--) {
+            final int idx = i;
+            JSONObject bm = arr.optJSONObject(i);
+            if (bm == null) continue;
+            final String title = bm.optString("title", "درس محفوظ");
+            final String sub = bm.optString("subtitle", "");
+            final String type = bm.optString("type", "html");
+            final String target = bm.optString("target", "chemistry-12th-book.html");
+
+            LinearLayout row = new LinearLayout(this);
+            row.setOrientation(LinearLayout.HORIZONTAL);
+            row.setGravity(Gravity.CENTER_VERTICAL);
+            row.setBackgroundResource(R.drawable.card_surface);
+            row.setPadding((int)(14*d), (int)(12*d), (int)(14*d), (int)(12*d));
+            LinearLayout.LayoutParams rlp = new LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT);
+            rlp.bottomMargin = (int)(10 * d);
+            row.setLayoutParams(rlp);
+
+            ImageView star = new ImageView(this);
+            star.setImageResource(R.drawable.ic_bookmark_star);
+            star.setColorFilter(0xFFF59E0B);
+            star.setLayoutParams(new LinearLayout.LayoutParams((int)(24*d), (int)(24*d)));
+            row.addView(star);
+
+            LinearLayout txt = new LinearLayout(this);
+            txt.setOrientation(LinearLayout.VERTICAL);
+            LinearLayout.LayoutParams tlp = new LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f);
+            tlp.setMarginStart((int)(12*d));
+            txt.setLayoutParams(tlp);
+
+            TextView t1 = new TextView(this);
+            t1.setText(title);
+            t1.setTextSize(15);
+            t1.setTypeface(FontUtil.getKufiBold(this));
+            t1.setTextColor(ThemeUtil.resolveColor(this, R.attr.thakerTextPrimary, 0xFF0F172A));
+            txt.addView(t1);
+
+            if (!sub.isEmpty()) {
+                TextView t2 = new TextView(this);
+                t2.setText(sub);
+                t2.setTextSize(12);
+                t2.setTypeface(FontUtil.getSansMedium(this));
+                t2.setTextColor(ThemeUtil.resolveColor(this, R.attr.thakerTextSecondary, 0xFF475569));
+                txt.addView(t2);
             }
+            row.addView(txt);
+
+            ImageView del = new ImageView(this);
+            del.setImageResource(R.drawable.ic_trash);
+            del.setColorFilter(ThemeUtil.resolveColor(this, R.attr.thakerRoseText, 0xFFBE123C));
+            del.setPadding((int)(8*d), (int)(8*d), (int)(8*d), (int)(8*d));
+            del.setLayoutParams(new LinearLayout.LayoutParams((int)(34*d), (int)(34*d)));
+            del.setOnClickListener(v -> {
+                ThakerStore.removeBookmark(this, idx);
+                populateBookmarks();
+                refreshHeaderAndResume();
+            });
+            row.addView(del);
+
+            row.setOnClickListener(v -> SubjectCatalog.openTarget(this, type, target, title));
+            list.addView(row);
+        }
+    }
+
+    private void setupSettingsView() {
+        Switch swDark = findViewById(R.id.switch_dark);
+        if (swDark != null) {
+            swDark.setChecked(ThakerStore.isDark(this));
+            swDark.setOnCheckedChangeListener((b, isChecked) -> {
+                ThakerStore.setDark(this, isChecked);
+                recreate();
+            });
+        }
+
+        View btnEditName = findViewById(R.id.btn_edit_profile);
+        if (btnEditName != null) btnEditName.setOnClickListener(v -> {
+            final EditText input = new EditText(this);
+            input.setText(ThakerStore.getName(this));
+            new AlertDialog.Builder(this)
+                .setTitle("تعديل اسم الطالب")
+                .setView(input)
+                .setPositiveButton("حفظ", (d, w) -> {
+                    ThakerStore.saveProfile(this, input.getText().toString(), ThakerStore.getStage(this), ThakerStore.getDaysLeft(this));
+                    refreshHeaderAndResume();
+                    refreshSettingsLabels();
+                })
+                .setNegativeButton("إلغاء", null)
+                .show();
         });
-        libraryContainer.addView(c);
-    }
 
-    private void addPdfBookItem(String title, final String bookKey) {
-        LinearLayout c = makeListCard(title, "عرض فوري بلا إنترنت مع تقريب وفهرس وحدات", R.drawable.card_white_rounded);
-        c.setOnClickListener(new View.OnClickListener() {
-            @Override public void onClick(View v) {
-                Intent i = new Intent(MainActivity.this, BookViewerActivity.class);
-                i.putExtra("book_key", bookKey);
-                startActivity(i);
-            }
+        View btnStage = findViewById(R.id.btn_stage_settings);
+        if (btnStage != null) btnStage.setOnClickListener(v -> {
+            String next = "sec".equals(homeStageView) ? "prep" : "sec";
+            homeStageView = next;
+            ThakerStore.setStage(this, next);
+            styleStageSwitcher();
+            populateHomeSections();
+            refreshHeaderAndResume();
+            refreshSettingsLabels();
+            Toast.makeText(this, "sec".equals(next) ? "تم التحويل إلى الثالث الثانوي" : "تم التحويل إلى الصف التاسع", Toast.LENGTH_SHORT).show();
         });
-        libraryContainer.addView(c);
+
+        View btnDays = findViewById(R.id.btn_edit_days);
+        if (btnDays != null) btnDays.setOnClickListener(v -> showNumberEditDialog("تعديل عدد الأيام المتبقية للامتحان", ThakerStore.getDaysLeft(this), val -> {
+            ThakerStore.setDaysLeft(this, val);
+            refreshHeaderAndResume();
+            refreshSettingsLabels();
+        }));
+
+        View btnGoal = findViewById(R.id.btn_edit_goal);
+        if (btnGoal != null) btnGoal.setOnClickListener(v -> showNumberEditDialog("تحديد الهدف اليومي للأسئلة", ThakerStore.getDailyGoalTarget(this), val -> {
+            ThakerStore.setDailyGoalTarget(this, val);
+            refreshHeaderAndResume();
+            refreshSettingsLabels();
+        }));
+
+        View btnProg = findViewById(R.id.btn_view_progress_settings);
+        if (btnProg != null) btnProg.setOnClickListener(v -> startActivity(new Intent(this, ProgressActivity.class)));
+
+        View btnAbout = findViewById(R.id.btn_about_thaker);
+        if (btnAbout != null) btnAbout.setOnClickListener(v -> new AlertDialog.Builder(this)
+            .setTitle("منصة ذاكر التعليمية التفاعلية")
+            .setMessage("الإصدار الاحترافي V3.5\\n• 14 كتاباً دراسياً للثالث الثانوي والتاسع\\n• 4 مختبرات علمية وهندسية ثلاثية الأبعاد\\n• ملخصات ذكية، بنك أخطاء وتتبع تقدم\\n• يعمل 100% بدون الحاجة إلى إنترنت.")
+            .setPositiveButton("حسناً", null)
+            .show());
+
+        View btnReset = findViewById(R.id.btn_reset_progress);
+        if (btnReset != null) btnReset.setOnClickListener(v -> new AlertDialog.Builder(this)
+            .setTitle("إعادة ضبط الإحصائيات")
+            .setMessage("هل تريد مسح سجل الاختبارات ونسب الإتقان والمحفوظات والبدء من جديد؟")
+            .setPositiveButton("نعم، إعادة الضبط", (d, w) -> {
+                ThakerStore.resetProgressOnly(this);
+                refreshAllDynamicViews();
+                Toast.makeText(this, "تمت إعادة الضبط", Toast.LENGTH_SHORT).show();
+            })
+            .setNegativeButton("تراجع", null)
+            .show());
     }
 
-    private LinearLayout makeListCard(String title, String sub, int bgRes) {
-        LinearLayout card = new LinearLayout(this);
-        card.setOrientation(LinearLayout.VERTICAL);
-        card.setBackgroundResource(bgRes);
-        card.setElevation(2 * dp);
-        int p = (int) (14 * dp);
-        card.setPadding(p, p, p, p);
-        LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(-1, -2);
-        lp.topMargin = (int) (10 * dp);
-        card.setLayoutParams(lp);
+    private interface IntCallback { void onValue(int val); }
 
-        TextView t = new TextView(this);
-        t.setText(title);
-        t.setTextColor(ThakerStore.isDarkMode(this) ? 0xFFECFAF2 : 0xFF0F291E);
-        t.setTextSize(15);
-        t.getPaint().setFakeBoldText(true);
-        card.addView(t);
-
-        TextView s = new TextView(this);
-        s.setText(sub);
-        s.setTextColor(ThakerStore.isDarkMode(this) ? 0xFF9BC4B0 : 0xFF5A7267);
-        s.setTextSize(12);
-        s.setPadding(0, (int) (3 * dp), 0, 0);
-        card.addView(s);
-        return card;
+    private void showNumberEditDialog(String title, int initial, IntCallback cb) {
+        final EditText et = new EditText(this);
+        et.setInputType(android.text.InputType.TYPE_CLASS_NUMBER);
+        et.setText(String.valueOf(initial));
+        new AlertDialog.Builder(this)
+            .setTitle(title)
+            .setView(et)
+            .setPositiveButton("تأكيد", (d, w) -> {
+                try {
+                    cb.onValue(Integer.parseInt(et.getText().toString().trim()));
+                } catch (Exception ignored) {}
+            })
+            .setNegativeButton("إلغاء", null)
+            .show();
     }
 
-    private void addSectionTitle(LinearLayout parent, String text) {
-        TextView t = new TextView(this);
-        t.setText(text);
-        t.setTextColor(ThakerStore.isDarkMode(this) ? 0xFFECFAF2 : 0xFF0F291E);
-        t.setTextSize(22);
-        t.getPaint().setFakeBoldText(true);
-        parent.addView(t);
-    }
-
-    private void addMutedSub(LinearLayout parent, String text) {
-        TextView t = new TextView(this);
-        t.setText(text);
-        t.setTextColor(ThakerStore.isDarkMode(this) ? 0xFF9BC4B0 : 0xFF5A7267);
-        t.setTextSize(13);
-        t.setPadding(0, (int) (2 * dp), 0, (int) (8 * dp));
-        parent.addView(t);
-    }
-
-    private void addSubSectionLabel(LinearLayout parent, String text) {
-        TextView t = new TextView(this);
-        t.setText(text);
-        t.setTextColor(0xFF059669);
-        t.setTextSize(14);
-        t.getPaint().setFakeBoldText(true);
-        t.setPadding(0, (int) (16 * dp), 0, (int) (8 * dp));
-        parent.addView(t);
+    private void refreshSettingsLabels() {
+        TextView tvName = findViewById(R.id.tv_settings_name);
+        TextView tvStage = findViewById(R.id.tv_settings_stage);
+        TextView tvDays = findViewById(R.id.tv_setting_days);
+        TextView tvGoal = findViewById(R.id.tv_setting_goal);
+        if (tvName != null) tvName.setText(ThakerStore.getName(this));
+        if (tvStage != null) tvStage.setText("المرحلة: " + ("sec".equals(homeStageView) ? "الثالث الثانوي" : "الصف التاسع الأساسي"));
+        if (tvDays != null) tvDays.setText("المتبقي: " + ThakerStore.getDaysLeft(this) + " يوماً");
+        if (tvGoal != null) tvGoal.setText(ThakerStore.getDailyGoalTarget(this) + " سؤالاً يومياً");
     }
 }
-""")
+''')
 
-    # 2. SubjectActivity.java (04-subject.png)
-    _w(f"{src}/SubjectActivity.java", r"""package com.thaker.app;
+    # =========================================================================
+    # 3. SubjectActivity.java (Full Cover + Open Book + Open 3D Lab + Summary + Quiz + Units)
+    # =========================================================================
+    _w(f"{pkg}/SubjectActivity.java", '''package com.thaker.app;
 
 import android.app.Activity;
 import android.content.Intent;
 import android.os.Bundle;
 import android.view.Gravity;
 import android.view.View;
-import android.view.animation.DecelerateInterpolator;
-import android.widget.Button;
-import android.widget.FrameLayout;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
+import android.widget.ProgressBar;
 import android.widget.TextView;
-import android.widget.Toast;
 
 public class SubjectActivity extends Activity {
-
-    private String subjectKey = "science";
-    private LinearLayout partsContainer;
-    private TextView tvTitle, tvMeta, tvGradePill, tvMistakesTitle;
-    private ImageView ivIcon;
-    private float dp;
+    private SubjectCatalog.Info info;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         ThemeUtil.apply(this);
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_subject);
-        dp = getResources().getDisplayMetrics().density;
+        FontUtil.applyArabicFont(this);
 
-        String k = getIntent().getStringExtra("subject_key");
-        if (k != null && !k.isEmpty()) subjectKey = k;
+        String key = getIntent().getStringExtra("subject_key");
+        info = SubjectCatalog.find(key);
 
-        tvTitle = findViewById(R.id.tv_subj_title);
-        tvMeta = findViewById(R.id.tv_subj_meta);
-        tvGradePill = findViewById(R.id.tv_subj_grade_pill);
-        ivIcon = findViewById(R.id.iv_subj_icon);
-        partsContainer = findViewById(R.id.subj_parts_container);
-        tvMistakesTitle = findViewById(R.id.tv_subj_mistakes_title);
+        View btnBack = findViewById(R.id.btn_back_subject);
+        if (btnBack != null) btnBack.setOnClickListener(v -> finish());
 
-        findViewById(R.id.btn_subj_back).setOnClickListener(new View.OnClickListener() {
-            @Override public void onClick(View v) { finish(); }
+        TextView tvStage = findViewById(R.id.tv_subject_stage);
+        TextView tvTitle = findViewById(R.id.tv_subject_title);
+        ImageView ivCover = findViewById(R.id.iv_subject_cover);
+        if (tvStage != null) tvStage.setText("sec".equals(info.stage) ? "الثالث الثانوي" : "الصف التاسع الأساسي");
+        if (tvTitle != null) tvTitle.setText(info.title);
+        if (ivCover != null) ivCover.setImageResource(info.coverRes);
+
+        View btnBook = findViewById(R.id.btn_open_book);
+        if (btnBook != null) btnBook.setOnClickListener(v -> SubjectCatalog.openTarget(this, info.isPdf() ? "pdf" : "html", info.bookTarget, info.title));
+
+        View btnLab = findViewById(R.id.btn_open_lab);
+        if (btnLab != null) {
+            if (info.labFile != null) {
+                btnLab.setVisibility(View.VISIBLE);
+                btnLab.setOnClickListener(v -> SubjectCatalog.openTarget(this, "html", info.labFile, "مختبر " + info.title));
+            } else {
+                btnLab.setVisibility(View.GONE);
+            }
+        }
+
+        View btnSummary = findViewById(R.id.btn_open_summary);
+        if (btnSummary != null) btnSummary.setOnClickListener(v -> {
+            Intent i = new Intent(this, SummaryActivity.class);
+            i.putExtra("subject_key", info.key);
+            startActivity(i);
         });
 
-        NavBarHelper.setup(this, "subjects", null);
-        renderSubject();
+        View btnQuiz = findViewById(R.id.btn_start_quiz);
+        if (btnQuiz != null) btnQuiz.setOnClickListener(v -> {
+            Intent i = new Intent(this, QuizActivity.class);
+            i.putExtra("subject_key", info.key);
+            startActivity(i);
+        });
+
+        populateUnits();
+        refreshMastery();
     }
 
     @Override
     protected void onResume() {
         super.onResume();
-        renderSubject();
+        refreshMastery();
     }
 
-    private void animateSubjectIcon() {
-        ivIcon.setAlpha(0f);
-        ivIcon.setScaleX(0.86f);
-        ivIcon.setScaleY(0.86f);
-        ivIcon.post(new Runnable() {
-            @Override public void run() {
-                ivIcon.animate().alpha(1f).scaleX(1f).scaleY(1f).setDuration(340).setInterpolator(new DecelerateInterpolator());
-            }
-        });
+    private void refreshMastery() {
+        int m = ThakerStore.getMastery(this, info.key);
+        TextView tvPct = findViewById(R.id.tv_subject_progress_pct);
+        ProgressBar pb = findViewById(R.id.pb_subject_mastery);
+        if (tvPct != null) tvPct.setText("إتقان " + m + "%");
+        if (pb != null) pb.setProgress(m);
     }
 
-    private void renderSubject() {
-        partsContainer.removeAllViews();
-        int wrongCnt = ThakerStore.getWrongIds(this).size();
-        tvMistakesTitle.setText("أخطائي · " + wrongCnt);
+    private void populateUnits() {
+        LinearLayout ll = findViewById(R.id.ll_units_container);
+        if (ll == null) return;
+        ll.removeAllViews();
+        String[] units = SubjectCatalog.getUnits(info.key);
+        float d = getResources().getDisplayMetrics().density;
+        for (int i = 0; i < units.length; i++) {
+            final int unitIdx = i + 1;
+            LinearLayout row = new LinearLayout(this);
+            row.setOrientation(LinearLayout.HORIZONTAL);
+            row.setGravity(Gravity.CENTER_VERTICAL);
+            row.setBackgroundResource(R.drawable.card_surface);
+            row.setPadding((int)(14*d), (int)(13*d), (int)(14*d), (int)(13*d));
+            LinearLayout.LayoutParams rlp = new LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT);
+            rlp.bottomMargin = (int)(10 * d);
+            row.setLayoutParams(rlp);
 
-        String quizKey = "sci_p1";
-        if ("science".equals(subjectKey)) {
-            tvTitle.setText("العلوم");
-            tvMeta.setText("جزءان · 15 وحدة · تفاعلي + PDF");
-            tvGradePill.setText("الصف التاسع");
-            ivIcon.setImageResource(R.drawable.ic_cover_science);
-            quizKey = "sci_p2";
+            TextView badge = new TextView(this);
+            badge.setText(String.valueOf(unitIdx));
+            badge.setTextSize(13);
+            badge.setTypeface(FontUtil.getKufiBold(this));
+            badge.setGravity(Gravity.CENTER);
+            badge.setBackgroundResource(R.drawable.pill_mint);
+            badge.setTextColor(ThemeUtil.resolveColor(this, R.attr.thakerMintText, 0xFF047857));
+            badge.setLayoutParams(new LinearLayout.LayoutParams((int)(34*d), (int)(34*d)));
+            row.addView(badge);
 
-            addPartCard("الجزء الأول", "المحاليل، التفاعلات الكيميائية، الصوت، الضوء، الإخراج والتكاثر",
-                ThakerStore.getBookPct(this, "sci_p1", 68), "168 صفحة", "معمل 3D + كتاب PDF",
-                "📖 افتح الكتاب المدرسي", "pdf", "sci_p1",
-                "🧪 المعمل التفاعلي 3D للجزء 1", "science-9th-book.html");
+            TextView name = new TextView(this);
+            name.setText("الوحدة " + unitIdx + ": " + units[i]);
+            name.setTextSize(14);
+            name.setTypeface(FontUtil.getKufiBold(this));
+            name.setTextColor(ThemeUtil.resolveColor(this, R.attr.thakerTextPrimary, 0xFF0F172A));
+            LinearLayout.LayoutParams nlp = new LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f);
+            nlp.setMarginStart((int)(12*d));
+            name.setLayoutParams(nlp);
+            row.addView(name);
 
-            addPartCard("الجزء الثاني", "الهالوجينات، خواص المادة، الضغط، الطاقة الشمسية، الوراثة ومندل",
-                ThakerStore.getBookPct(this, "sci_p2", 38), "148 صفحة تفاعلية", "أنشطة 3D وشروحات ذكية",
-                "📖 افتح الكتاب التفاعلي", "html", "thaker-interactive-book.html",
-                "📄 عرض الكتاب الرسمي PDF", "pdf:sci_p2");
-        } else if ("math12".equals(subjectKey)) {
-            tvTitle.setText("الرياضيات 3D");
-            tvMeta.setText("7 وحدات · 250 صفحة · 13 مجسماً تفاعلياً");
-            tvGradePill.setText("الثالث الثانوي");
-            ivIcon.setImageResource(R.drawable.ic_cover_math12);
-            quizKey = "math_12";
+            ImageView go = new ImageView(this);
+            go.setImageResource(R.drawable.ic_chevron_left);
+            go.setColorFilter(ThemeUtil.resolveColor(this, R.attr.thakerPrimary, 0xFF059669));
+            go.setLayoutParams(new LinearLayout.LayoutParams((int)(20*d), (int)(20*d)));
+            row.addView(go);
 
-            addPartCard("الكتاب التفاعلي الشامل ومعمل الرياضيات 3D", "الأعداد المركبة، ذات الحدين، القطوع، الهندسة الفضائية، الاحتمالات، المشتقات والتكامل",
-                ThakerStore.getBookPct(this, "math_12", 20), "250 صفحة تفاعلية", "22 حلاً خطوة بخطوة + 13 مجسماً",
-                "📐 افتح كتاب الرياضيات التفاعلي", "html", "math-12th-book.html",
-                "🧊 افتح معمل الرياضيات 3D (13 مجسماً)", "math-12th-lab.html");
-        } else if ("arabic_lit".equals(subjectKey)) {
-            tvTitle.setText("الأدب والنصوص");
-            tvMeta.setText("قسمان · 36 موضوعاً · 212 صفحة");
-            tvGradePill.setText("الثالث الثانوي");
-            ivIcon.setImageResource(R.drawable.ic_cover_literature);
-            quizKey = "arabic_lit";
-
-            addPartCard("الكتاب التفاعلي للأدب والنصوص والنقد", "الأدب في العصرين المملوكي والعثماني، النهضة، المدارس الأدبية، والنقد الأدبي",
-                ThakerStore.getBookPct(this, "arabic_lit", 20), "212 صفحة تفاعلية", "36 تحليلاً جمالياً + بطاقات نصوص",
-                "افتح كتاب الأدب والنصوص التفاعلي", "html", "arabic-literature-12th-book.html",
-                "تصفح قسم النقد الأدبي", "arabic-literature-12th-book.html");
-        } else if ("arabic_reading".equals(subjectKey)) {
-            tvTitle.setText("القراءة");
-            tvMeta.setText("قسم واحد · 15 نصاً · 109 صفحات");
-            tvGradePill.setText("الثالث الثانوي");
-            ivIcon.setImageResource(R.drawable.ic_cover_reading);
-            quizKey = "arabic_reading";
-
-            addPartCard("كتاب القراءة التفاعلي", "نصوص قرآنية وأدبية واجتماعية وعلمية مع شروح مستخرجة من الكتاب ونقاط تفاعلية",
-                ThakerStore.getBookPct(this, "arabic_reading", 20), "109 صفحات تفاعلية", "15 نصاً + فهرس وتقويمات",
-                "📘 افتح كتاب القراءة التفاعلي", "html", "arabic-reading-12th-book.html",
-                "📖 تصفح النصوص المقررة", "arabic-reading-12th-book.html");
-        } else if ("arabic_grammar".equals(subjectKey)) {
-            tvTitle.setText("النحو والصرف");
-            tvMeta.setText("4 أقسام · 31 درساً · 203 صفحات");
-            tvGradePill.setText("الثالث الثانوي");
-            ivIcon.setImageResource(R.drawable.ic_cover_grammar);
-            quizKey = "arabic_grammar";
-
-            addPartCard("كتاب النحو والصرف التفاعلي", "المفاعيل والمستثنى، الحال والتمييز والعدد، الأساليب والتوابع، والجمل والإعراب والمعجم",
-                ThakerStore.getBookPct(this, "arabic_grammar", 20), "203 صفحات تفاعلية", "31 درساً + تقويمات",
-                "📗 افتح كتاب النحو والصرف التفاعلي", "html", "arabic-grammar-12th-book.html",
-                "📖 تصفح دروس النحو والصرف", "arabic-grammar-12th-book.html");
-        } else if ("quran".equals(subjectKey)) {
-            tvTitle.setText("القرآن الكريم وعلومه");
-            tvMeta.setText("3 أقسام · 34 درساً · 188 صفحة");
-            tvGradePill.setText("الثالث الثانوي");
-            ivIcon.setImageResource(R.drawable.ic_cover_quran);
-            quizKey = "quran";
-
-            addPartCard("كتاب القرآن الكريم التفاعلي + المصحف الصوتي", "تفسير سورة النور (الحصري المعلم)، علوم القرآن، و18 حصة تلاوة بالرسم العثماني",
-                ThakerStore.getBookPct(this, "quran", 15), "188 صفحة تفاعلية", "120 تلاوة أوفلاين + 16 تقويماً",
-                "🕌 افتح كتاب القرآن الكريم التفاعلي", "html", "quran-12th-book.html",
-                "🎧 افتح المصحف الصوتي والقصص", "quran-12th-book.html");
-        } else if ("math".equals(subjectKey)) {
-            tvTitle.setText("الرياضيات");
-            tvMeta.setText("جزءان · 8 وحدات · جبر وهندسة ومثلثات");
-            tvGradePill.setText("الصف التاسع");
-            ivIcon.setImageResource(R.drawable.ic_cover_math12);
-            quizKey = "math_p1";
-
-            addPartCard("الجزء الأول", "المجموعات والعلاقات، التطبيقات، الأعداد الحقيقية، تحليل المقادير",
-                ThakerStore.getBookPct(this, "math_p1", 45), "165 صفحة", "PDF رسمي + جبر",
-                "📖 تصفح الجزء الأول PDF", "pdf", "math_p1",
-                "📐 مختبر الرياضيات التفاعلي 3D", "math-9th-book.html");
-
-            addPartCard("الجزء الثاني", "الدائرة ومبرهناتها، حساب المثلثات، التحويلات الهندسية، الإحصاء",
-                ThakerStore.getBookPct(this, "math_p2", 20), "140 صفحة", "هندسة وتفاعلات",
-                "📖 تصفح الجزء الثاني PDF", "pdf", "math_p2",
-                "📐 استكشاف الأشكال الهندسية 3D", "math-9th-book.html");
-        } else if ("physics".equals(subjectKey)) {
-            tvTitle.setText("الفيزياء 3D");
-            tvMeta.setText("9 وحدات · 213 صفحة · 18 مختبراً تفاعلياً");
-            tvGradePill.setText("الثالث الثانوي");
-            ivIcon.setImageResource(R.drawable.ic_cover_physics);
-            quizKey = "phys_12";
-
-            addPartCard("الكتاب التفاعلي الشامل", "كمية التحرك، التيار المتردد، الإلكترونيات، الفيزياء الذرية والنووية",
-                ThakerStore.getBookPct(this, "phys_12", 25), "213 صفحة تفاعلية", "18 تجربة + فهرس ذكي",
-                "⚡ افتح كتاب الفيزياء التفاعلي", "html", "physics-12th-book.html",
-                "🔬 معمل الفيزياء التفاعلي 3D (18 تجربة)", "physics-12th-lab.html");
-        } else if ("biology".equals(subjectKey)) {
-            tvTitle.setText("الأحياء 3D");
-            tvMeta.setText("8 وحدات · 219 صفحة · 18 مختبراً تفاعلياً");
-            tvGradePill.setText("الثالث الثانوي");
-            ivIcon.setImageResource(R.drawable.ic_cover_bio);
-            quizKey = "bio_12";
-
-            addPartCard("الكتاب التفاعلي الشامل", "التنظيم العصبي، الهرمونات، التكاثر، الوراثة وDNA والتقانة الحيوية والأرض",
-                ThakerStore.getBookPct(this, "bio_12", 20), "219 صفحة تفاعلية", "18 تجربة + رسومات 3D",
-                "🧬 افتح كتاب الأحياء التفاعلي", "html", "biology-12th-book.html",
-                "🧪 معمل الأحياء التفاعلي 3D (18 تجربة)", "biology-12th-lab.html");
-        } else {
-            tvTitle.setText("الكيمياء 3D");
-            tvMeta.setText("9 وحدات · 187 صفحة · 10 تجارب 3D في المعمل");
-            tvGradePill.setText("الثالث الثانوي");
-            ivIcon.setImageResource(R.drawable.ic_cover_chem);
-            quizKey = "chem_12";
-
-            addPartCard("الكتاب التفاعلي الشامل ومعمل الكيمياء", "العناصر الانتقالية، الكيمياء الحرارية والكهربية، النووية والعضوية والبيئة",
-                ThakerStore.getBookPct(this, "chem_12", 25), "187 صفحة تفاعلية", "ربط مباشر بالمعمل 3D",
-                "⚗️ افتح كتاب الكيمياء التفاعلي", "html", "chemistry-12th-book.html",
-                "🔬 افتح مختبر الكيمياء 3D (10 تجارب)", "chem-lab-book.html");
-        }
-
-        animateSubjectIcon();
-        final String finalQuizKey = quizKey;
-        findViewById(R.id.card_subj_exam).setOnClickListener(new View.OnClickListener() {
-            @Override public void onClick(View v) {
-                Intent i = new Intent(SubjectActivity.this, QuizActivity.class);
-                i.putExtra("quiz_subject", finalQuizKey);
-                startActivity(i);
-            }
-        });
-        findViewById(R.id.card_subj_mistakes).setOnClickListener(new View.OnClickListener() {
-            @Override public void onClick(View v) {
-                if (ThakerStore.getWrongIds(SubjectActivity.this).isEmpty()) {
-                    Toast.makeText(SubjectActivity.this, "ممتاز! ليس لديك أخطاء مسجلة للمراجعة بعد.", Toast.LENGTH_SHORT).show();
-                    return;
-                }
-                Intent i = new Intent(SubjectActivity.this, QuizActivity.class);
-                i.putExtra("quiz_subject", finalQuizKey);
-                i.putExtra("review_wrong", true);
-                startActivity(i);
-            }
-        });
-        findViewById(R.id.card_subj_summary).setOnClickListener(new View.OnClickListener() {
-            @Override public void onClick(View v) {
-                Intent i = new Intent(SubjectActivity.this, SummaryActivity.class);
-                i.putExtra("summary_subject", subjectKey);
-                startActivity(i);
-            }
-        });
-    }
-
-    private void addPartCard(final String title, final String topics, final int pct, String pagesPill, String extraPill,
-                             String ctaText, final String primaryType, final String primaryTarget,
-                             String secondaryText, final String secondaryTarget) {
-        LinearLayout card = new LinearLayout(this);
-        card.setOrientation(LinearLayout.VERTICAL);
-        card.setBackgroundResource(R.drawable.card_white_rounded);
-        card.setElevation(3 * dp);
-        int pad = (int) (16 * dp);
-        card.setPadding(pad, pad, pad, pad);
-        LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(-1, -2);
-        lp.bottomMargin = (int) (12 * dp);
-        card.setLayoutParams(lp);
-
-        LinearLayout topRow = new LinearLayout(this);
-        topRow.setOrientation(LinearLayout.HORIZONTAL);
-        topRow.setGravity(Gravity.CENTER_VERTICAL);
-
-        LinearLayout info = new LinearLayout(this);
-        info.setOrientation(LinearLayout.VERTICAL);
-        info.setLayoutParams(new LinearLayout.LayoutParams(0, -2, 1f));
-        info.setPadding(0, 0, (int) (10 * dp), 0);
-
-        TextView tvT = new TextView(this);
-        tvT.setText(title);
-        tvT.setTextColor(ThakerStore.isDarkMode(this) ? 0xFFECFAF2 : 0xFF0F291E);
-        tvT.setTextSize(17);
-        tvT.getPaint().setFakeBoldText(true);
-        info.addView(tvT);
-
-        TextView tvTop = new TextView(this);
-        tvTop.setText(topics);
-        tvTop.setTextColor(ThakerStore.isDarkMode(this) ? 0xFF9BC4B0 : 0xFF5A7267);
-        tvTop.setTextSize(12);
-        tvTop.setPadding(0, (int) (3 * dp), 0, 0);
-        info.addView(tvTop);
-        topRow.addView(info);
-
-        RingProgressView ring = new RingProgressView(this);
-        int ringSz = (int) (60 * dp);
-        ring.setLayoutParams(new FrameLayout.LayoutParams(ringSz, ringSz));
-        ring.configure(pct, 100, pct + "%", 0xFF059669, ThakerStore.isDarkMode(this) ? 0xFFECFAF2 : 0xFF0F291E);
-        topRow.addView(ring);
-        card.addView(topRow);
-
-        LinearLayout pills = new LinearLayout(this);
-        pills.setOrientation(LinearLayout.HORIZONTAL);
-        pills.setPadding(0, (int) (10 * dp), 0, (int) (12 * dp));
-        pills.addView(makeChip("📄 " + pagesPill, R.drawable.pill_mint, 0xFF065F46));
-        View sp = new View(this);
-        sp.setLayoutParams(new LinearLayout.LayoutParams((int) (8 * dp), 1));
-        pills.addView(sp);
-        pills.addView(makeChip("🧪 " + extraPill, R.drawable.pill_gold, 0xFF92400E));
-        card.addView(pills);
-
-        Button cta = new Button(this);
-        cta.setBackgroundResource(R.drawable.pill_emerald_btn);
-        cta.setText(ctaText);
-        cta.setTextColor(0xFFFFFFFF);
-        cta.setTextSize(14);
-        cta.getPaint().setFakeBoldText(true);
-        cta.setLayoutParams(new LinearLayout.LayoutParams(-1, (int) (46 * dp)));
-        cta.setOnClickListener(new View.OnClickListener() {
-            @Override public void onClick(View v) {
-                launchTarget(primaryType, primaryTarget, title);
-            }
-        });
-        card.addView(cta);
-
-        if (secondaryText != null && secondaryTarget != null) {
-            Button sec = new Button(this);
-            sec.setBackgroundResource(R.drawable.pill_emerald_outline);
-            sec.setText(secondaryText);
-            sec.setTextColor(0xFF059669);
-            sec.setTextSize(13);
-            sec.getPaint().setFakeBoldText(true);
-            LinearLayout.LayoutParams slp = new LinearLayout.LayoutParams(-1, (int) (40 * dp));
-            slp.topMargin = (int) (8 * dp);
-            sec.setLayoutParams(slp);
-            sec.setOnClickListener(new View.OnClickListener() {
-                @Override public void onClick(View v) {
-                    if (secondaryTarget.startsWith("pdf:")) {
-                        launchTarget("pdf", secondaryTarget.substring(4), title);
-                    } else {
-                        launchTarget("html", secondaryTarget, title);
-                    }
+            row.setOnClickListener(v -> {
+                if (info.isPdf()) {
+                    Intent pi = new Intent(this, BookViewerActivity.class);
+                    pi.putExtra("book_key", info.bookTarget.substring(4));
+                    pi.putExtra("unit_num", unitIdx);
+                    startActivity(pi);
+                } else {
+                    SubjectCatalog.openTarget(this, "html", info.bookTarget + "#unit=" + unitIdx, info.title);
                 }
             });
-            card.addView(sec);
+            ll.addView(row);
         }
-
-        partsContainer.addView(card);
-    }
-
-    private void launchTarget(String type, String target, String title) {
-        ThakerStore.saveReadingProgress(this, target, tvTitle.getText() + " - " + title, "متابعة الدراسة", type, target, 1, 15);
-        if ("pdf".equals(type)) {
-            Intent i = new Intent(this, BookViewerActivity.class);
-            i.putExtra("book_key", target);
-            startActivity(i);
-        } else {
-            Intent i = new Intent(this, LabActivity.class);
-            i.putExtra("html_asset", target);
-            startActivity(i);
-        }
-    }
-
-    private TextView makeChip(String text, int bg, int fg) {
-        TextView t = new TextView(this);
-        t.setText(text);
-        t.setBackgroundResource(bg);
-        t.setTextColor(fg);
-        t.setTextSize(11);
-        t.getPaint().setFakeBoldText(true);
-        t.setPadding((int) (10 * dp), (int) (4 * dp), (int) (10 * dp), (int) (4 * dp));
-        return t;
     }
 }
-""")
+''')
 
-    # 3. ProgressActivity.java (11-progress.png)
-    _w(f"{src}/ProgressActivity.java", r"""package com.thaker.app;
+    # =========================================================================
+    # 4. ProgressActivity.java (Weekly Streak Strip + Medals + Expanded Mastery)
+    # =========================================================================
+    _w(f"{pkg}/ProgressActivity.java", '''package com.thaker.app;
 
 import android.app.Activity;
 import android.content.Intent;
 import android.os.Bundle;
 import android.view.Gravity;
 import android.view.View;
-import android.widget.FrameLayout;
+import android.widget.Button;
+import android.widget.ImageView;
 import android.widget.LinearLayout;
+import android.widget.ProgressBar;
 import android.widget.TextView;
 import android.widget.Toast;
 
 public class ProgressActivity extends Activity {
-
-    private float dp;
-    private FrameLayout weeklyRingHost;
-    private LinearLayout masteryContainer, badgesContainer;
-    private TextView tvStudentSub, tvGoalMain, tvGoalHint, tvWrongCount;
-
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         ThemeUtil.apply(this);
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_progress);
-        dp = getResources().getDisplayMetrics().density;
+        FontUtil.applyArabicFont(this);
 
-        weeklyRingHost = findViewById(R.id.ring_weekly_host);
-        masteryContainer = findViewById(R.id.mastery_grid_container);
-        badgesContainer = findViewById(R.id.badges_row_container);
-        tvStudentSub = findViewById(R.id.tv_prog_student_sub);
-        tvGoalMain = findViewById(R.id.tv_weekly_goal_main);
-        tvGoalHint = findViewById(R.id.tv_weekly_goal_hint);
-        tvWrongCount = findViewById(R.id.tv_prog_wrong_count);
+        View btnBack = findViewById(R.id.btn_back_progress);
+        if (btnBack != null) btnBack.setOnClickListener(v -> finish());
 
-        findViewById(R.id.btn_prog_back).setOnClickListener(new View.OnClickListener() {
-            @Override public void onClick(View v) { finish(); }
-        });
-
-        findViewById(R.id.card_prog_review_wrong).setOnClickListener(new View.OnClickListener() {
-            @Override public void onClick(View v) {
-                if (ThakerStore.getWrongIds(ProgressActivity.this).isEmpty()) {
-                    Toast.makeText(ProgressActivity.this, "لا توجد أسئلة خاطئة حالياً! ابدأ اختباراً للتدرب.", Toast.LENGTH_SHORT).show();
-                    return;
-                }
-                Intent i = new Intent(ProgressActivity.this, QuizActivity.class);
-                i.putExtra("quiz_subject", "all_9th");
-                i.putExtra("review_wrong", true);
-                startActivity(i);
-            }
-        });
-
-        NavBarHelper.setup(this, "library", null);
+        refreshStats();
     }
 
     @Override
     protected void onResume() {
         super.onResume();
-        renderProgress();
+        refreshStats();
     }
 
-    private void renderProgress() {
-        tvStudentSub.setText(ThakerStore.getStudentName(this) + " · " + ThakerStore.getGradeLabel(this));
+    private void refreshStats() {
+        boolean isSec = "sec".equals(ThakerStore.getStage(this));
+        String[] stageKeys = isSec ? SubjectCatalog.allSecKeys() : SubjectCatalog.allPrepKeys();
+        int overall = ThakerStore.getOverallMastery(this, stageKeys);
 
-        int streak = ThakerStore.getStreakDays(this);
-        int goal = ThakerStore.getWeeklyGoal(this);
-        tvGoalMain.setText("ذاكرت " + streak + " أيام من " + goal);
-        tvGoalHint.setText(streak >= goal ? "أنجزت هدفك الأسبوعي بنجاح! 🏆" : "باقي " + (goal - streak) + " أيام لإتمام الهدف");
+        RingProgressView ring = findViewById(R.id.ring_overall);
+        TextView tvRing = findViewById(R.id.tv_ring_pct);
+        TextView tvQuizzes = findViewById(R.id.tv_stats_quizzes);
+        TextView tvAcc = findViewById(R.id.tv_stats_accuracy);
+        TextView tvStreak = findViewById(R.id.tv_stats_streak);
 
-        weeklyRingHost.removeAllViews();
-        RingProgressView ring = new RingProgressView(this);
-        int sz = (int) (74 * dp);
-        ring.setLayoutParams(new FrameLayout.LayoutParams(sz, sz));
-        ring.configure(streak, goal, streak + "/" + goal, 0xFF059669, ThakerStore.isDarkMode(this) ? 0xFFECFAF2 : 0xFF0F291E);
-        weeklyRingHost.addView(ring);
+        if (ring != null) ring.setProgress(overall);
+        if (tvRing != null) tvRing.setText(overall + "%");
+        if (tvQuizzes != null) tvQuizzes.setText("الاختبارات المنجزة: " + ThakerStore.getQuizzesCount(this));
+        if (tvAcc != null) tvAcc.setText("دقة الإجابات: " + ThakerStore.getOverallAccuracy(this) + "%");
+        if (tvStreak != null) tvStreak.setText("سلسلة النشاط: " + ThakerStore.getStreak(this) + " يوم");
 
-        int wrongCnt = ThakerStore.getWrongIds(this).size();
-        tvWrongCount.setText(wrongCnt + " أسئلة تحتاج مراجعة");
+        renderWeekStrip();
 
-        masteryContainer.removeAllViews();
-        String[][] units = ThakerStore.getStage(this) == 1 ? new String[][]{
-            {"phys_u1", "كمية التحرك", "physics"},
-            {"phys_u2", "التيار المتردد", "physics"},
-            {"bio_u1", "الجهاز العصبي", "biology"},
-            {"bio_u2", "الهرمونات والتكاثر", "biology"},
-            {"chem_u1", "العناصر الانتقالية", "chemistry"},
-            {"chem_u2", "الكيمياء العضوية", "chemistry"}
-        } : new String[][]{
-            {"u9", "9: التفاعلات والهالوجينات", "science"},
-            {"u10", "10: خواص المادة", "science"},
-            {"u11", "11: الضغط والموائع", "science"},
-            {"u13", "13: الطاقة الشمسية", "science"},
-            {"m_u5", "5: الدائرة والمماس", "math"},
-            {"m_u6", "6: حساب المثلثات", "math"}
-        };
-        int[] defaults = {3, 2, 1, 0, 2, 0};
-
-        for (int rowIdx = 0; rowIdx < units.length; rowIdx += 2) {
-            LinearLayout row = new LinearLayout(this);
-            row.setOrientation(LinearLayout.HORIZONTAL);
-            row.setPadding(0, 0, 0, (int) (8 * dp));
-            row.addView(makeMasteryTile(units[rowIdx][0], units[rowIdx][1], units[rowIdx][2], defaults[rowIdx]));
-            if (rowIdx + 1 < units.length) {
-                View sp = new View(this);
-                sp.setLayoutParams(new LinearLayout.LayoutParams((int) (8 * dp), 1));
-                row.addView(sp);
-                row.addView(makeMasteryTile(units[rowIdx + 1][0], units[rowIdx + 1][1], units[rowIdx + 1][2], defaults[rowIdx + 1]));
-            }
-            masteryContainer.addView(row);
+        Button btnMist = findViewById(R.id.btn_review_mistakes);
+        if (btnMist != null) {
+            int mCnt = ThakerStore.getMistakes(this).length();
+            btnMist.setText(mCnt == 0 ? "بنك الأخطاء فارغ — أحسنت!" : "مراجعة بنك الأخطاء (" + mCnt + " سؤال)");
+            btnMist.setOnClickListener(v -> {
+                if (ThakerStore.getMistakes(this).length() == 0) {
+                    Toast.makeText(this, "لا توجد أخطاء مسجلة لمراجعتها!", Toast.LENGTH_SHORT).show();
+                } else {
+                    Intent i = new Intent(this, QuizActivity.class);
+                    i.putExtra("mode", "mistakes");
+                    startActivity(i);
+                }
+            });
         }
 
-        badgesContainer.removeAllViews();
-        boolean lab = ThakerStore.hasBadge(this, "lab");
-        boolean hunt = ThakerStore.hasBadge(this, "mistake_hunter");
-        boolean per = streak >= 3;
-        badgesContainer.addView(makeBadgeCard("🧪", "مختبري", lab ? "مفتوحة" : "جرّب معمل 3D", lab));
-        View s1 = new View(this); s1.setLayoutParams(new LinearLayout.LayoutParams((int) (8 * dp), 1));
-        badgesContainer.addView(s1);
-        badgesContainer.addView(makeBadgeCard("🎯", "صائد الأخطاء", hunt ? "مفتوحة" : "صحّح خطأً", hunt));
-        View s2 = new View(this); s2.setLayoutParams(new LinearLayout.LayoutParams((int) (8 * dp), 1));
-        badgesContainer.addView(s2);
-        badgesContainer.addView(makeBadgeCard("🔥", "المثابر", per ? "مفتوحة" : "سلسلة 3 أيام", per));
-    }
+        LinearLayout llMastery = findViewById(R.id.ll_mastery_list);
+        if (llMastery != null) {
+            llMastery.removeAllViews();
+            float d = getResources().getDisplayMetrics().density;
+            for (final SubjectCatalog.Info info : SubjectCatalog.byStage(isSec ? "sec" : "prep")) {
+                int m = ThakerStore.getMastery(this, info.key);
+                LinearLayout row = new LinearLayout(this);
+                row.setOrientation(LinearLayout.HORIZONTAL);
+                row.setGravity(Gravity.CENTER_VERTICAL);
+                row.setBackgroundResource(R.drawable.card_surface);
+                row.setPadding((int)(12*d), (int)(11*d), (int)(12*d), (int)(11*d));
+                LinearLayout.LayoutParams rlp = new LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT);
+                rlp.bottomMargin = (int)(9 * d);
+                row.setLayoutParams(rlp);
 
-    private LinearLayout makeMasteryTile(String unitId, String title, final String subjKey, int defLvl) {
-        int lvl = ThakerStore.getUnitMastery(this, unitId, defLvl);
-        String label;
-        int bg, fg;
-        if (lvl >= 3) { label = "متقن"; bg = R.drawable.pill_mint; fg = 0xFF065F46; }
-        else if (lvl == 2) { label = "متوسط"; bg = R.drawable.pill_gold; fg = 0xFF92400E; }
-        else if (lvl == 1) { label = "ضعيف"; bg = R.drawable.pill_rose; fg = 0xFF991B1B; }
-        else { label = "لم يبدأ"; bg = R.drawable.pill_gray; fg = 0xFF475569; }
+                ImageView iv = new ImageView(this);
+                iv.setImageResource(info.iconRes);
+                iv.setLayoutParams(new LinearLayout.LayoutParams((int)(38*d), (int)(38*d)));
+                row.addView(iv);
 
-        LinearLayout tile = new LinearLayout(this);
-        tile.setOrientation(LinearLayout.VERTICAL);
-        tile.setBackgroundResource(R.drawable.card_white_rounded);
-        tile.setElevation(2 * dp);
-        int p = (int) (12 * dp);
-        tile.setPadding(p, p, p, p);
-        tile.setLayoutParams(new LinearLayout.LayoutParams(0, -2, 1f));
+                LinearLayout mid = new LinearLayout(this);
+                mid.setOrientation(LinearLayout.VERTICAL);
+                LinearLayout.LayoutParams mlp = new LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f);
+                mlp.setMarginStart((int)(10*d));
+                mid.setLayoutParams(mlp);
 
-        TextView tvBadge = new TextView(this);
-        tvBadge.setText(label);
-        tvBadge.setBackgroundResource(bg);
-        tvBadge.setTextColor(fg);
-        tvBadge.setTextSize(10);
-        tvBadge.getPaint().setFakeBoldText(true);
-        tvBadge.setPadding((int) (8 * dp), (int) (2 * dp), (int) (8 * dp), (int) (2 * dp));
-        tvBadge.setLayoutParams(new LinearLayout.LayoutParams(-2, -2));
-        tile.addView(tvBadge);
+                LinearLayout top = new LinearLayout(this);
+                top.setOrientation(LinearLayout.HORIZONTAL);
+                TextView tName = new TextView(this);
+                tName.setText(info.title);
+                tName.setTextSize(14);
+                tName.setTypeface(FontUtil.getKufiBold(this));
+                tName.setTextColor(ThemeUtil.resolveColor(this, R.attr.thakerTextPrimary, 0xFF0F172A));
+                tName.setLayoutParams(new LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f));
+                top.addView(tName);
 
-        TextView tvTitle = new TextView(this);
-        tvTitle.setText("الوحدة " + title);
-        tvTitle.setTextColor(ThakerStore.isDarkMode(this) ? 0xFFECFAF2 : 0xFF0F291E);
-        tvTitle.setTextSize(13);
-        tvTitle.getPaint().setFakeBoldText(true);
-        tvTitle.setPadding(0, (int) (6 * dp), 0, 0);
-        tile.addView(tvTitle);
+                TextView tPct = new TextView(this);
+                tPct.setText(m + "%");
+                tPct.setTextSize(13);
+                tPct.setTypeface(FontUtil.getKufiBold(this));
+                tPct.setTextColor(ThemeUtil.resolveColor(this, R.attr.thakerPrimary, 0xFF059669));
+                top.addView(tPct);
+                mid.addView(top);
 
-        tile.setOnClickListener(new View.OnClickListener() {
-            @Override public void onClick(View v) {
-                Intent i = new Intent(ProgressActivity.this, SummaryActivity.class);
-                i.putExtra("summary_subject", subjKey);
-                startActivity(i);
+                ProgressBar pb = new ProgressBar(this, null, android.R.attr.progressBarStyleHorizontal);
+                pb.setMax(100);
+                pb.setProgress(m);
+                pb.setProgressDrawable(getResources().getDrawable(R.drawable.progress_mini_emerald, getTheme()));
+                LinearLayout.LayoutParams plp = new LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, (int)(6*d));
+                plp.topMargin = (int)(6*d);
+                pb.setLayoutParams(plp);
+                mid.addView(pb);
+                row.addView(mid);
+
+                row.setOnClickListener(v -> {
+                    Intent i = new Intent(this, SubjectActivity.class);
+                    i.putExtra("subject_key", info.key);
+                    startActivity(i);
+                });
+                llMastery.addView(row);
             }
-        });
-        return tile;
+        }
     }
 
-    private LinearLayout makeBadgeCard(String icon, String title, String status, boolean unlocked) {
-        LinearLayout c = new LinearLayout(this);
-        c.setOrientation(LinearLayout.VERTICAL);
-        c.setGravity(Gravity.CENTER);
-        c.setBackgroundResource(unlocked ? R.drawable.card_mint_tint : R.drawable.card_white_rounded);
-        c.setElevation(2 * dp);
-        int p = (int) (10 * dp);
-        c.setPadding(p, p, p, p);
-        c.setLayoutParams(new LinearLayout.LayoutParams(0, -2, 1f));
-        c.setAlpha(unlocked ? 1f : 0.65f);
+    private void renderWeekStrip() {
+        LinearLayout ll = findViewById(R.id.ll_week_days);
+        if (ll == null) return;
+        ll.removeAllViews();
+        boolean[] active = ThakerStore.getWeekActivityMask(this);
+        String[] labels = { "-6", "-5", "-4", "-3", "-2", "أمس", "اليوم" };
+        float d = getResources().getDisplayMetrics().density;
+        for (int i = 0; i < 7; i++) {
+            LinearLayout col = new LinearLayout(this);
+            col.setOrientation(LinearLayout.VERTICAL);
+            col.setGravity(Gravity.CENTER);
+            col.setLayoutParams(new LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f));
 
-        TextView ico = new TextView(this); ico.setText(icon); ico.setTextSize(22); c.addView(ico);
-        TextView ttl = new TextView(this); ttl.setText(title); ttl.setTextSize(12);
-        ttl.getPaint().setFakeBoldText(true);
-        ttl.setTextColor(ThakerStore.isDarkMode(this) ? 0xFFECFAF2 : 0xFF0F291E);
-        ttl.setPadding(0, (int) (4 * dp), 0, 0);
-        c.addView(ttl);
-        TextView st = new TextView(this); st.setText(status); st.setTextSize(10);
-        st.setTextColor(unlocked ? 0xFF059669 : 0xFF64748B);
-        c.addView(st);
-        return c;
+            ImageView badge = new ImageView(this);
+            badge.setImageResource(R.drawable.ic_check);
+            badge.setPadding((int)(7*d), (int)(7*d), (int)(7*d), (int)(7*d));
+            badge.setBackgroundResource(active[i] ? R.drawable.bg_segment_active : R.drawable.pill_gray);
+            badge.setColorFilter(active[i] ? 0xFFFFFFFF : ThemeUtil.resolveColor(this, R.attr.thakerTextMuted, 0xFF94A3B8));
+            badge.setAlpha(active[i] ? 1f : 0.4f);
+            badge.setLayoutParams(new LinearLayout.LayoutParams((int)(32*d), (int)(32*d)));
+            col.addView(badge);
+
+            TextView lbl = new TextView(this);
+            lbl.setText(labels[i]);
+            lbl.setTextSize(10);
+            lbl.setTypeface(FontUtil.getSansMedium(this));
+            lbl.setTextColor(ThemeUtil.resolveColor(this, active[i] ? R.attr.thakerPrimary : R.attr.thakerTextMuted, 0xFF64748B));
+            LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(LinearLayout.LayoutParams.WRAP_CONTENT, LinearLayout.LayoutParams.WRAP_CONTENT);
+            lp.topMargin = (int)(4*d);
+            lbl.setLayoutParams(lp);
+            col.addView(lbl);
+            ll.addView(col);
+        }
     }
 }
-""")
+''')
 
-    # 4. SummaryActivity.java (09-summary.png)
-    _w(f"{src}/SummaryActivity.java", r"""package com.thaker.app;
+    # =========================================================================
+    # 5. SummaryActivity.java (Rounded Emerald Accent Pill + Cover + Open Book)
+    # =========================================================================
+    _w(f"{pkg}/SummaryActivity.java", '''package com.thaker.app;
 
 import android.app.Activity;
-import android.content.Intent;
-import android.graphics.Color;
+import android.graphics.drawable.GradientDrawable;
 import android.os.Bundle;
 import android.view.Gravity;
 import android.view.View;
+import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.TextView;
-import android.widget.Toast;
-import java.util.ArrayList;
-import java.util.List;
 
 public class SummaryActivity extends Activity {
-
-    private String subject = "science";
-    private int selectedFilter = 0;
-    private LinearLayout cardsContainer, pillsContainer;
-    private TextView tvTitle, btnBookmark;
-    private float dp;
-
-    private static class SummaryGroup {
-        String unitChip, unitTitle, defTitle, defBody, defPage;
-        String ruleTitle, ruleFormula, ruleBody, rulePage;
-        String factorTitle, factorBody, factorPage;
-        String errTitle, errBody;
-        SummaryGroup(String unitChip, String unitTitle,
-                     String defTitle, String defBody, String defPage,
-                     String ruleTitle, String ruleFormula, String ruleBody, String rulePage,
-                     String factorTitle, String factorBody, String factorPage,
-                     String errTitle, String errBody) {
-            this.unitChip = unitChip; this.unitTitle = unitTitle;
-            this.defTitle = defTitle; this.defBody = defBody; this.defPage = defPage;
-            this.ruleTitle = ruleTitle; this.ruleFormula = ruleFormula; this.ruleBody = ruleBody; this.rulePage = rulePage;
-            this.factorTitle = factorTitle; this.factorBody = factorBody; this.factorPage = factorPage;
-            this.errTitle = errTitle; this.errBody = errBody;
-        }
-    }
-
-    private final List<SummaryGroup> groups = new ArrayList<SummaryGroup>();
-
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         ThemeUtil.apply(this);
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_summary);
-        dp = getResources().getDisplayMetrics().density;
+        FontUtil.applyArabicFont(this);
 
-        String sub = getIntent().getStringExtra("summary_subject");
-        if (sub != null && !sub.isEmpty()) subject = sub;
+        String key = getIntent().getStringExtra("subject_key");
+        final SubjectCatalog.Info info = SubjectCatalog.find(key);
 
-        tvTitle = findViewById(R.id.tv_summary_title);
-        btnBookmark = findViewById(R.id.btn_summary_bookmark);
-        pillsContainer = findViewById(R.id.summary_unit_pills);
-        cardsContainer = findViewById(R.id.summary_cards_container);
+        View btnBack = findViewById(R.id.btn_back_summary);
+        if (btnBack != null) btnBack.setOnClickListener(v -> finish());
 
-        findViewById(R.id.btn_summary_back).setOnClickListener(new View.OnClickListener() {
-            @Override public void onClick(View v) { finish(); }
-        });
+        TextView tvTitle = findViewById(R.id.tv_summary_title);
+        ImageView ivCover = findViewById(R.id.iv_summary_cover);
+        View btnBook = findViewById(R.id.btn_summary_open_book);
+        if (tvTitle != null) tvTitle.setText("ملخصات " + info.title);
+        if (ivCover != null) ivCover.setImageResource(info.coverRes);
+        if (btnBook != null) btnBook.setOnClickListener(v -> SubjectCatalog.openTarget(this, info.isPdf() ? "pdf" : "html", info.bookTarget, info.title));
 
-        btnBookmark.setOnClickListener(new View.OnClickListener() {
-            @Override public void onClick(View v) {
-                String entry = "ملخص: " + tvTitle.getText() + "|summary|" + subject + "|1";
-                boolean added = ThakerStore.toggleBookmark(SummaryActivity.this, entry);
-                Toast.makeText(SummaryActivity.this, added ? "تم الحفظ في المفضلة ⭐" : "تمت الإزالة من المفضلة", Toast.LENGTH_SHORT).show();
-                updateBookmarkLabel();
+        LinearLayout ll = findViewById(R.id.ll_summary_cards);
+        if (ll != null) {
+            String[][] cards = SubjectCatalog.getSummaryCards(info.key);
+            float d = getResources().getDisplayMetrics().density;
+            int[] barColors = { 0xFF059669, 0xFF0284C7, 0xFFD97706, 0xFF7C3AED };
+            for (int i = 0; i < cards.length; i++) {
+                LinearLayout card = new LinearLayout(this);
+                card.setOrientation(LinearLayout.HORIZONTAL);
+                card.setBackgroundResource(R.drawable.card_surface);
+                card.setPadding((int)(14*d), (int)(14*d), (int)(14*d), (int)(14*d));
+                card.setElevation(2 * d);
+                LinearLayout.LayoutParams clp = new LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT);
+                clp.bottomMargin = (int)(12 * d);
+                card.setLayoutParams(clp);
+
+                // Smooth rounded vertical accent bar inside card padding (no clipping edge artifacts)
+                View bar = new View(this);
+                GradientDrawable gd = new GradientDrawable();
+                gd.setColor(barColors[i % barColors.length]);
+                gd.setCornerRadius(6 * d);
+                bar.setBackground(gd);
+                bar.setLayoutParams(new LinearLayout.LayoutParams((int)(5 * d), LinearLayout.LayoutParams.MATCH_PARENT));
+                card.addView(bar);
+
+                LinearLayout body = new LinearLayout(this);
+                body.setOrientation(LinearLayout.VERTICAL);
+                LinearLayout.LayoutParams blp = new LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f);
+                blp.setMarginStart((int)(12 * d));
+                body.setLayoutParams(blp);
+
+                TextView t1 = new TextView(this);
+                t1.setText(cards[i][0]);
+                t1.setTextSize(16);
+                t1.setTypeface(FontUtil.getKufiBold(this));
+                t1.setTextColor(ThemeUtil.resolveColor(this, R.attr.thakerPrimary, 0xFF059669));
+                body.addView(t1);
+
+                TextView t2 = new TextView(this);
+                t2.setText(cards[i][1]);
+                t2.setTextSize(14);
+                t2.setLineSpacing(5 * d, 1f);
+                t2.setTypeface(FontUtil.getSansMedium(this));
+                t2.setTextColor(ThemeUtil.resolveColor(this, R.attr.thakerTextPrimary, 0xFF0F172A));
+                LinearLayout.LayoutParams t2lp = new LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT);
+                t2lp.topMargin = (int)(6 * d);
+                t2.setLayoutParams(t2lp);
+                body.addView(t2);
+
+                card.addView(body);
+                ll.addView(card);
             }
-        });
-
-        findViewById(R.id.btn_summary_quiz).setOnClickListener(new View.OnClickListener() {
-            @Override public void onClick(View v) {
-                Intent i = new Intent(SummaryActivity.this, QuizActivity.class);
-                i.putExtra("quiz_subject", mapSummaryToQuiz(subject));
-                startActivity(i);
-            }
-        });
-
-        loadSummaryGroups();
-        renderFilterPills();
-        renderSelectedGroup();
-        updateBookmarkLabel();
-    }
-
-    private void updateBookmarkLabel() {
-        String entry = "ملخص: " + tvTitle.getText() + "|summary|" + subject + "|1";
-        boolean saved = ThakerStore.getBookmarks(this).contains(entry);
-        btnBookmark.setText(saved ? "★ محفوظ" : "⭐ احفظ");
-    }
-
-    private String mapSummaryToQuiz(String s) {
-        if ("math".equals(s) || "math_p1".equals(s)) return "math_p1";
-        if ("math_p2".equals(s)) return "math_p2";
-        if ("math12".equals(s)) return "math_12";
-        if ("arabic_lit".equals(s)) return "arabic_lit";
-        if ("arabic_reading".equals(s)) return "arabic_reading";
-        if ("arabic_grammar".equals(s)) return "arabic_grammar";
-        if ("quran".equals(s)) return "quran";
-        if ("physics".equals(s)) return "phys_12";
-        if ("biology".equals(s)) return "bio_12";
-        if ("chemistry".equals(s)) return "chem_12";
-        return "sci_p2";
-    }
-
-    private void loadSummaryGroups() {
-        groups.clear();
-        if ("math".equals(subject) || "math_p1".equals(subject) || "math_p2".equals(subject)) {
-            tvTitle.setText("الرياضيات · المبرهنات والقوانين");
-            groups.add(new SummaryGroup(
-                "الجبر والتحليل", "الوحدة 4: تحليل المقادير الجبرية",
-                "💡 طرق التحليل الأساسية", "• العامل المشترك الأعلى: إخراج أكبر عامل يقبل جميع الحدود القسمة عليه.\n• الفرق بين مربعين والفرق بين مكعبين.", "ص 61",
-                "📐 القاعدة والصيغ الجبرية", "س² − ص² = (س − ص)(س + ص)\nس³ + ص³ = (س + ص)(س² − س ص + ص²)", "تُستخدم هذه الصيغ في تبسيط الكسور الجبرية وحل المعادلات.", "ص 66",
-                "🧪 شروط المقدار الثلاثي المربع الكامل", "• الحد الأول والثالث مربعان موجبان.\n• الحد الأوسط = ± 2 × √الأول × √الثالث.", "ص 72",
-                "⚠️ خطأ شائع", "اعتقاد أن مجموع المربعين (س² + ص²) يُحلّل إلى (س + ص)² — والصحيح أنه لا يُحلّل في R."
-            ));
-            groups.add(new SummaryGroup(
-                "الدائرة", "الوحدة 5: الهندسة المستوية (الدائرة)",
-                "💡 الزاوية المركزية والمحيطية", "• الزاوية المركزية رأسها مركز الدائرة، والمحيطية رأسها على محيط الدائرة.", "ص 18",
-                "📐 القاعدة والمبرهنة", "الزاوية المحيطية = ½ الزاوية المركزية المشتركة في نفس القوس\nالرباعي الدائري: أ + جـ = 180°", "العمود النازل من المركز على أي وتر ينصّف ذلك الوتر.", "ص 24",
-                "🧪 شروط الشكل الرباعي الدائري", "• إذا تكاملت زاويتان متقابلتان، أو تساوت زاوية خارجة مع المقابلة للمجاورة لها.", "ص 36",
-                "⚠️ خطأ شائع", "الخلط بين قياس الزاوية المحيطية المقابلة لنصف دائرة — قياسها دائماً 90° (قائمة)."
-            ));
-            groups.add(new SummaryGroup(
-                "حساب المثلثات", "الوحدة 6: النسب المثلثية",
-                "💡 النسب في المثلث القائم", "• الجيب (جا) = المقابل / الوتر\n• جيب التمام (جتا) = المجاور / الوتر\n• الظل (ظا) = المقابل / المجاور", "ص 48",
-                "📐 المتطابقة الأساسية", "جا² هـ + جتا² هـ = 1   |   ظا هـ = جا هـ / جتا هـ", "جا 30° = ½  |  جا 60° = √3/2  |  ظا 45° = 1", "ص 54",
-                "🧪 علاقة الزاويتين المتتامتين", "• جا(90° − هـ) = جتا هـ ، مثل: جا 30° = جتا 60° = ½.", "ص 60",
-                "⚠️ خطأ شائع", "التبديل بين المقابل والمجاور عند تغيير الزاوية الحادة داخل المثلث القائم."
-            ));
-        } else if ("math12".equals(subject)) {
-            tvTitle.setText("الرياضيات 3D · الثالث الثانوي");
-            groups.add(new SummaryGroup(
-                "الأعداد المركبة", "الوحدتان 1 و2: الأعداد المركبة ودي موافر والتوسعة ذات الحدين",
-                "💡 الشكل القطبي والقيمة المطلقة", "• z = a + bi = r(cosθ + i sinθ)\n• |z| = √(a²+b²) و arg(z) = θ.", "ص 7",
-                "📐 دي موافر والتوسعة", "zⁿ = rⁿ(cos nθ + i sin nθ)\n(a + bi)ⁿ = Σ C(n,k) aⁿ⁻ᵏ (bi)ᵏ", "تحوّل دي موافر القوى إلى ضرب في الزاوية، والتوسعة توزّع الحدود حسب معاملات ذات الحدين.", "ص 45",
-                "🧪 جمع الأعداد المركبة", "• تُجمع الأجزاء الحقيقية معاً والتخيلية معاً: (a+bi)+(c+di)=(a+c)+(b+d)i.", "ص 13",
-                "⚠️ خطأ شائع", "اعتبار i² = +1 — الصحيح i² = −1، ولذلك (3+4i)(3−4i)=25 لا −7."
-            ));
-            groups.add(new SummaryGroup(
-                "القطوع والهندسة الفضائية", "الوحدتان 3 و4: القطوع المخروطية والهندسة في فضاء ثلاثي الأبعاد",
-                "💡 معادلات القطوع", "• y² = 4px: بؤرتها (p,0) ودليلها x = −p.\n• x² = 4py: بؤرتها (0,p) ودليلها y = −p.", "ص 104",
-                "📐 القطع الناقص والزائد", "x²/a² + y²/b² = 1  |  x²/a² − y²/b² = 1\ne = c/a، وفي الزائد c² = a² + b².", "الفارق الجوهري: في الناقص e < 1 وفي الزائد e > 1.", "ص 113",
-                "🧪 قطر صندوق وعلاقة مستقيم بمستوى", "• قطر متوازي المستطيلات = √(ط² + ع² + ار²).", "ص 133",
-                "⚠️ خطأ شائع", "تطبيق علاقة e < 1 على القطع الزائد — الصحيح أن e > 1."
-            ));
-            groups.add(new SummaryGroup(
-                "الاحتمالات والتحليل", "الوحدات 5–7: الاحتمالات، المشتقات، التكامل",
-                "💡 قواعد الاحتمال", "• P(A∪B) = P(A) + P(B) − P(A∩B)\n• P(A|B) = P(A∩B) / P(B)، بشرط P(B) ≠ 0.", "ص 74",
-                "📐 المشتقة والتكامل", "f′(x) = limₕ→₀ [f(x+h)−f(x)]/h\n(xⁿ)′ = nxⁿ⁻¹  |  ∫xⁿdx = xⁿ⁺¹/(n+1) + C", "قاعدة التكامل تستثنى n = −1؛ ونتيجة التكامل المحدد F(b) − F(a).", "ص 154",
-                "🧪 حجم مجسم الدوران", "• V = π∫ₐᵇ [f(x)]² dx عند الدوران حول محور x.", "ص 210",
-                "⚠️ خطأ شائع", "نسيان ثابت التكامل C في التكامل غير المحدد، أو استخدام F(a)−F(b) بدل F(b)−F(a)."
-            ));
-        } else if ("arabic_lit".equals(subject)) {
-            tvTitle.setText("الأدب والنصوص · الثالث الثانوي");
-            groups.add(new SummaryGroup(
-                "الأدب والنصوص", "القسم الأول: من ص 9 إلى ص 171",
-                "الموضوعات الأدبية", "• الأدب في العصرين المملوكي والعثماني يبدأ ص 9.\n• النهضة الأدبية في العصر الحديث تبدأ ص 23.\n• المدرسة الرومنسية تبدأ ص 82، والواقعية تبدأ ص 121.", "ص 9",
-                "الشعر والنثر", "• شعر: في رثاء بغداد، فراق وشوق، ثمن الحرية، أمتي.\n• نثر: وصف السفينة، الإسراء والمعراج، الرجولة، مسمار جحا.", "ص 14",
-                "بطاقات النصوص", "اربط كل عنوان بصاحبه ونوعه وصفحة بدايته من الفهرس الرسمي.",
-                "خطأ شائع", "خلط عنوان النص بنوعه؛ راجع الفهرس قبل تحديد الشعر أو النثر."
-            ));
-            groups.add(new SummaryGroup(
-                "النقد الأدبي", "القسم الثاني: من ص 173 إلى ص 217",
-                "مفاهيم النقد", "• النقد الأدبي يبدأ ص 173.\n• الأسلوب يبدأ ص 180، والشكل والمضمون يبدأ ص 184.", "ص 173",
-                "التطبيقات النقدية", "• التجربة الشعرية ص 189.\n• القصة ص 198، والنص المسرحي ص 200، والمقالة ص 202.", "ص 189",
-                "طريقة التطبيق", "طبّق المفهوم النقدي على نص من الكتاب، واربط الحكم بالشاهد النصي.",
-                "خطأ شائع", "اعتبار القصة والنص المسرحي والمقالة نوعاً واحداً؛ لكل منها خصائصه الخاصة."
-            ));
-        } else if ("arabic_reading".equals(subject)) {
-            tvTitle.setText("القراءة · الثالث الثانوي");
-            groups.add(new SummaryGroup(
-                "النصوص المقررة", "القسم الوحيد: من ص 7 إلى ص 113 (15 نصاً)",
-                "خريطة النصوص", "• من آيات الله في الخلق ص 7، النور الذي اتبعوه ص 11، صنعاء في ذاكرة أديب ص 19.\n• لماذا أهوى القراءة ص 29، الإنترنت وثورة المعلومات ص 35، استشراف المستقبل ص 42.", "ص 7",
-                "قراءة تحليلية", "• ابدأ بتحديد نوع النص وفكرته العامة، ثم انتقل إلى الألفاظ والصور والروابط.\n• استعن بالصورة الأصلية والنقاط التفاعلية لفتح شرح النص.", "ص 9",
-                "أنواع النصوص", "• قرآن كريم، مقالة، سيرة ذاتية، مقالة علمية، مقالة أدبية، وشعر.\n• لكل نوع خصائصه في الأسلوب والبناء.",
-                "خطأ شائع", "الاكتفاء بفهم الفكرة العامة دون تتبع الألفاظ والعلاقات التي تحملها."
-            ));
-        } else if ("arabic_grammar".equals(subject)) {
-            tvTitle.setText("النحو والصرف · الثالث الثانوي");
-            groups.add(new SummaryGroup(
-                "المفاعيل والمستثنى", "القسم الأول: من ص 7 إلى ص 58",
-                "المفاعيل", "• المفعول المطلق مصدر منصوب بعد فعله للتوكيد أو بيان النوع أو العدد.\n• المفعول لأجله مصدر قلبي منصوب يبين سبب الفعل، والمفعول فيه ظرف زمان أو مكان.", "ص 7",
-                "المستثنى", "• المستثنى بـ (إلا) قد يكون واجب النصب أو جائزاً حسب نوع الاستثناء.\n• (غير وسوى) يأخذان حكم المستثنى بإلا في الإعراب.", "ص 45",
-                "تطبيقات", "• اضبط المصدر المنصوب وحدد نوعه: مطلق، لأجله، فيه، أو معه.",
-                "خطأ شائع", "الخلط بين المفعول المطلق والمفعول لأجله بسبب اشتراكهما في كون كل منهما مصدراً منصوباً."
-            ));
-            groups.add(new SummaryGroup(
-                "الحال والتمييز والعدد", "القسم الثاني: من ص 59 إلى ص 106",
-                "الحال والتمييز", "• الحال اسم نكرة منصوب يبين هيئة صاحبه عند وقوع الفعل.\n• التمييز اسم نكرة منصوب يزيل إبهام ما قبله.", "ص 59",
-                "العدد", "• يميز العدد 3–10 جمع مجرور، و11–99 مفرد منصوب.\n• يطابق العدد المعدود في 1 و2 ويخالفه في 3–10.", "ص 82",
-                "تطبيقات", "• حدد صاحب الحال، وميّز بين الحال والتمييز من خلال نوع الإبهام.",
-                "خطأ شائع", "جر تمييز الأعداد 11–99 بدلاً من نصبه مفرداً."
-            ));
-            groups.add(new SummaryGroup(
-                "الأساليب والتوابع", "القسم الثالث: من ص 107 إلى ص 169",
-                "الأساليب", "• النداء والندبة والاستغاثة والاختصاص، ولكل أسلوب أداته وحكم المنادى أو المخصوص.", "ص 107",
-                "التوابع", "• النعت يتبع منعوته، وعطف النسق يربط بين المعطوف والمعطوف عليه، والبدل يحل محل متبوعه، والتوكيد يزيل الشك.", "ص 126",
-                "النسب", "• يُنسب إلى الاسم بإضافة ياء مشددة مع ما يطرأ من تغيير أو حذف.",
-                "خطأ شائع", "إعراب النعت بدلاً من المتبوع، أو الخلط بين البدل وعطف النسق."
-            ));
-            groups.add(new SummaryGroup(
-                "الجمل والإعراب والمعجم", "القسم الرابع: من ص 170 إلى ص 209",
-                "أدوات الاستفهام", "• لكل أداة استفهام موقعها الإعرابي بحسب ما بعدها: مبتدأ، مفعول، خبر، أو غير ذلك.", "ص 170",
-                "الجمل", "• الجمل التي لها محل من الإعراب تقع موقع المفرد، والتي لا محل لها لا تقع موقع المفرد.", "ص 180",
-                "المعجمات", "• الكشف في المعجم يكون بالنظر إلى أصل الكلمة وجذرها بعد تجريد الزوائد.",
-                "خطأ شائع", "الحكم على الجملة بأنها لا محل لها لمجرد كونها واقعة بعد فعل، دون التحقق من موقعها الإعرابي."
-            ));
-        } else if ("quran".equals(subject)) {
-            tvTitle.setText("القرآن الكريم وعلومه · الثالث الثانوي");
-            groups.add(new SummaryGroup(
-                "سورة النور (القسم الأول)", "ص 8–86: أحكام الأسرة والمجتمع وآداب الاستئذان",
-                "💡 محاور السورة", "• حماية الأعراض وحد القذف واللعان وحادثة الإفك.\n• آداب الاستئذان والبيوت وغض البصر والحجاب والزواج.", "ص 8",
-                "📖 آيات ومفاهيم أساسية", "من ص 8 إلى ص 86: 13 درس تفسير (الآيات 24:1–64) مع المعاني والتلاوة أوفلاين بصوت الحصري المعلم.", "افتح أي درس داخل كتاب القرآن التفاعلي للاستماع للتلاوة ومشاهدة التحليل التجويدي.", "ص 24",
-                "🎧 التلاوة والقصص المرئية", "• قصة حادثة الإفك عبر 6 محطات موثقة بالصوت والصورة، وتطبيق آداب الاستئذان.", "ص 22",
-                "⚠️ تنبيه علمي", "التحقق من الأخبار بالبينة قبل نشرها هو أساس الوقاية من الشائعات كما قررت آيات الإفك."
-            ));
-            groups.add(new SummaryGroup(
-                "علوم القرآن الكريم (القسم الثاني)", "ص 88–103: جمع القرآن، الإعجاز، ومخارج الحروف",
-                "💡 محاور علوم القرآن", "• جمع القرآن الكريم في عهد النبي ﷺ وأبي بكر وعثمان رضي الله عنهم.\n• وجوه إعجاز القرآن الكريم والضوابط الأربعة للتفسير العلمي الصحيح.", "ص 88",
-                "📐 المخارج الرئيسية الخمسة", "الجوف · الحلق · اللسان · الشفتان · الخيشوم", "تمتد عليها سبعة عشر مخرجاً خاصاً عند ابن الجزري وجمهور القراء.", "ص 100",
-                "🧪 الضبط المنهجي للإعجاز", "• التمييز بين الحقيقة العلمية القطعية والنظرية الظنية قبل ربطها بالآية الكريمة.", "ص 94",
-                "⚠️ خطأ شائع", "الاكتفاء بالملاحظات الإملائية في كتب التفسير دون التمييز بين الرسم العثماني والرسم الإملائي."
-            ));
-            groups.add(new SummaryGroup(
-                "التلاوة والتجويد (القسم الثالث)", "ص 105–192: الأعراف، الأنفال، التوبة، يونس، هود",
-                "💡 السور المقررة للتلاوة", "• 18 حصة تلاوة بالرسم العثماني الموثق من مصحف المدينة.\n• إبراز أحكام التجويد الملونة وعلامات الوقف في القارئ الذكي.", "ص 105",
-                "🗣️ قواعد الوصل والابتداء", "لا بِسْمِ اللَّهِ في مفتتح سورة التوبة (ص 139)، مع تطبيق التفخيم والترقيق والمدود والغنة.", "تشمل الحصص تطبيقات: قلقلة، إدغام، إخفاء، مد لازم، ومواضع الإمالة في سورة هود.", "ص 175",
-                "🧪 مراجعة الحصص والتقاويم", "• جميع التقاويم الرسمية الـ16 مدمجة بإجاباتها النموذجية واختبار الحفظ التفاعلي.", "ص 188",
-                "⚠️ خطأ شائع", "قراءة البسملة عند البدء بسورة التوبة، أو إهمال علامات الوقف المانعة."
-            ));
-        } else if ("physics".equals(subject)) {
-            tvTitle.setText("الفيزياء 3D · الثالث الثانوي");
-            groups.add(new SummaryGroup(
-                "كمية التحرك والمقذوفات", "الوحدة 1: التصادم والمقذوفات والصواريخ",
-                "💡 كمية التحرك الخطي والزاوي", "• كمية التحرك الخطي (كم): حاصل ضرب الكتلة في السرعة وهو كمية متجهة.\n• يبلغ المقذوف أقصى مدى أفقي عند زاوية 45°.", "ص 10",
-                "📐 القوانين الحاكمة", "كم = ك × ع   |   v_esc = √(2GM / R)", "كمية التحرك محفوظة في التصادم المرن وغير المرن بغياب القوى الخارجية.", "ص 18",
-                "🧪 عوامل المدى الأفقي للمقذوف", "• يبلغ المقذوف أقصى مدى أفقي عند زاوية إطلاق 45°.", "ص 24",
-                "⚠️ خطأ شائع", "إهمال الإشارة السالبة عند عكس اتجاه السرعة بعد التصادم."
-            ));
-            groups.add(new SummaryGroup(
-                "التيار المتردد", "الوحدة 2: الدينامو ودوائر RLC والرنين",
-                "💡 الحث الكهرومغناطيسي والرنين", "• يتولد تيار متردد بتغير الفيض المغناطيسي خلال ملف الدينامو.\n• عند الرنين تتساوى المفاعلة الحثية والسعوية.", "ص 32",
-                "📐 قوانين الرنين والمفاعلة", "XL = 2πfL  |  Xc = 1/(2πfC)  |  f₀ = 1/(2π√(LC))", "عند الرنين تكون المعاوقة الكلية أقل ما يمكن (Z = R) ويمر أعظم تيار.", "ص 51",
-                "🧪 القيمة الفعالة للتيار", "• I_eff = I_max / √2 ≈ 0.707 I_max، ويقيسها الأميتر الحراري.", "ص 38",
-                "⚠️ خطأ شائع", "الخلط بين المفاعلة الحثية (طردية مع التردد) والسعوية (عكسية مع التردد)."
-            ));
-        } else if ("biology".equals(subject)) {
-            tvTitle.setText("الأحياء 3D · الثالث الثانوي");
-            groups.add(new SummaryGroup(
-                "الجهاز العصبي", "الوحدة 1: العصبون والسيال العصبي",
-                "💡 الخلية العصبية (العصبون)", "• وحدة البناء والوظيفة؛ تنقل الإشارات العصبية من المستقبلات إلى المراكز العصبية.", "ص 9",
-                "📐 أرقام وجهود أساسية", "جهد الراحة = -70 mV  |  عتبة الإثارة = -55 mV  |  الذروة = +40 mV", "تعمل مضخة الصوديوم-بوتاسيوم على إخراج 3 Na+ وإدخال 2 K+.", "ص 16",
-                "🧪 عوامل سرعة السيال العصبي", "• وجود الغمد الميليني (النقل القافز عبر عقد رانفييه) وزيادة قطر المحور.", "ص 20",
-                "⚠️ خطأ شائع", "الخلط بين دور أيونات الصوديوم (إزالة الاستقطاب) وأيونات البوتاسيوم (إعادة الاستقطاب)."
-            ));
-            groups.add(new SummaryGroup(
-                "التقانة الحيوية", "الوحدة 6: الهندسة الوراثية والغذاء والبيوجاز",
-                "💡 مجالات التقانة الحيوية", "• توظيف الكائنات الدقيقة والإنزيمات لإنتاج الألبان والجبن والأدوية ومعالجة المخلفات لإنتاج غاز الميثان (البيوجاز).", "ص 144",
-                "📐 مراحل الهندسة الوراثية للإنسولين", "عزل الجين البشري ← إنزيم القطع ← بلازميد بكتيري ← بكتيريا منتجة للإنسولين", "التخمر اللبني يحوّل سكر اللاكتوز إلى حمض لاكتيك عبر بكتيريا نافعة.", "ص 152",
-                "🧪 عوامل نجاح التخمر الغذائي", "• التعقيم وضبط الحرارة ونشاط بادئات التخمير الحيوية.", "ص 149",
-                "⚠️ خطأ شائع", "الاعتقاد بأن كل البكتيريا ضارة — الصحيح أن كثيراً منها أساسي لصناعة الألبان والإنسولين الحيوي."
-            ));
-        } else if ("chemistry".equals(subject)) {
-            tvTitle.setText("الكيمياء 3D · الثالث الثانوي");
-            groups.add(new SummaryGroup(
-                "العناصر الانتقالية", "الوحدة 1: الحديد والكشف عن أملاحه",
-                "💡 الخواص والكشف النوعي", "• عناصر الفئة (d) تتعدد حالات تأكسدها؛ يتميز Fe³⁺ باللون الأحمر الدموي مع ثيوسيانات البوتاسيوم KSCN.", "ص 14",
-                "📐 معادلات الفرن العالي والكشف", "3Fe₂O₃ + CO → 2Fe₃O₄ + CO₂  |  FeO + CO → Fe + CO₂\nFe³⁺ + 3SCN⁻ → [Fe(SCN)₃] (أحمر دموي)", "يحمي الخمول الكيميائي الحديد من أحماض النيتريك والكبريتيك المركزين.", "ص 18",
-                "🧪 الفرق بين الحديد II والحديد III", "• مع NaOH: يعطي Fe²⁺ راسباً أخضر باهتاً Fe(OH)₂ ويعطي Fe³⁺ راسباً بنياً محمراً Fe(OH)₃.", "ص 21",
-                "⚠️ خطأ شائع", "اعتقاد أن Fe²⁺ يعطي لوناً أحمر دموياً مع KSCN — الصحيح أن هذا الكشف خاص بالحديد الثلاثي Fe³⁺ فقط."
-            ));
-            groups.add(new SummaryGroup(
-                "الكيمياء الحرارية", "الوحدة 2: التغيرات الحرارية وقانون هس",
-                "💡 التفاعلات الطاردة والماصة", "• التفاعل الطارد تخرج منه حرارة (ΔH < 0) مثل NaOH بالماء؛ والماص يمتص حرارة (ΔH > 0) مثل NH₄NO₃.", "ص 31",
-                "📐 قانون الحرارة النوعية وهس", "q = m · c · ΔT  |  ΔH°rxn = ΣΔH°f(نواتج) − ΣΔH°f(متفاعلات)", "حرارة التكوين القياسية لأي عنصر نقي في حالته القياسية تساوي صفراً.", "ص 36",
-                "🧪 ثبات المركب حرارياً", "• كلما زادت سالبية حرارة التكوين ΔH°f زاد الثبات الحراري للمركب.", "ص 35",
-                "⚠️ خطأ شائع", "نسيان عكس إشارة ΔH عند عكس اتجاه المعادلة الحرارية أثناء تطبيق قانون هس."
-            ));
-            groups.add(new SummaryGroup(
-                "الكهربية والعضوية", "الوحدات 3، 6، 7، 8: الخلايا والتقطير والصابون",
-                "💡 الخلية الجلفانية والتقطير", "• في خلية دانيال (E°=1.10V): Zn أنود (أكسدة −) و Cu كاثود (اختزال +)؛ ويُفصل النفط بتفاوت درجات الغليان.", "ص 49",
-                "📐 قوانين فاراداي والتصبّن", "1 فاراداي = 96,500 كولوم  |  تريستيرين + 3NaOH → صابون + جلسرين", "إضافة محلول NaCl المركز (التمليح) تفصل الصابون وتجعله يطفو فوق الجلسرين.", "ص 158",
-                "🧪 الكواشف الحيوية المهمة", "• يكشف عن النشا باليود (أزرق داكن) وعن السكريات المختزلة بفهلنج (راسب Cu₂O أحمر طوبي).", "ص 111",
-                "⚠️ خطأ شائع", "الخلط بين شحنة القطب في الجلفانية (المصعد سالب) وفي التحليل الكهربي (المصعد موجب) — الأكسدة عند المصعد دائماً."
-            ));
-        } else {
-            tvTitle.setText("العلوم 9 · الجزء الثاني والأول");
-            groups.add(new SummaryGroup(
-                "الهالوجينات", "الوحدة 9 و 10: التفاعلات والهالوجينات",
-                "💡 مجموعة الهالوجينات (المجموعة 7A)", "• عناصر لافلزية نشطة جداً (الفلور، الكلور، البروم، اليود) تسعى لاكتساب إلكترون واحد.", "ص 26",
-                "📐 معادلة تحضير الكلور", "MnO₂ + 4HCl → MnCl₂ + 2H₂O + Cl₂↑", "غاز الكلور أصفر مخضر أثقل من الهواء يُجمع بالإزاحة لأعلى.", "ص 31",
-                "🧪 تدرج النشاط في الهالوجينات", "• يقل النشاط الكيميائي كلما اتجهنا لأسفل المجموعة (F > Cl > Br > I).", "ص 34",
-                "⚠️ خطأ شائع", "تخيل أن اليود أنشط من الكلور — الصحيح أن الكلور يحل محل البروم واليود في محاليل أملاحهما."
-            ));
-            groups.add(new SummaryGroup(
-                "خواص المادة والضغط", "الوحدة 11 و 12: المرونة، اللزوجة، والضغط",
-                "💡 التوتر السطحي والخاصة الشعرية", "• التوتر السطحي يجعل سطح السائل كغشاء مشدود، وتُفسر به حركة الحشرات فوق الماء.", "ص 52",
-                "📐 قانون الضغط ومبدأ باسكال", "ض = ق / س (نيوتن/م² = باسكال)\nق₁ / س₁ = ق₂ / س₂", "ضغط السائل يزداد بزيادة العمق والكثافة: ض = ث × جـ × ل.", "ص 68",
-                "🧪 عوامل تقليل اللزوجة", "• يقل احتكاك طبقات السائل (اللزوجة) برفع درجة الحرارة مثل تسخين الزيت.", "ص 58",
-                "⚠️ خطأ شائع", "الاعتقاد بأن ضغط السائل يعتمد على شكل أو سعة الإناء — الصحيح أنه يعتمد على العمق والكثافة فقط."
-            ));
-            groups.add(new SummaryGroup(
-                "الطاقة والوراثة", "الوحدة 13 و 16: الطاقة الشمسية والوراثة",
-                "💡 الخلايا الشمسية وتطبيقات المرايا المقعرة", "• تحول الخلية الضوئية الطاقة الشمسية مباشرة إلى طاقة كهربائية؛ وتُجمع المرايا المقعرة الأشعة في البؤرة.", "ص 92",
-                "📐 نسب مندل في الجيلين", "الجيل الأول: 100% سائد هجين (Tt)\nالجيل الثاني: 3 سائد : 1 متنحي", "الجين السائد يظهر أثره بوجود جين واحد فقط.", "ص 136",
-                "🧪 عوامل حفظ التوازن الوراثي والبيئي", "• التلقيح الذاتي والخلطي المدروس واستثمار الموارد الحية دون استنزاف.", "ص 110",
-                "⚠️ خطأ شائع", "الخلط بين الطراز الجيني (مثل Tt) والطراز المظهري (مثل نبات طويل الساق)."
-            ));
         }
-    }
-
-    private void renderFilterPills() {
-        pillsContainer.removeAllViews();
-        for (int i = 0; i < groups.size(); i++) {
-            final int idx = i;
-            TextView pill = new TextView(this);
-            pill.setText(groups.get(i).unitChip);
-            boolean active = (i == selectedFilter);
-            pill.setBackgroundResource(active ? R.drawable.pill_emerald_btn : R.drawable.card_white_rounded);
-            pill.setTextColor(active ? 0xFFFFFFFF : (ThakerStore.isDarkMode(this) ? 0xFFECFAF2 : 0xFF0F291E));
-            pill.setTextSize(12);
-            pill.getPaint().setFakeBoldText(true);
-            pill.setPadding((int) (14 * dp), (int) (7 * dp), (int) (14 * dp), (int) (7 * dp));
-            LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(-2, -2);
-            lp.setMarginEnd((int) (8 * dp));
-            pill.setLayoutParams(lp);
-            pill.setOnClickListener(new View.OnClickListener() {
-                @Override public void onClick(View v) {
-                    selectedFilter = idx;
-                    renderFilterPills();
-                    renderSelectedGroup();
-                }
-            });
-            pillsContainer.addView(pill);
-        }
-    }
-
-    private void renderSelectedGroup() {
-        cardsContainer.removeAllViews();
-        if (groups.isEmpty()) return;
-        SummaryGroup g = groups.get(Math.min(selectedFilter, groups.size() - 1));
-        tvTitle.setText(g.unitTitle);
-
-        addStripedCard(g.defTitle, g.defBody, g.defPage, null, Color.parseColor("#7C3AED"));
-        addStripedCard(g.ruleTitle, g.ruleBody, g.rulePage, g.ruleFormula, Color.parseColor("#0284C7"));
-        addStripedCard(g.factorTitle, g.factorBody, g.factorPage, null, Color.parseColor("#D97706"));
-        addStripedCard(g.errTitle, g.errBody, null, null, Color.parseColor("#EF4444"));
-    }
-
-    private void addStripedCard(String title, String body, String pageBadge, String formulaBox, int stripeColor) {
-        LinearLayout card = new LinearLayout(this);
-        card.setOrientation(LinearLayout.HORIZONTAL);
-        card.setBackgroundResource(R.drawable.card_white_rounded);
-        card.setElevation(2 * dp);
-        LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(-1, -2);
-        lp.bottomMargin = (int) (12 * dp);
-        card.setLayoutParams(lp);
-
-        View stripe = new View(this);
-        stripe.setBackgroundColor(stripeColor);
-        stripe.setLayoutParams(new LinearLayout.LayoutParams((int) (6 * dp), -1));
-        card.addView(stripe);
-
-        LinearLayout inner = new LinearLayout(this);
-        inner.setOrientation(LinearLayout.VERTICAL);
-        int pad = (int) (14 * dp);
-        inner.setPadding(pad, pad, pad, pad);
-        inner.setLayoutParams(new LinearLayout.LayoutParams(0, -2, 1f));
-
-        LinearLayout header = new LinearLayout(this);
-        header.setOrientation(LinearLayout.HORIZONTAL);
-        header.setGravity(Gravity.CENTER_VERTICAL);
-
-        TextView tvT = new TextView(this);
-        tvT.setText(title);
-        tvT.setTextColor(stripeColor);
-        tvT.setTextSize(15);
-        tvT.getPaint().setFakeBoldText(true);
-        tvT.setLayoutParams(new LinearLayout.LayoutParams(0, -2, 1f));
-        header.addView(tvT);
-
-        if (pageBadge != null && !pageBadge.isEmpty()) {
-            TextView tvP = new TextView(this);
-            tvP.setText(pageBadge);
-            tvP.setBackgroundResource(R.drawable.pill_mint);
-            tvP.setTextColor(0xFF065F46);
-            tvP.setTextSize(11);
-            tvP.getPaint().setFakeBoldText(true);
-            tvP.setPadding((int) (9 * dp), (int) (3 * dp), (int) (9 * dp), (int) (3 * dp));
-            header.addView(tvP);
-        }
-        inner.addView(header);
-
-        if (formulaBox != null && !formulaBox.isEmpty()) {
-            TextView tvF = new TextView(this);
-            tvF.setText(formulaBox);
-            tvF.setBackgroundResource(R.drawable.pill_blue_soft);
-            tvF.setTextColor(0xFF0C4A6E);
-            tvF.setTextSize(14);
-            tvF.getPaint().setFakeBoldText(true);
-            tvF.setGravity(Gravity.CENTER);
-            int fp = (int) (10 * dp);
-            tvF.setPadding(fp, fp, fp, fp);
-            LinearLayout.LayoutParams flp = new LinearLayout.LayoutParams(-1, -2);
-            flp.topMargin = (int) (8 * dp);
-            tvF.setLayoutParams(flp);
-            inner.addView(tvF);
-        }
-
-        if (body != null && !body.isEmpty()) {
-            TextView tvB = new TextView(this);
-            tvB.setText(body);
-            tvB.setTextColor(ThakerStore.isDarkMode(this) ? 0xFFE2E8F0 : 0xFF334155);
-            tvB.setTextSize(14);
-            tvB.setLineSpacing(4 * dp, 1f);
-            tvB.setPadding(0, (int) (8 * dp), 0, 0);
-            inner.addView(tvB);
-        }
-
-        card.addView(inner);
-        cardsContainer.addView(card);
     }
 }
-""")
+''')
 
-    # 5. QuizActivity.java (10-quiz.png)
-    _w(f"{src}/QuizActivity.java", r"""package com.thaker.app;
+    # =========================================================================
+    # 6. QuizActivity.java (Arabic Letters أ ب ج د + Theme-Safe Feedback + In-Screen Result)
+    # =========================================================================
+    _w(f"{pkg}/QuizActivity.java", '''package com.thaker.app;
 
 import android.app.Activity;
-import android.app.AlertDialog;
-import android.content.DialogInterface;
 import android.content.Intent;
 import android.os.Bundle;
+import android.view.Gravity;
 import android.view.View;
 import android.widget.Button;
 import android.widget.LinearLayout;
 import android.widget.ProgressBar;
 import android.widget.TextView;
-import java.util.ArrayList;
-import java.util.Collections;
-import java.util.List;
+import org.json.JSONArray;
+import org.json.JSONObject;
 
 public class QuizActivity extends Activity {
-
-    public static class Question {
-        String id, unitBadge, text, explanation, reviewAsset;
-        String[] options;
-        int correctIdx, reviewPage;
-
-        public Question(String id, String unitBadge, String text, String[] options, int correctIdx,
-                        String explanation, String reviewAsset, int reviewPage) {
-            this.id = id;
-            this.unitBadge = unitBadge;
-            this.text = text;
-            this.options = options;
-            this.correctIdx = correctIdx;
-            this.explanation = explanation;
-            this.reviewAsset = reviewAsset;
-            this.reviewPage = reviewPage;
-        }
-    }
-
-    private String quizSubject = "sci_p2";
-    private boolean reviewWrongOnly = false;
-    private final List<Question> questions = new ArrayList<Question>();
-    private int curIndex = 0;
+    private String subjKey = "chem_12";
+    private boolean mistakesMode = false;
+    private JSONArray questions;
+    private int idx = 0;
     private int score = 0;
     private boolean answered = false;
-
-    private TextView tvSubject, tvProgress, tvScoreTop, tvUnitBadge, tvQuestion, tvExplainHeader, tvExplainBody;
-    private ProgressBar progQuizBar;
-    private final Button[] btnOpts = new Button[4];
-    private LinearLayout cardExplain;
-    private Button btnNext, btnReviewPage, btnTryLab;
+    private final String[] arLetters = { "أ", "ب", "ج", "د" };
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         ThemeUtil.apply(this);
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_quiz);
+        FontUtil.applyArabicFont(this);
 
-        String sub = getIntent().getStringExtra("quiz_subject");
-        if (sub != null && !sub.isEmpty()) quizSubject = sub;
-        reviewWrongOnly = getIntent().getBooleanExtra("review_wrong", false);
+        View btnBack = findViewById(R.id.btn_back_quiz);
+        if (btnBack != null) btnBack.setOnClickListener(v -> finish());
 
-        tvSubject = findViewById(R.id.tv_quiz_subject);
-        tvProgress = findViewById(R.id.tv_quiz_progress);
-        tvScoreTop = findViewById(R.id.tv_quiz_score_top);
-        tvUnitBadge = findViewById(R.id.tv_quiz_unit_badge);
-        tvQuestion = findViewById(R.id.tv_question_text);
-        progQuizBar = findViewById(R.id.prog_quiz_bar);
+        subjKey = getIntent().getStringExtra("subject_key");
+        if (subjKey == null || subjKey.isEmpty()) subjKey = "chem_12";
+        mistakesMode = "mistakes".equals(getIntent().getStringExtra("mode"));
 
-        btnOpts[0] = findViewById(R.id.btn_opt_0);
-        btnOpts[1] = findViewById(R.id.btn_opt_1);
-        btnOpts[2] = findViewById(R.id.btn_opt_2);
-        btnOpts[3] = findViewById(R.id.btn_opt_3);
+        SubjectCatalog.Info info = SubjectCatalog.find(subjKey);
+        TextView tvSubj = findViewById(R.id.tv_quiz_subject);
+        if (tvSubj != null) {
+            tvSubj.setText(mistakesMode ? "مراجعة بنك الأخطاء" : ("اختبار " + info.title));
+        }
 
-        cardExplain = findViewById(R.id.card_explanation);
-        tvExplainHeader = findViewById(R.id.tv_explain_header);
-        tvExplainBody = findViewById(R.id.tv_explain_body);
-        btnReviewPage = findViewById(R.id.btn_quiz_review_page);
-        btnTryLab = findViewById(R.id.btn_quiz_try_lab);
-        btnNext = findViewById(R.id.btn_quiz_next);
+        questions = mistakesMode ? ThakerStore.getMistakes(this) : SubjectCatalog.getQuestions(subjKey);
+        if (questions == null || questions.length() == 0) {
+            questions = SubjectCatalog.getQuestions(subjKey);
+        }
 
-        findViewById(R.id.btn_quiz_back).setOnClickListener(new View.OnClickListener() {
-            @Override public void onClick(View v) { finish(); }
-        });
-
-        for (int i = 0; i < 4; i++) {
-            final int idx = i;
-            btnOpts[i].setOnClickListener(new View.OnClickListener() {
-                @Override public void onClick(View v) { handleAnswer(idx); }
+        Button btnNext = findViewById(R.id.btn_next_q);
+        if (btnNext != null) {
+            btnNext.setOnClickListener(v -> {
+                idx++;
+                if (idx >= questions.length()) {
+                    showFinalResultScreen();
+                } else {
+                    renderCurrentQuestion();
+                }
             });
         }
 
-        btnNext.setOnClickListener(new View.OnClickListener() {
-            @Override public void onClick(View v) {
-                curIndex++;
-                displayCurrentQuestion();
-            }
+        Button btnRetry = findViewById(R.id.btn_result_retry);
+        if (btnRetry != null) btnRetry.setOnClickListener(v -> {
+            idx = 0;
+            score = 0;
+            findViewById(R.id.ll_quiz_play).setVisibility(View.VISIBLE);
+            findViewById(R.id.ll_quiz_result).setVisibility(View.GONE);
+            renderCurrentQuestion();
         });
 
-        loadQuestions();
-        displayCurrentQuestion();
+        Button btnDone = findViewById(R.id.btn_result_done);
+        if (btnDone != null) btnDone.setOnClickListener(v -> finish());
+
+        renderCurrentQuestion();
     }
 
-    private List<Question> buildAllQuestions() {
-        List<Question> bank = new ArrayList<Question>();
-        bank.add(new Question("sp2_1", "سهل · الوحدة 10: الهالوجينات",
-            "ما الخاصية المشتركة بين جميع عناصر الهالوجينات (المجموعة 7A) في الجدول الدوري؟",
-            new String[]{"لها 7 إلكترونات في المدار الأخير وتميل لاكتساب إلكترون", "غازات خاملة لا تتفاعل إطلاقاً", "فلزات قلوية موصلة جيدة جداً للكهرباء", "درجة انصهارها أعلى من الحديد"}, 0,
-            "تمتلك الهالوجينات 7 إلكترونات تكافؤ فتسعى بقوة لاكتساب إلكترون واحد للوصول للاستقرار.", "thaker-interactive-book.html", 27));
-        bank.add(new Question("sp2_2", "متوسط · تحضير الكلور",
-            "عند تسخين ثاني أكسيد المنغنيز (MnO₂) مع حمض الهيدروكلوريك المركز يتصاعد غاز:",
-            new String[]{"الهيدروجين", "الكلور الأصفر المخضر", "الأكسجين", "النيتروجين"}, 1,
-            "MnO₂ + 4HCl → MnCl₂ + 2H₂O + Cl₂↑ ويُجمع غاز الكلور بإزاحة الهواء لأعلى.", "thaker-interactive-book.html", 31));
-        bank.add(new Question("sp2_3", "سهل · الوحدة 11: خواص الأجسام",
-            "السبب الفيزيائي لقدرة بعض الحشرات الخفيفة على المشي فوق سطح الماء دون أن تغوص هو:",
-            new String[]{"ظاهرة التوتر السطحي", "انخفاض كثافة الهواء", "القوة النووية", "ضعف الجاذبية"}, 0,
-            "تجذب جزيئات سطح السائل بعضها البعض للداخل فتشكّل طبقة تشبه الغشاء المشدود.", "thaker-interactive-book.html", 53));
-        bank.add(new Question("sp2_4", "متوسط · الوحدة 12: الضغط والموائع",
-            "إذا ضاعفنا عمق نقطة داخل سائل ساكن متجانس فإن ضغط السائل عند تلك النقطة:",
-            new String[]{"يبقى ثابتاً", "يقل إلى النصف", "يتضاعف", "ينعدم"}, 2,
-            "ضغط السائل يتناسب طردياً مع العمق حسب العلاقة: ض = ث × جـ × ل.", "thaker-interactive-book.html", 69));
-        bank.add(new Question("sp2_5", "سهل · الوحدة 16: الوراثة ومندل",
-            "إذا تزاوج نباتا بازلاء كلاهما طويل الساق هجين (Tt × Tt)، فنسبة النباتات قصيرة الساق في الجيل الناتج هي:",
-            new String[]{"25% (1 من 4)", "50%", "75%", "100%"}, 0,
-            "ينتج من التزاوج: TT , Tt , Tt , tt فتكون نسبة المتنحي (tt) 1 إلى 3 (25%).", "thaker-interactive-book.html", 136));
-
-        bank.add(new Question("sp1_1", "سهل · المحاليل",
-            "المحلول الذي لا يستطيع إذابة أي كمية إضافية من المذاب عند درجة حرارة معينة يُسمى:",
-            new String[]{"المحلول غير المشبع", "المحلول المشبع", "المحلول المخفف", "المعلق"}, 1,
-            "يصل المحلول للتشبع عندما تتوازن سرعة الذوبان مع سرعة الترسيب عند ثبوت الحرارة.", "science-9th-book.html", 1));
-        bank.add(new Question("sp1_2", "سهل · الضوء والرؤية",
-            "المرآة الكروية التي تُكوّن دائماً صورة تقديرية مصغرة ومعتدلة وتوضع على جانبي السيارة هي:",
-            new String[]{"المرآة المقعرة", "المرآة المحدبة", "المرآة المستوية", "العدسة المحدبة"}, 1,
-            "المرآة المحدبة تفرق الأشعة فتوسّع مجال الرؤية خلف السائق.", "science-9th-book.html", 1));
-        bank.add(new Question("sp1_3", "متوسط · الإخراج",
-            "الوحدة الوظيفية الأساسية لترشيح الدم وتكوين البول في كلية الإنسان هي:",
-            new String[]{"الحالب", "النفرون (الأنبوبة البولية)", "المثانة", "حوض الكلية"}, 1,
-            "تضم كل كلية قرابة مليون نفرون تقوم بترشيح الدم واستعادة المواد المفيدة.", "science-9th-book.html", 1));
-
-        bank.add(new Question("mp1_1", "سهل · التحليل الجبري",
-            "تحليل المقدار الجبري (س² − 25) تحليلاً كاملاً يساوي:",
-            new String[]{"(س − 5)(س − 5)", "(س + 5)(س − 5)", "(س + 25)(س − 1)", "س(س − 25)"}, 1,
-            "فرق بين مربعين: أ² − ب² = (أ − ب)(أ + ب).", "math-9th-book.html", 1));
-        bank.add(new Question("mp1_2", "متوسط · مجموع المكعبين",
-            "تحليل المقدار (س³ + 8) يساوي:",
-            new String[]{"(س + 2)(س² − 2س + 4)", "(س + 2)(س² + 2س + 4)", "(س − 2)(س² + 2س + 4)", "(س + 2)³"}, 0,
-            "مجموع مكعبين: (س + أ)(س² − أس + أ²) مع عكس إشارة الحد الأوسط.", "math-9th-book.html", 1));
-        bank.add(new Question("mp2_1", "سهل · الدائرة",
-            "قياس الزاوية المحيطية المرسومة في دائرة يساوي دائماً بالنسبة للمركزية المشتركة معها في القوس:",
-            new String[]{"ضعف المركزية", "نصف المركزية", "يساوي المركزية", "90 درجة دائماً"}, 1,
-            "مبرهنة أساسية: قياس الزاوية المحيطية = ½ قياس الزاوية المركزية المشتركة في نفس القوس.", "math-9th-book.html", 1));
-        bank.add(new Question("mp2_2", "متوسط · حساب المثلثات",
-            "في المثلث القائم، قيمة (جتا 60° + جا 30°) تساوي:",
-            new String[]{"½", "1", "√3", "2"}, 1,
-            "بما أن جا 30° = ½ وجتا 60° = ½، فإن مجموعهما = ½ + ½ = 1.", "math-9th-book.html", 1));
-
-        bank.add(new Question("m12_1", "سهل · الأعداد المركبة 12",
-            "القيمة المطلقة للعدد المركب 3 + 4i تساوي:",
-            new String[]{"5", "7", "√7", "25"}, 0,
-            "|3 + 4i| = √(3² + 4²) = √25 = 5، وهي طول المتجه في مستوى أرغاند.", "math-12th-book.html", 18));
-        bank.add(new Question("m12_2", "متوسط · مبرهنة دي موافر",
-            "إذا كان z = cosθ + i sinθ فإن z⁵ يساوي:",
-            new String[]{"cos5θ − i sin5θ", "5cosθ + 5i sinθ", "cos5θ + i sin5θ", "cosθ⁵ + i sinθ⁵"}, 2,
-            "تنص مبرهنة دي موافر على (cosθ + i sinθ)ⁿ = cos nθ + i sin nθ، إذن z⁵ = cos5θ + i sin5θ.", "math-12th-book.html", 67));
-        bank.add(new Question("m12_3", "متوسط · القطوع المخروطية",
-            "بؤرة القطع المكافئ y² = 20x تقع عند النقطة:",
-            new String[]{"(5, 0)", "(10, 0)", "(0, 5)", "(−5, 0)"}, 0,
-            "بمقارنة y² = 20x مع y² = 4px نجد 4p = 20 إذن p = 5، فالبؤرة (p,0) = (5,0).", "math-12th-book.html", 117));
-        bank.add(new Question("m12_4", "سهل · المشتقات",
-            "مشتقة الدالة f(x) = xⁿ بالنسبة إلى x هي:",
-            new String[]{"nxⁿ", "nxⁿ⁻¹", "xⁿ⁻¹", "n⁻¹xⁿ⁺¹"}, 1,
-            "قاعدة القوة تنص على أن (xⁿ)′ = nxⁿ⁻¹ لأي أس n ثابت.", "math-12th-book.html", 156));
-        bank.add(new Question("m12_5", "متوسط · التكامل المحدد",
-            "قيمة التكامل ∫₀² (2 − x/2) dx تساوي:",
-            new String[]{"2", "3", "4", "5"}, 1,
-            "المضاد هو 2x − x²/4، وبالتعويض: (4 − 1) − 0 = 3.", "math-12th-book.html", 246));
-        bank.add(new Question("lit_1", "سهل · الأدب والنصوص",
-            "أي عنوان نص شعري ارتبط بالشاعر شمس الدين الكوفي في الفهرس؟",
-            new String[]{"في رثاء بغداد", "وصف السفينة", "الرجولة", "مسمار جحا"}, 0,
-            "الفهرس يذكر «في رثاء بغداد / شمس الدين الكوفي / شعر» في ص 14.", "arabic-literature-12th-book.html", 14));
-        bank.add(new Question("lit_2", "سهل · الأدب والنصوص",
-            "ما نوع نص «وصف السفينة» كما ورد في الفهرس؟",
-            new String[]{"شعر", "نثر", "مسرحية", "مقالة"}, 1,
-            "الفهرس يصنّف «وصف السفينة / ابن حبيب الحلبي» ضمن النثر في ص 17.", "arabic-literature-12th-book.html", 17));
-        bank.add(new Question("lit_3", "متوسط · النقد الأدبي",
-            "أي موضوع يبدأ في الصفحة 173 من كتاب الأدب والنصوص؟",
-            new String[]{"الأسلوب", "النقد الأدبي", "القصة", "المقالة"}, 1,
-            "الفهرس يثبت أن «النقد الأدبي» يبدأ في ص 173.", "arabic-literature-12th-book.html", 173));
-        bank.add(new Question("lit_4", "متوسط · النقد الأدبي",
-            "ما الموضوع الذي يلي «الأسلوب» مباشرة في فهرس النقد الأدبي؟",
-            new String[]{"الشكل والمضمون", "التجربة الشعرية", "النص المسرحي", "النقد الأدبي"}, 0,
-            "الفهرس يرتب الموضوعات: النقد الأدبي ص 173، الأسلوب ص 180، ثم الشكل والمضمون ص 184.", "arabic-literature-12th-book.html", 184));
-        bank.add(new Question("lit_5", "متوسط · الأدب والنصوص",
-            "بمن ارتبط عنوان «مسمار جحا» في فهرس الكتاب؟",
-            new String[]{"نجيب الكيلاني", "فدوى طوقان", "علي أحمد باكثير", "ميخائيل نعيمة"}, 2,
-            "الفهرس يذكر «مسمار جحا / علي أحمد باكثير / نثر» في ص 164.", "arabic-literature-12th-book.html", 164));
-        bank.add(new Question("read_1", "سهل · القراءة 12",
-            "أي نص يبدأ في الصفحة 7 من كتاب القراءة للصف الثالث الثانوي؟",
-            new String[]{"من آيات الله في الخلق", "النور الذي اتبعوه", "العولمة", "البيان"}, 0,
-            "يثبت فهرس كتاب القراءة أن نص «من آيات الله في الخلق» يبدأ في ص 7.", "arabic-reading-12th-book.html", 7));
-        bank.add(new Question("read_2", "سهل · القراءة 12",
-            "أي نص من النصوص الآتية يصنّفه الفهرس ضمن الشعر؟",
-            new String[]{"فتية القدس", "الإيدز", "احترام المرأة", "المقاييس الأدبية"}, 0,
-            "فهرس كتاب القراءة يصنّف «فتية القدس» ضمن الشعر، بينما بقية الخيارات مقالات.", "arabic-reading-12th-book.html", 82));
-        bank.add(new Question("read_3", "متوسط · القراءة 12",
-            "أي نص يعالج أثر التقنية والمعلومات في المجتمع؟",
-            new String[]{"الإنترنت وثورة المعلومات", "سلامة الصدر من الأحقاد", "العولمة", "البيان"}, 0,
-            "نص «الإنترنت وثورة المعلومات» يبدأ في ص 35 ويتناول أثر التقنية والمعلومات.", "arabic-reading-12th-book.html", 35));
-        bank.add(new Question("read_4", "متوسط · القراءة 12",
-            "أي نص يصنّفه الفهرس ضمن السيرة الذاتية؟",
-            new String[]{"صنعاء في ذاكرة أديب", "النور الذي اتبعوه", "استشراف المستقبل", "مكانة العلماء المسلمين"}, 0,
-            "فهرس الكتاب يصنّف «صنعاء في ذاكرة أديب» ضمن السيرة الذاتية، ويبدأ في ص 19.", "arabic-reading-12th-book.html", 19));
-        bank.add(new Question("read_5", "متوسط · القراءة 12",
-            "أي نص يبدأ في الصفحة 105 من كتاب القراءة؟",
-            new String[]{"البيان", "الإيدز", "فتية القدس", "احترام المرأة"}, 0,
-            "يثبت الفهرس أن نص «البيان» يبدأ في ص 105.", "arabic-reading-12th-book.html", 105));
-        bank.add(new Question("gram_1", "سهل · النحو والصرف 12",
-            "المصدر المنصوب الذي يُذكر بعد فعله لتوكيده أو بيان نوعه أو عدده هو:",
-            new String[]{"المفعول المطلق", "المفعول لأجله", "المفعول فيه", "المفعول معه"}, 0,
-            "المفعول المطلق مصدر منصوب يذكر بعد فعله لتوكيده أو بيان نوعه أو عدده، ويبدأ شرحه في ص 12.", "arabic-grammar-12th-book.html", 12));
-        bank.add(new Question("gram_2", "سهل · النحو والصرف 12",
-            "المصدر القلبي المنصوب الذي يبيّن سبب حدوث الفعل هو:",
-            new String[]{"المفعول المطلق", "المفعول لأجله", "المفعول فيه", "التمييز"}, 1,
-            "المفعول لأجله مصدر قلبي منصوب يبيّن سبب حدوث الفعل، مثل: قمت إجلالاً للعلم.", "arabic-grammar-12th-book.html", 19));
-        bank.add(new Question("gram_3", "متوسط · النحو والصرف 12",
-            "الاسم المنصوب الذي يدل على زمان أو مكان وقوع الفعل هو:",
-            new String[]{"المفعول المطلق", "المفعول لأجله", "المفعول فيه", "المفعول معه"}, 2,
-            "المفعول فيه هو اسم منصوب يدل على زمان أو مكان وقوع الفعل، مثل: صمت يوم الخميس.", "arabic-grammar-12th-book.html", 24));
-        bank.add(new Question("gram_4", "متوسط · النحو والصرف 12",
-            "الاسم النكرة المنصوب الذي يبيّن هيئة صاحبه عند وقوع الفعل هو:",
-            new String[]{"الحال", "التمييز", "البدل", "التوكيد"}, 0,
-            "الحال اسم نكرة منصوب يبيّن هيئة صاحبه عند وقوع الفعل، مثل: عاد المسافر مسروراً.", "arabic-grammar-12th-book.html", 69));
-        bank.add(new Question("gram_5", "متوسط · النحو والصرف 12",
-            "التابع الذي يحل محل متبوعه أو جزء منه في الحكم الإعرابي هو:",
-            new String[]{"النعت", "عطف النسق", "البدل", "التوكيد"}, 2,
-            "البدل تابع يحل محل متبوعه أو جزء منه في الحكم الإعرابي، ويُفصّل في ص 146.", "arabic-grammar-12th-book.html", 146));
-        bank.add(new Question("p12_1", "متوسط · الفيزياء 12",
-            "عند إطلاق مقذوف بنفس السرعة الابتدائية، فإنه يبلغ أقصى مدى أفقي عندما تكون زاوية الإطلاق:",
-            new String[]{"30°", "45°", "60°", "90°"}, 1,
-            "المدى الأفقي يعتمد على جا(2θ) وتبلغ قيمته العظمى (1) عندما 2θ = 90° أي θ = 45°.", "physics-12th-book.html", 24));
-        bank.add(new Question("p12_2", "متوسط · التيار المتردد",
-            "في دائرة RLC على التوالي عند تردد الرنين الكهربائي (f₀)، تكون المعاوقة الكلية للدائرة:",
-            new String[]{"أكبر ما يمكن وتساوي XL + Xc", "أقل ما يمكن وتساوي المقاومة الأومية فقط (R)", "مساوية للصفر دائماً", "سعوية خالصة"}, 1,
-            "عند الرنين تتساوى XL و Xc وتلغي كل منهما الأخرى فتصبح M = R ويمر أعظم تيار كهربائي.", "physics-12th-book.html", 51));
-        bank.add(new Question("p12_3", "سهل · الإلكترونيات",
-            "في الترانزستور npn، إذا كان تيار القاعدة 50 ميكروأمبير ومعامل التكبير β = 100 فإن تيار المجمع يساوي:",
-            new String[]{"0.5 مللي أمبير", "5 مللي أمبير", "50 مللي أمبير", "500 أمبير"}, 1,
-            "ت_مجمع = β × ت_قاعدة = 100 × 50 μA = 5000 μA = 5 mA.", "physics-12th-book.html", 75));
-        bank.add(new Question("b12_1", "متوسط · الأحياء 12",
-            "ما قيمة جهد الراحة لغشاء الليف العصبي (العصبون) في الحالة الطبيعية قبل الإثارة؟",
-            new String[]{"+30 ملي فولت", "-70 ملي فولت", "صفر ملي فولت", "-120 ملي فولت"}, 1,
-            "يكون السطح الخارجي موجباً والداخلي سالباً بفرق جهد قدره -70 mV بفضل مضخة Na+/K+.", "biology-12th-book.html", 15));
-        bank.add(new Question("b12_2", "سهل · التقانة الحيوية",
-            "تُنتَج البكتيريا المعدلة وراثياً هرمون الإنسولين البشري بعد إدخال جين الإنسولين إلى حلقة الحمض النووي المسماة:",
-            new String[]{"الريبوسوم", "البلازميد البكتيري", "الميتوكندريا", "الجدار الخلوي"}, 1,
-            "تُستخدم البلازميدات البكتيرية كنواقل جينية لإدخال الجين البشري وإنتاج الإنسولين بكميات نقية.", "biology-12th-book.html", 152));
-        bank.add(new Question("b12_3", "متوسط · الوراثة الجزيئية",
-            "أي من القواعد النيتروجينية الآتية توجد في جزيء RNA بدلاً من الثايمين (T) في DNA؟",
-            new String[]{"الأدينين (A)", "الجوانين (G)", "اليوراسيل (U)", "السيتوسين (C)"}, 2,
-            "يتميز حمض RNA بوجود قاعدة اليوراسيل (U) بدلاً من الثايمين (T) وسكر الريبوز بدلاً من الريبوز منقوص الأكسجين.", "biology-12th-book.html", 136));
-        bank.add(new Question("c12_1", "سهل · الكيمياء 12",
-            "العناصر التي يتم فيها امتلاء المستوى الفرعي (d) بالإلكترونات بالتتابع هي عناصر الفئة:",
-            new String[]{"العناصر الممثلة", "العناصر الانتقالية الرئيسية", "الغازات النبيلة", "اللانثانيدات"}, 1,
-            "العناصر الانتقالية الرئيسية تقع وسط الجدول الدوري وتتميز بتعدد حالات تأكسدها.", "chemistry-12th-book.html", 12));
-        bank.add(new Question("c12_2", "متوسط · الكيمياء الحرارية",
-            "عند إذابة ملح نترات الأمونيوم (NH₄NO₃) في الماء تنخفض درجة حرارة المحلول لأن الذوبان:",
-            new String[]{"طارد للحرارة ΔH < 0", "ماص للحرارة ΔH > 0", "متعادل حرارياً", "لا يغير طاقة الروابط"}, 1,
-            "ذوبان NH₄NO₃ ماص للحرارة (ΔH = +25.7 kJ/mol) فيمتص الحرارة من المحيط ويبرد الإناء.", "chemistry-12th-book.html", 31));
-        bank.add(new Question("c12_3", "متوسط · الكيمياء الكهربائية",
-            "في الخلية الجلفانية (خلية دانيال Zn/Cu) تحدث عملية الأكسدة عند:",
-            new String[]{"قطب النحاس (الكاثود)", "قطب الخارصين (الأنود السالب)", "القنطرة الملحية", "داخل المصباح"}, 1,
-            "يتأكسد الخارصين عند المصعد Zn → Zn²⁺ + 2e⁻ وتختزل أيونات النحاس عند المهبط بجهد 1.10V.", "chemistry-12th-book.html", 49));
-        bank.add(new Question("c12_4", "متوسط · الكيمياء الحيوية",
-            "للكشف المخبري عن النشا على البارد والتمييز بين الجلوكوز والسكروز نستخدم على التوالي:",
-            new String[]{"محلول اليود للنشا ومحلول فهلنج للسكريات", "محلول الملح NaCl والأسيتون", "الأمونيا وكبريتات النحاس فقط", "برمنجنات البوتاسيوم"}, 0,
-            "يعطي اليود لوناً أزرق داكناً مع النشا، ويختزل الجلوكوز فهلنج لراسب أحمر طوبي Cu₂O دون السكروز.", "chemistry-12th-book.html", 111));
-        bank.add(new Question("c12_5", "سهل · الذهب الأسود والصناعات",
-            "المبدأ العلمي الذي تُفصل به مكونات النفط الخام داخل برج التقطير التجزيئي هو:",
-            new String[]{"الاختلاف في درجات الغليان والأوزان الجزيئية", "تفاعل التصبّن بالقلويات", "الاندماج النووي", "الطلاء بالفضة"}, 0,
-            "تتصاعد الغازات والجازولين إلى القمة لانخفاض درجة غليانها وتتكثف الأجزاء الثقيلة كالإسفلت أسفل البرج.", "chemistry-12th-book.html", 131));
-        bank.add(new Question("qur_1", "سهل · سورة النور",
-            "كم جلدة حُدِّدَتْ عقوبةً لقاذف المحصنات الغافلات إذا لم يأتِ بأربعة شهداء في مطلع سورة النور؟",
-            new String[]{"أربعون جلدة", "ثمانون جلدة", "مائة جلدة", "ستون جلدة"}, 1,
-            "فرض الله في آية القذف من سورة النور عقوبة ثمانين جلدة وردَّ شهادة القاذف حتى يتوب صيانةً للأعراض.", "quran-12th-book.html", 11));
-        bank.add(new Question("qur_2", "متوسط · حادثة الإفك",
-            "في طريق العودة من أي غزوة وقعت حادثة الإفك التي برَّأ الله أمَّ المؤمنين عائشة رضي الله عنها من فوق سبع سماوات؟",
-            new String[]{"غزوة تبوك", "غزوة بني المصطلق (المريسيع)", "غزوة خيبر", "غزوة حنين"}, 1,
-            "وقعت حادثة الإفك أثناء عودة الجيش من غزوة بني المصطلق (المريسيع) في السنة الخامسة أو السادسة للهجرة.", "quran-12th-book.html", 21));
-        bank.add(new Question("qur_3", "سهل · آداب الاستئذان",
-            "كم مرة يُشرع الاستئذان عند دخول البيوت غير المسكونة أو بيوت الغير قبل الرجوع إذا لم يُؤذن؟",
-            new String[]{"مرة واحدة", "مرتان", "ثلاث مرات", "خمس مرات"}, 2,
-            "الاستئذان ثلاث مرات، فإن أُذن وإلا رجع كما صح عن النبي ﷺ وشُرح في آداب سورة النور.", "quran-12th-book.html", 40));
-        bank.add(new Question("qur_4", "متوسط · علوم القرآن",
-            "الصحابي الذي أشار على الخليفة أبي بكر الصديق رضي الله عنه بجمع القرآن بعد استشهاد القرّاء في اليمامة هو:",
-            new String[]{"عثمان بن عفان", "عمر بن الخطاب", "زيد بن ثابت", "معاذ بن جبل"}, 1,
-            "أشار عمر بن الخطاب على أبي بكر الصديق رضي الله عنهما بجمع القرآن، وكلّف أبو بكر زيد بن ثابت رضي الله عنه بهذه المهمة.", "quran-12th-book.html", 88));
-        bank.add(new Question("qur_5", "متوسط · التلاوة والتجويد",
-            "تتميز سورة التوبة في مطلعها ضمن منهج التلاوة بأنها:",
-            new String[]{"تُفتتح بسكتة طويلة قبل البسملة", "تخلو من البسملة في أولها", "تُقرأ بالإمالة الكاملة في فواتحها", "تُختم بسجدة تلاوة واجبة"}, 1,
-            "سورة التوبة هي السورة الوحيدة التي تُقرأ من أولها دون البسملة، وتبدأ مباشرة بالبراءة.", "quran-12th-book.html", 139));
-        return bank;
-    }
-
-    private void loadQuestions() {
-        questions.clear();
-        List<Question> all = buildAllQuestions();
-        if (reviewWrongOnly) {
-            List<String> wrongIds = ThakerStore.getWrongIds(this);
-            tvSubject.setText("مراجعة أخطائي (" + wrongIds.size() + ")");
-            for (Question q : all) {
-                if (wrongIds.contains(q.id)) questions.add(q);
-            }
-        }
-        if (questions.isEmpty()) {
-            String prefix = null;
-            if ("sci_p2".equals(quizSubject)) prefix = "sp2_";
-            else if ("sci_p1".equals(quizSubject)) prefix = "sp1_";
-            else if ("math_p1".equals(quizSubject) || "math_p2".equals(quizSubject)) prefix = "mp";
-            else if ("math_12".equals(quizSubject)) prefix = "m12_";
-            else if ("arabic_lit".equals(quizSubject)) prefix = "lit_";
-            else if ("arabic_reading".equals(quizSubject)) prefix = "read_";
-            else if ("arabic_grammar".equals(quizSubject)) prefix = "gram_";
-            else if ("quran".equals(quizSubject)) prefix = "qur_";
-            else if ("phys_12".equals(quizSubject)) prefix = "p12_";
-            else if ("bio_12".equals(quizSubject)) prefix = "b12_";
-            else if ("chem_12".equals(quizSubject)) prefix = "c12_";
-
-            for (Question q : all) {
-                if (prefix == null || q.id.startsWith(prefix)) questions.add(q);
-            }
-            if (questions.size() < 4) {
-                for (Question q : all) {
-                    if (!questions.contains(q)) questions.add(q);
-                    if (questions.size() >= 6) break;
-                }
-            }
-            Collections.shuffle(questions);
-        }
-    }
-
-    private void displayCurrentQuestion() {
-        if (curIndex >= questions.size()) {
-            showFinalResults();
-            return;
-        }
+    private void renderCurrentQuestion() {
         answered = false;
-        final Question q = questions.get(curIndex);
+        View boxExplain = findViewById(R.id.box_explain);
+        View btnNext = findViewById(R.id.btn_next_q);
+        if (boxExplain != null) boxExplain.setVisibility(View.GONE);
+        if (btnNext != null) btnNext.setVisibility(View.GONE);
 
-        if (!reviewWrongOnly) tvSubject.setText("اختبر نفسك · تدريب");
-        tvProgress.setText((curIndex + 1) + " / " + questions.size());
-        tvScoreTop.setText("النقاط: " + score);
-        tvUnitBadge.setText(q.unitBadge);
-        tvQuestion.setText(q.text);
-        progQuizBar.setProgress((int) (((curIndex + 1) * 100f) / Math.max(1, questions.size())));
+        int total = Math.max(1, questions.length());
+        TextView tvCnt = findViewById(R.id.tv_quiz_counter);
+        TextView tvLiveScore = findViewById(R.id.tv_quiz_score_live);
+        ProgressBar pb = findViewById(R.id.pb_quiz);
+        if (tvCnt != null) tvCnt.setText("السؤال " + (idx + 1) + " من " + total);
+        if (tvLiveScore != null) tvLiveScore.setText((score * 10) + " نقطة");
+        if (pb != null) pb.setProgress(Math.round(((idx + 1) * 100f) / total));
 
-        cardExplain.setVisibility(View.GONE);
-        btnNext.setVisibility(View.GONE);
+        final JSONObject q = questions.optJSONObject(idx);
+        if (q == null) return;
 
-        String[] letters = {"أ", "ب", "ج", "د"};
-        int textColor = ThakerStore.isDarkMode(this) ? 0xFFECFAF2 : 0xFF0F291E;
-        for (int i = 0; i < 4; i++) {
-            btnOpts[i].setEnabled(true);
-            btnOpts[i].setBackgroundResource(R.drawable.quiz_opt_default);
-            btnOpts[i].setTextColor(textColor);
-            btnOpts[i].setText(letters[i] + " )  " + q.options[i]);
-        }
+        TextView tvQ = findViewById(R.id.tv_question);
+        if (tvQ != null) tvQ.setText(q.optString("q"));
 
-        btnReviewPage.setText("📖 راجع ص " + q.reviewPage);
-        View.OnClickListener goBook = new View.OnClickListener() {
-            @Override public void onClick(View v) {
-                Intent i = new Intent(QuizActivity.this, LabActivity.class);
-                i.putExtra("html_asset", q.reviewAsset);
-                i.putExtra("start_page", q.reviewPage);
-                i.putExtra("start_tab", "reader");
-                startActivity(i);
-            }
-        };
-        btnReviewPage.setOnClickListener(goBook);
-        btnTryLab.setOnClickListener(goBook);
-    }
+        LinearLayout llOpts = findViewById(R.id.ll_options);
+        if (llOpts == null) return;
+        llOpts.removeAllViews();
 
-    private void handleAnswer(int selectedIdx) {
-        if (answered) return;
-        answered = true;
-        Question q = questions.get(curIndex);
+        JSONArray opts = q.optJSONArray("opts");
+        final int correctIdx = q.optInt("ans", 0);
+        float d = getResources().getDisplayMetrics().density;
 
-        for (Button b : btnOpts) b.setEnabled(false);
+        for (int i = 0; opts != null && i < opts.length(); i++) {
+            final int optIdx = i;
+            LinearLayout row = new LinearLayout(this);
+            row.setOrientation(LinearLayout.HORIZONTAL);
+            row.setGravity(Gravity.CENTER_VERTICAL);
+            row.setBackgroundResource(R.drawable.quiz_opt_idle);
+            row.setPadding((int)(14*d), (int)(13*d), (int)(14*d), (int)(13*d));
+            LinearLayout.LayoutParams rlp = new LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT);
+            rlp.bottomMargin = (int)(10 * d);
+            row.setLayoutParams(rlp);
 
-        if (selectedIdx == q.correctIdx) {
-            score++;
-            ThakerStore.removeWrongId(this, q.id);
-            btnOpts[selectedIdx].setBackgroundResource(R.drawable.quiz_opt_right);
-            btnOpts[selectedIdx].setTextColor(0xFF065F46);
-            btnOpts[selectedIdx].setText("✓  " + btnOpts[selectedIdx].getText());
-            tvExplainHeader.setText("✓ إجابة صحيحة! أحسنت");
-            tvExplainHeader.setTextColor(0xFF065F46);
-        } else {
-            ThakerStore.addWrongId(this, q.id);
-            btnOpts[selectedIdx].setBackgroundResource(R.drawable.quiz_opt_wrong);
-            btnOpts[selectedIdx].setTextColor(0xFF991B1B);
-            btnOpts[selectedIdx].setText("✕  " + btnOpts[selectedIdx].getText());
+            TextView letter = new TextView(this);
+            letter.setText(i < arLetters.length ? arLetters[i] : String.valueOf(i + 1));
+            letter.setTextSize(14);
+            letter.setGravity(Gravity.CENTER);
+            letter.setTypeface(FontUtil.getKufiBold(this));
+            letter.setBackgroundResource(R.drawable.pill_gray);
+            letter.setTextColor(ThemeUtil.resolveColor(this, R.attr.thakerPrimary, 0xFF059669));
+            letter.setLayoutParams(new LinearLayout.LayoutParams((int)(34*d), (int)(34*d)));
+            row.addView(letter);
 
-            btnOpts[q.correctIdx].setBackgroundResource(R.drawable.quiz_opt_right);
-            btnOpts[q.correctIdx].setTextColor(0xFF065F46);
-            btnOpts[q.correctIdx].setText("✓  " + btnOpts[q.correctIdx].getText());
-            tvExplainHeader.setText("✕ لماذا أخطأت؟ · الحل الصحيح");
-            tvExplainHeader.setTextColor(0xFF991B1B);
-        }
+            TextView optText = new TextView(this);
+            optText.setText(opts.optString(i));
+            optText.setTextSize(15);
+            optText.setTypeface(FontUtil.getSansMedium(this));
+            optText.setTextColor(ThemeUtil.resolveColor(this, R.attr.thakerTextPrimary, 0xFF0F172A));
+            LinearLayout.LayoutParams olp = new LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f);
+            olp.setMarginStart((int)(12*d));
+            optText.setLayoutParams(olp);
+            row.addView(optText);
 
-        tvScoreTop.setText("النقاط: " + score);
-        tvExplainBody.setText(q.explanation);
-        cardExplain.setVisibility(View.VISIBLE);
-        btnNext.setVisibility(View.VISIBLE);
-        btnNext.setText(curIndex == questions.size() - 1 ? "عرض النتيجة النهائية 🏆" : "السؤال التالي  ←");
-    }
+            row.setOnClickListener(v -> {
+                if (answered) return;
+                answered = true;
+                boolean isRight = (optIdx == correctIdx);
+                if (isRight) score++;
+                else if (!mistakesMode) ThakerStore.saveMistake(this, q);
 
-    private void showFinalResults() {
-        int total = Math.max(1, questions.size());
-        int pct = (score * 100) / total;
-        ThakerStore.setTaskDone(this, 2, true);
-        ThakerStore.bumpStudyStreak(this);
-
-        String unitKey = "phys_12".equals(quizSubject) ? "phys_u1" : ("bio_12".equals(quizSubject) ? "bio_u1" : ("quran".equals(quizSubject) ? "quran_s1" : "u9"));
-        ThakerStore.setUnitMastery(this, unitKey, pct >= 80 ? 3 : (pct >= 50 ? 2 : 1));
-
-        String gradeMsg = pct >= 85 ? "ممتاز! إتقان رائع 🌟" : (pct >= 60 ? "جيد جداً! واصل التقدم 👍" : "تحتاج مراجعة بسيطة، أخطاؤك محفوظة للتدرب 💪");
-        new AlertDialog.Builder(this)
-            .setTitle("النتيجة النهائية 🏆")
-            .setMessage("درجتك: " + score + " من " + total + " (" + pct + "%)\n\n" + gradeMsg)
-            .setPositiveButton("إعادة التدريب", new DialogInterface.OnClickListener() {
-                @Override public void onClick(DialogInterface dialog, int which) {
-                    curIndex = 0; score = 0; loadQuestions(); displayCurrentQuestion();
+                for (int j = 0; j < llOpts.getChildCount(); j++) {
+                    View child = llOpts.getChildAt(j);
+                    if (j == correctIdx) {
+                        child.setBackgroundResource(R.drawable.quiz_opt_right);
+                    } else if (j == optIdx) {
+                        child.setBackgroundResource(R.drawable.quiz_opt_wrong);
+                    }
                 }
-            })
-            .setNegativeButton("عودة", new DialogInterface.OnClickListener() {
-                @Override public void onClick(DialogInterface dialog, int which) { finish(); }
-            }).setCancelable(false).show();
+                TextView tvLive = findViewById(R.id.tv_quiz_score_live);
+                if (tvLive != null) tvLive.setText((score * 10) + " نقطة");
+
+                TextView expTitle = findViewById(R.id.tv_explain_title);
+                TextView expBody = findViewById(R.id.tv_explain_body);
+                if (expTitle != null) expTitle.setText(isRight ? "إجابة صحيحة! أحسنت" : "تعلّم القاعدة الصحيحة");
+                if (expBody != null) expBody.setText(q.optString("exp"));
+                if (boxExplain != null) boxExplain.setVisibility(View.VISIBLE);
+                if (btnNext != null) {
+                    ((Button) btnNext).setText(idx + 1 >= questions.length() ? "عرض النتيجة النهائية" : "السؤال التالي");
+                    btnNext.setVisibility(View.VISIBLE);
+                }
+            });
+            llOpts.addView(row);
+        }
+    }
+
+    private void showFinalResultScreen() {
+        int total = Math.max(1, questions.length());
+        int pct = Math.round((score * 100f) / total);
+        if (!mistakesMode) {
+            ThakerStore.recordQuizResult(this, subjKey, score, total);
+        } else if (score == total) {
+            ThakerStore.clearMistakes(this);
+        }
+
+        findViewById(R.id.ll_quiz_play).setVisibility(View.GONE);
+        findViewById(R.id.ll_quiz_result).setVisibility(View.VISIBLE);
+
+        RingProgressView ring = findViewById(R.id.ring_quiz_score);
+        TextView tvPct = findViewById(R.id.tv_result_pct);
+        TextView tvTitle = findViewById(R.id.tv_result_title);
+        TextView tvSub = findViewById(R.id.tv_result_subtitle);
+        TextView tvCor = findViewById(R.id.tv_result_correct);
+        TextView tvWrg = findViewById(R.id.tv_result_wrong);
+        Button btnMist = findViewById(R.id.btn_result_review_mistakes);
+
+        if (ring != null) ring.setProgress(pct);
+        if (tvPct != null) tvPct.setText(pct + "%");
+        if (tvTitle != null) tvTitle.setText(pct >= 80 ? "ممتاز! تفوق باهر" : (pct >= 50 ? "أداء جيد! استمر بالتقدم" : "تحتاج مراجعة مركزة"));
+        if (tvSub != null) tvSub.setText("حصلت على " + score + " من أصل " + total + " أسئلة صحيحة");
+        if (tvCor != null) tvCor.setText(String.valueOf(score));
+        if (tvWrg != null) tvWrg.setText(String.valueOf(total - score));
+
+        if (btnMist != null) {
+            int rem = ThakerStore.getMistakes(this).length();
+            if (rem > 0 && !mistakesMode) {
+                btnMist.setVisibility(View.VISIBLE);
+                btnMist.setOnClickListener(v -> {
+                    Intent i = new Intent(this, QuizActivity.class);
+                    i.putExtra("mode", "mistakes");
+                    startActivity(i);
+                    finish();
+                });
+            } else {
+                btnMist.setVisibility(View.GONE);
+            }
+        }
     }
 }
-""")
+''')
+    print("✓ Wrote V2/V3 Flagship Java Screens (SubjectCatalog, Main, Subject, Progress, Summary, Quiz).")

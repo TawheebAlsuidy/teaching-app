@@ -2,14 +2,13 @@ package com.thaker.app;
 
 import android.app.Activity;
 import android.app.AlertDialog;
-import android.content.DialogInterface;
 import android.content.Intent;
 import android.os.Bundle;
+import android.text.Editable;
+import android.text.TextWatcher;
 import android.view.Gravity;
-import android.view.MotionEvent;
 import android.view.View;
-import android.view.animation.DecelerateInterpolator;
-import android.widget.CompoundButton;
+import android.widget.Button;
 import android.widget.EditText;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
@@ -17,574 +16,634 @@ import android.widget.ProgressBar;
 import android.widget.Switch;
 import android.widget.TextView;
 import android.widget.Toast;
-import java.util.Calendar;
-import java.util.List;
+import org.json.JSONArray;
+import org.json.JSONObject;
 
 public class MainActivity extends Activity {
-
-    private String currentTab = "home";
-    private View pageHome, pageSubjects, pageLibrary, pageBookmarks, pageSettings;
-    private TextView tvGreeting, tvCountdown, tvResumeTitle, tvResumeSubtitle, tvResumePct, btnStreakPill;
-    private ProgressBar progResume;
-    private TextView chkTask1, chkTask2;
-    private LinearLayout homeSubjectsContainer, allSubjectsContainer, libraryContainer, bookmarksContainer, settingsContainer;
-    private float dp;
-    private int tileEnterIndex;
+    private int currentTabId = R.id.nav_home;
+    private String homeStageView = "sec";
+    private String subjFilterCat = "all";
+    private String libFilterCat = "all";
+    private String subjSearchQ = "";
+    private String libSearchQ = "";
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         ThemeUtil.apply(this);
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_main);
-        dp = getResources().getDisplayMetrics().density;
+        FontUtil.applyArabicFont(this);
+        ThakerStore.recordDailyActivity(this);
 
-        pageHome = findViewById(R.id.page_home);
-        pageSubjects = findViewById(R.id.page_subjects);
-        pageLibrary = findViewById(R.id.page_library);
-        pageBookmarks = findViewById(R.id.page_bookmarks);
-        pageSettings = findViewById(R.id.page_settings);
+        homeStageView = ThakerStore.getStage(this);
 
-        tvGreeting = findViewById(R.id.tv_home_greeting);
-        tvCountdown = findViewById(R.id.tv_home_countdown);
-        tvResumeTitle = findViewById(R.id.tv_resume_title);
-        tvResumeSubtitle = findViewById(R.id.tv_resume_subtitle);
-        tvResumePct = findViewById(R.id.tv_resume_pct);
-        progResume = findViewById(R.id.prog_resume_bar);
-        btnStreakPill = findViewById(R.id.btn_home_streak_pill);
-
-        chkTask1 = findViewById(R.id.chk_task_1);
-        chkTask2 = findViewById(R.id.chk_task_2);
-
-        homeSubjectsContainer = findViewById(R.id.home_subjects_container);
-        allSubjectsContainer = findViewById(R.id.all_subjects_container);
-        libraryContainer = findViewById(R.id.library_container);
-        bookmarksContainer = findViewById(R.id.bookmarks_container);
-        settingsContainer = findViewById(R.id.settings_container);
-
-        View.OnClickListener openProgress = new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                startActivity(new Intent(MainActivity.this, ProgressActivity.class));
-            }
-        };
-        findViewById(R.id.btn_home_avatar).setOnClickListener(openProgress);
-        findViewById(R.id.btn_home_progress_bell).setOnClickListener(openProgress);
-        btnStreakPill.setOnClickListener(openProgress);
-
-        findViewById(R.id.btn_resume_reading).setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                openLastRead();
-            }
-        });
-
-        findViewById(R.id.card_task_1).setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                boolean next = !ThakerStore.isTaskDone(MainActivity.this, 1);
-                ThakerStore.setTaskDone(MainActivity.this, 1, next);
-                if (next) ThakerStore.bumpStudyStreak(MainActivity.this);
-                refreshHomeHeaderAndTasks();
-            }
-        });
-        findViewById(R.id.card_task_2).setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                boolean next = !ThakerStore.isTaskDone(MainActivity.this, 2);
-                ThakerStore.setTaskDone(MainActivity.this, 2, next);
-                if (next) ThakerStore.bumpStudyStreak(MainActivity.this);
-                refreshHomeHeaderAndTasks();
-            }
-        });
-
-        findViewById(R.id.btn_view_all_subjects).setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                switchTab("subjects");
-            }
-        });
-
-        String reqTab = getIntent().getStringExtra("open_tab");
-        if (reqTab != null && !reqTab.isEmpty()) currentTab = reqTab;
-        refreshAllTabs();
-        switchTab(currentTab);
-    }
-
-    @Override
-    protected void onNewIntent(Intent intent) {
-        super.onNewIntent(intent);
-        setIntent(intent);
-        String reqTab = intent.getStringExtra("open_tab");
-        if (reqTab != null && !reqTab.isEmpty()) {
-            switchTab(reqTab);
-        }
+        NavBarHelper.setup(this, R.id.nav_home, this::switchTab);
+        setupHeaderActions();
+        setupHeroLabs();
+        setupStageSwitcher();
+        setupSearchAndFilters();
+        setupSettingsView();
+        refreshAllDynamicViews();
     }
 
     @Override
     protected void onResume() {
         super.onResume();
-        refreshAllTabs();
+        refreshAllDynamicViews();
     }
 
-    private void switchTab(String tab) {
-        currentTab = tab;
-        pageHome.setVisibility("home".equals(tab) ? View.VISIBLE : View.GONE);
-        pageSubjects.setVisibility("subjects".equals(tab) ? View.VISIBLE : View.GONE);
-        pageLibrary.setVisibility("library".equals(tab) ? View.VISIBLE : View.GONE);
-        pageBookmarks.setVisibility("bookmarks".equals(tab) ? View.VISIBLE : View.GONE);
-        pageSettings.setVisibility("settings".equals(tab) ? View.VISIBLE : View.GONE);
+    private void switchTab(int tabId) {
+        currentTabId = tabId;
+        int[] viewIds = { R.id.view_home, R.id.view_subjects, R.id.view_library, R.id.view_bookmarks, R.id.view_settings };
+        int[] tabIds  = { R.id.nav_home,  R.id.nav_subjects,  R.id.nav_library,  R.id.nav_bookmarks,  R.id.nav_settings };
+        for (int i = 0; i < viewIds.length; i++) {
+            View v = findViewById(viewIds[i]);
+            if (v != null) v.setVisibility(tabIds[i] == tabId ? View.VISIBLE : View.GONE);
+        }
+        NavBarHelper.updateActive(this, tabId);
+        if (tabId == R.id.nav_bookmarks) populateBookmarks();
+        if (tabId == R.id.nav_subjects) populateSubjectsTab();
+        if (tabId == R.id.nav_library) populateLibraryTab();
+    }
 
-        NavBarHelper.setup(this, tab, new NavBarHelper.TabListener() {
-            @Override
-            public void onTabSelected(String tabKey) {
-                switchTab(tabKey);
+    private void setupHeaderActions() {
+        View btnSearch = findViewById(R.id.btn_top_search);
+        if (btnSearch != null) btnSearch.setOnClickListener(v -> {
+            switchTab(R.id.nav_subjects);
+            EditText et = findViewById(R.id.et_search_subjects);
+            if (et != null) et.requestFocus();
+        });
+
+        View btnProg = findViewById(R.id.btn_top_progress);
+        if (btnProg != null) btnProg.setOnClickListener(v -> startActivity(new Intent(this, ProgressActivity.class)));
+
+        View btnDark = findViewById(R.id.btn_top_dark);
+        ImageView ivDark = findViewById(R.id.iv_top_dark_icon);
+        if (ivDark != null) ivDark.setImageResource(ThakerStore.isDark(this) ? R.drawable.ic_sun : R.drawable.ic_moon);
+        if (btnDark != null) btnDark.setOnClickListener(v -> {
+            ThakerStore.setDark(this, !ThakerStore.isDark(this));
+            recreate();
+        });
+
+        View btnCountdown = findViewById(R.id.btn_countdown_pill);
+        if (btnCountdown != null) btnCountdown.setOnClickListener(v -> showNumberEditDialog("تحديث الأيام المتبقية للامتحان", ThakerStore.getDaysLeft(this), val -> {
+            ThakerStore.setDaysLeft(this, val);
+            refreshHeaderAndResume();
+        }));
+
+        View qProg = findViewById(R.id.btn_quick_progress);
+        if (qProg != null) qProg.setOnClickListener(v -> startActivity(new Intent(this, ProgressActivity.class)));
+
+        View qMistakes = findViewById(R.id.btn_quick_mistakes);
+        if (qMistakes != null) qMistakes.setOnClickListener(v -> {
+            if (ThakerStore.getMistakes(this).length() == 0) {
+                Toast.makeText(this, "رائع! بنك الأخطاء فارغ حالياً", Toast.LENGTH_SHORT).show();
+            } else {
+                Intent i = new Intent(this, QuizActivity.class);
+                i.putExtra("mode", "mistakes");
+                startActivity(i);
             }
         });
-    }
 
-    private void refreshAllTabs() {
-        refreshHomeHeaderAndTasks();
-        buildHomeSubjectsGrid();
-        buildAllSubjectsTab();
-        buildLibraryTab();
-        buildBookmarksTab();
-        buildSettingsTab();
-    }
-
-    private void refreshHomeHeaderAndTasks() {
-        int hour = Calendar.getInstance().get(Calendar.HOUR_OF_DAY);
-        String salutation = (hour >= 4 && hour < 12) ? "صباح الخير يا " : "مساء الخير يا ";
-        tvGreeting.setText(salutation + ThakerStore.getStudentName(this));
-
-        String cert = ThakerStore.getStage(this) == 1 ? "امتحان الثانوية العامة" : "امتحان الشهادة الأساسية";
-        tvCountdown.setText("📅 باقي " + ThakerStore.getExamDaysLeft(this) + " يوماً على " + cert);
-
-        tvResumeTitle.setText(ThakerStore.getLastTitle(this));
-        tvResumeSubtitle.setText(ThakerStore.getLastSubtitle(this));
-        int pct = ThakerStore.getLastPct(this);
-        progResume.setProgress(pct);
-        tvResumePct.setText(pct + "% من الجزء");
-
-        btnStreakPill.setText("🔥 " + ThakerStore.getStreakDays(this) + " من " + ThakerStore.getWeeklyGoal(this) + " أيام");
-
-        boolean t1 = ThakerStore.isTaskDone(this, 1);
-        chkTask1.setBackgroundResource(t1 ? R.drawable.pill_mint : R.drawable.pill_gray);
-        chkTask1.setText(t1 ? "✓" : "");
-
-        boolean t2 = ThakerStore.isTaskDone(this, 2);
-        chkTask2.setBackgroundResource(t2 ? R.drawable.pill_mint : R.drawable.pill_gray);
-        chkTask2.setText(t2 ? "✓" : "");
-    }
-
-    private void openLastRead() {
-        String type = ThakerStore.getLastType(this);
-        String target = ThakerStore.getLastAsset(this);
-        int pg = ThakerStore.getLastPage(this);
-        if ("pdf".equals(type)) {
-            Intent i = new Intent(this, BookViewerActivity.class);
-            i.putExtra("book_key", target);
-            i.putExtra("start_page", Math.max(0, pg - 1));
+        View qSummary = findViewById(R.id.btn_quick_summary);
+        if (qSummary != null) qSummary.setOnClickListener(v -> {
+            String[] res = ThakerStore.getLastResume(this);
+            Intent i = new Intent(this, SummaryActivity.class);
+            i.putExtra("subject_key", res[0]);
             startActivity(i);
-        } else {
-            Intent i = new Intent(this, LabActivity.class);
-            i.putExtra("html_asset", target);
-            i.putExtra("start_page", pg);
-            i.putExtra("start_tab", "reader");
-            startActivity(i);
-        }
-    }
-
-    private void buildHomeSubjectsGrid() {
-        homeSubjectsContainer.removeAllViews();
-        tileEnterIndex = 0;
-        if (ThakerStore.getStage(this) == 0) {
-            LinearLayout row = makeRow();
-            row.addView(makeSubjectTile("العلوم", "جزءان · تفاعلي 3D", R.drawable.ic_cover_science, R.drawable.card_mint_tint, "science", true));
-            row.addView(makeSpace(10));
-            row.addView(makeSubjectTile("الرياضيات", "جزءان · هندسة وجبر", R.drawable.ic_cover_math, R.drawable.card_cream_tint, "math", true));
-            homeSubjectsContainer.addView(row);
-        } else {
-            LinearLayout row1 = makeRow();
-            row1.addView(makeSubjectTile("الكيمياء 3D", "كتاب + معمل 10 تجارب", R.drawable.ic_cover_chem, R.drawable.card_mint_tint, "chemistry", true));
-            row1.addView(makeSpace(10));
-            row1.addView(makeSubjectTile("الفيزياء 3D", "منهج تفاعلي", R.drawable.ic_cover_physics, R.drawable.card_cream_tint, "physics", true));
-            homeSubjectsContainer.addView(row1);
-
-            LinearLayout row2 = makeRow();
-            row2.setPadding(0, (int) (10 * dp), 0, 0);
-            row2.addView(makeSubjectTile("الأحياء 3D", "منهج تفاعلي", R.drawable.ic_cover_bio, R.drawable.card_mint_tint, "biology", true));
-            row2.addView(makeSpace(10));
-            row2.addView(makeSubjectTile("الرياضيات 3D", "250 صفحة + 13 مجسماً", R.drawable.ic_cover_math12, R.drawable.card_white_rounded, "math12", true));
-            homeSubjectsContainer.addView(row2);
-
-            LinearLayout row3 = makeRow();
-            row3.setPadding(0, (int) (10 * dp), 0, 0);
-            row3.addView(makeSubjectTile("الأدب والنصوص", "212 صفحة + تحليل جمالي", R.drawable.ic_cover_literature, R.drawable.card_cream_tint, "arabic_lit", true));
-            row3.addView(makeSpace(10));
-            row3.addView(makeSubjectTile("القرآن الكريم", "188 ص + الحصري + تقويمات", R.drawable.ic_cover_quran, R.drawable.card_mint_tint, "quran", true));
-            homeSubjectsContainer.addView(row3);
-
-            LinearLayout row4 = makeRow();
-            row4.setPadding(0, (int) (10 * dp), 0, 0);
-            row4.addView(makeSubjectTile("القراءة", "109 صفحات + 15 نصاً", R.drawable.ic_cover_reading, R.drawable.card_mint_tint, "arabic_reading", true));
-            row4.addView(makeSpace(10));
-            row4.addView(makeSubjectTile("النحو والصرف", "203 صفحات + 31 درساً", R.drawable.ic_cover_grammar, R.drawable.card_cream_tint, "arabic_grammar", true));
-            homeSubjectsContainer.addView(row4);
-        }
-    }
-
-    private void buildAllSubjectsTab() {
-        allSubjectsContainer.removeAllViews();
-        tileEnterIndex = 0;
-        addSectionTitle(allSubjectsContainer, "📚 موادي الدراسية");
-        addMutedSub(allSubjectsContainer, "اختر أي مادة لفتح كتبها وملخصاتها واختباراتها");
-
-        addSubSectionLabel(allSubjectsContainer, "المرحلة الإعدادية (الصف التاسع)");
-        LinearLayout r1 = makeRow();
-        r1.addView(makeSubjectTile("العلوم", "15 وحدة · تفاعلي + PDF", R.drawable.ic_cover_science, R.drawable.card_mint_tint, "science", true));
-        r1.addView(makeSpace(10));
-        r1.addView(makeSubjectTile("الرياضيات", "الجبر + الدائرة والمثلثات", R.drawable.ic_cover_math, R.drawable.card_cream_tint, "math", true));
-        allSubjectsContainer.addView(r1);
-
-        addSubSectionLabel(allSubjectsContainer, "المرحلة الثانوية (الثالث الثانوي العلمي)");
-        LinearLayout r2 = makeRow();
-        r2.addView(makeSubjectTile("الكيمياء 3D", "187 صفحة + معمل 10 تجارب", R.drawable.ic_cover_chem, R.drawable.card_mint_tint, "chemistry", true));
-        r2.addView(makeSpace(10));
-        r2.addView(makeSubjectTile("الفيزياء 3D", "213 صفحة + معمل 18 تجربة", R.drawable.ic_cover_physics, R.drawable.card_cream_tint, "physics", true));
-        allSubjectsContainer.addView(r2);
-
-        LinearLayout r3 = makeRow();
-        r3.setPadding(0, (int) (10 * dp), 0, 0);
-        r3.addView(makeSubjectTile("الأحياء 3D", "219 صفحة + معمل 18 تجربة", R.drawable.ic_cover_bio, R.drawable.card_mint_tint, "biology", true));
-        r3.addView(makeSpace(10));
-        r3.addView(makeSubjectTile("الرياضيات 3D", "250 صفحة + معمل 13 مجسماً", R.drawable.ic_cover_math12, R.drawable.card_white_rounded, "math12", true));
-        allSubjectsContainer.addView(r3);
-
-        LinearLayout r4 = makeRow();
-        r4.setPadding(0, (int) (10 * dp), 0, 0);
-        r4.addView(makeSubjectTile("الأدب والنصوص", "212 صفحة + 36 تحليلاً جمالياً", R.drawable.ic_cover_literature, R.drawable.card_cream_tint, "arabic_lit", true));
-        r4.addView(makeSpace(10));
-        r4.addView(makeSubjectTile("القرآن الكريم", "188 ص + 120 تلاوة للحصري", R.drawable.ic_cover_quran, R.drawable.card_mint_tint, "quran", true));
-        allSubjectsContainer.addView(r4);
-
-        LinearLayout r5 = makeRow();
-        r5.setPadding(0, (int) (10 * dp), 0, 0);
-        r5.addView(makeSubjectTile("القراءة", "109 صفحات · 15 نصاً · فهرس ذكي", R.drawable.ic_cover_reading, R.drawable.card_mint_tint, "arabic_reading", true));
-        r5.addView(makeSpace(10));
-        r5.addView(makeSubjectTile("النحو والصرف", "203 صفحات · 31 درساً · تقويمات", R.drawable.ic_cover_grammar, R.drawable.card_cream_tint, "arabic_grammar", true));
-        allSubjectsContainer.addView(r5);
-    }
-
-    private void buildLibraryTab() {
-        libraryContainer.removeAllViews();
-        addSectionTitle(libraryContainer, "📖 المكتبة الشاملة");
-        addMutedSub(libraryContainer, "جميع الكتب التفاعلية 3D والملفات الرسمية بلا إنترنت");
-
-        LinearLayout progBanner = makeListCard("📊 تقدمي وخريطة الإتقان", "تابع هدفك الأسبوعي، وحداتك المتقنة، وأخطاءك للمراجعة", R.drawable.card_mint_tint);
-        progBanner.setOnClickListener(new View.OnClickListener() {
-            @Override public void onClick(View v) { startActivity(new Intent(MainActivity.this, ProgressActivity.class)); }
         });
-        libraryContainer.addView(progBanner);
 
-        addSubSectionLabel(libraryContainer, "الكتب التفاعلية المطوّرة 3D (إصدار 2.0)");
-        addHtmlBookItem("🧪 العلوم 9 - الجزء الثاني التفاعلي (148 صفحة)", "شروح مفصلة، تجارب 3D متحركة، ملخصات واختبارات", "thaker-interactive-book.html");
-        addHtmlBookItem("⚗️ الكيمياء 12 التفاعلي (187 صفحة + معمل)", "العناصر الانتقالية، الكيمياء الحرارية والكهربية، النووية والعضوية", "chemistry-12th-book.html");
-        addHtmlBookItem("⚡ الفيزياء 12 التفاعلي (213 صفحة)", "كمية التحرك، التيار المتردد، الذرة والفيزياء النووية", "physics-12th-book.html");
-        addHtmlBookItem("🔬 معمل الفيزياء التفاعلي 3D (18 تجربة)", "تطبيقات تفاعلية متدرجة الخطوات لجميع وحدات الفيزياء 1–9", "physics-12th-lab.html");
-        addHtmlBookItem("🧬 الأحياء 12 التفاعلي (219 صفحة)", "الجهاز العصبي، الوراثة، DNA والتقانة الحيوية", "biology-12th-book.html");
-        addHtmlBookItem("🧪 معمل الأحياء التفاعلي 3D (18 تجربة)", "تطبيقات تفاعلية متدرجة الخطوات لجميع وحدات الأحياء 1–8", "biology-12th-lab.html");
-        addHtmlBookItem("📐 الرياضيات 12 التفاعلي (250 صفحة + حلول)", "الأعداد المركبة، القطوع، الهندسة الفضائية، الاحتمالات، المشتقات والتكامل", "math-12th-book.html");
-        addHtmlBookItem("🧊 معمل الرياضيات التفاعلي 3D (13 مجسماً)", "مستوى أرغاند، القطوع، المجسمات، الاحتمالات، المشتقات والتكامل", "math-12th-lab.html");
-        addHtmlBookItem("الأدب والنصوص 12 التفاعلي (212 صفحة)", "36 موضوعاً، تحليل جمالي، بطاقات نصوص، وفهرس النقد الأدبي", "arabic-literature-12th-book.html");
-        addHtmlBookItem("📘 القراءة 12 التفاعلية (109 صفحات)", "15 نصاً مقرراً، شروح مستخرجة من الكتاب، نقاط تفاعلية وتقويمات", "arabic-reading-12th-book.html");
-        addHtmlBookItem("📗 النحو والصرف 12 التفاعلي (203 صفحات)", "31 درساً، أمثلة وإعراب، شروح وتقويمات مرتبطة بالصفحات الأصلية", "arabic-grammar-12th-book.html");
-        addHtmlBookItem("🕌 القرآن الكريم وعلومه 12 التفاعلي (188 صفحة)", "سورة النور، علوم القرآن، التلاوة والتجويد، 120 تلاوة للحصري", "quran-12th-book.html");
-        addHtmlBookItem("🕋 الإيمان 12 التفاعلي", "أصول الإيمان والغيب واليوم الآخر مع الشروح والتقويمات", "iman-12th-book.html");
-        addHtmlBookItem("📜 الحديث 12 التفاعلي", "الأحاديث المقررة وعلوم الحديث مع الشرح والتطبيق", "hadith-12th-book.html");
-        addHtmlBookItem("⚖️ الفقه 12 التفاعلي", "أحكام المعاملات والأسرة والجنايات مع التقويمات", "fikh-12th-book.html");
-        addHtmlBookItem("🌿 السيرة 12 التفاعلي (86 صفحة)", "12 درساً في السيرة النبوية مع الأهداف والتحليل", "sirah-12th-book.html");
-        addHtmlBookItem("⚗️ مختبر الكيمياء 3D (10 تجارب تفاعلية)", "معمل كيمياء ثلاثي الأبعاد مربوط مباشرة بكتاب الكيمياء", "chem-lab-book.html");
-        addHtmlBookItem("🔬 المعمل التفاعلي 3D لعلوم التاسع", "13 درساً وتجربة علمية ثلاثية الأبعاد", "science-9th-book.html");
-        addHtmlBookItem("📐 كتاب الرياضيات التفاعلي 3D (التاسع)", "نماذج هندسية تفاعلية للمبرهنات والدائرة", "math-9th-book.html");
-
-        addSubSectionLabel(libraryContainer, "الكتب المدرسية الرسمية الكاملة (PDF)");
-        addPdfBookItem("📘 العلوم 9 - الجزء الأول (PDF الرسمي)", "sci_p1");
-        addPdfBookItem("📗 العلوم 9 - الجزء الثاني (PDF الرسمي)", "sci_p2");
-        addPdfBookItem("📙 الرياضيات 9 - الجزء الأول (PDF الرسمي)", "math_p1");
-        addPdfBookItem("📕 الرياضيات 9 - الجزء الثاني (PDF الرسمي)", "math_p2");
+        View btnExplore = findViewById(R.id.btn_explore_books);
+        if (btnExplore != null) btnExplore.setOnClickListener(v -> switchTab(R.id.nav_library));
     }
 
-    private void buildBookmarksTab() {
-        bookmarksContainer.removeAllViews();
-        addSectionTitle(bookmarksContainer, "⭐ المفضلة");
-        addMutedSub(bookmarksContainer, "الدروس والملخصات التي حفظتها للوصول السريع");
+    private void setupHeroLabs() {
+        int[][] pills = {
+            { R.id.pill_lab_chem, 0 },
+            { R.id.pill_lab_phys, 1 },
+            { R.id.pill_lab_bio,  2 },
+            { R.id.pill_lab_math, 3 }
+        };
+        final String[] files = { "chem-lab-book.html", "physics-12th-lab.html", "biology-12th-lab.html", "math-12th-lab.html" };
+        final String[] titles = { "مختبر الكيمياء ثلاثي الأبعاد", "مختبر الفيزياء ثلاثي الأبعاد", "مختبر الأحياء ثلاثي الأبعاد", "مختبر الرياضيات ثلاثي الأبعاد" };
+        for (final int[] p : pills) {
+            View v = findViewById(p[0]);
+            if (v != null) {
+                v.setOnClickListener(view -> SubjectCatalog.openTarget(this, "html", files[p[1]], titles[p[1]]));
+            }
+        }
+    }
 
-        List<String> list = ThakerStore.getBookmarks(this);
-        if (list.isEmpty()) {
-            LinearLayout empty = makeListCard("لا توجد عناصر محفوظة بعد", "اضغط على زر (⭐ احفظ) في صفحة أي ملخص أو كتاب لإضافتها هنا.", R.drawable.card_white_rounded);
-            empty.setOnClickListener(new View.OnClickListener() {
-                @Override public void onClick(View v) {
-                    Intent i = new Intent(MainActivity.this, SummaryActivity.class);
-                    i.putExtra("summary_subject", "science");
-                    startActivity(i);
+    private void setupStageSwitcher() {
+        final TextView bSec = findViewById(R.id.btn_home_seg_sec);
+        final TextView bPrep = findViewById(R.id.btn_home_seg_prep);
+        View.OnClickListener switcher = v -> {
+            homeStageView = (v.getId() == R.id.btn_home_seg_sec) ? "sec" : "prep";
+            ThakerStore.setStage(this, homeStageView);
+            styleStageSwitcher();
+            populateHomeSections();
+            refreshHeaderAndResume();
+        };
+        if (bSec != null) bSec.setOnClickListener(switcher);
+        if (bPrep != null) bPrep.setOnClickListener(switcher);
+        styleStageSwitcher();
+    }
+
+    private void styleStageSwitcher() {
+        TextView bSec = findViewById(R.id.btn_home_seg_sec);
+        TextView bPrep = findViewById(R.id.btn_home_seg_prep);
+        boolean isSec = "sec".equals(homeStageView);
+        int white = 0xFFFFFFFF;
+        int secColor = ThemeUtil.resolveColor(this, R.attr.thakerTextSecondary, 0xFF475569);
+        if (bSec != null) {
+            bSec.setBackgroundResource(isSec ? R.drawable.bg_segment_active : 0);
+            bSec.setTextColor(isSec ? white : secColor);
+        }
+        if (bPrep != null) {
+            bPrep.setBackgroundResource(!isSec ? R.drawable.bg_segment_active : 0);
+            bPrep.setTextColor(!isSec ? white : secColor);
+        }
+    }
+
+    private void refreshAllDynamicViews() {
+        refreshHeaderAndResume();
+        populateHomeSections();
+        populateSubjectsTab();
+        populateLibraryTab();
+        populateBookmarks();
+        refreshSettingsLabels();
+    }
+
+    private void refreshHeaderAndResume() {
+        TextView tvGreet = findViewById(R.id.tv_greeting);
+        TextView tvStage = findViewById(R.id.tv_stage_badge);
+        TextView tvCount = findViewById(R.id.tv_countdown);
+        TextView tvStreak = findViewById(R.id.tv_home_streak);
+        TextView tvGoal = findViewById(R.id.tv_home_goal_progress);
+        ProgressBar pbGoal = findViewById(R.id.pb_home_goal);
+
+        if (tvGreet != null) tvGreet.setText("أهلاً يا " + ThakerStore.getName(this) + "!");
+        if (tvStage != null) tvStage.setText("sec".equals(homeStageView) ? "الثالث الثانوي • طريق التميز" : "الصف التاسع الأساسي • أساس التفوق");
+        if (tvCount != null) tvCount.setText("متبقي " + ThakerStore.getDaysLeft(this) + " يوماً للامتحان");
+        if (tvStreak != null) tvStreak.setText("سلسلتك: " + ThakerStore.getStreak(this) + " يوم");
+
+        int goalTarget = ThakerStore.getDailyGoalTarget(this);
+        int goalSolved = ThakerStore.getDailySolvedToday(this);
+        if (tvGoal != null) tvGoal.setText("الهدف اليومي: " + goalSolved + " من " + goalTarget + " سؤالاً");
+        if (pbGoal != null) pbGoal.setProgress(Math.min(100, Math.round((goalSolved * 100f) / Math.max(1, goalTarget))));
+
+        final String[] res = ThakerStore.getLastResume(this);
+        SubjectCatalog.Info info = SubjectCatalog.find(res[0]);
+        ImageView ivCover = findViewById(R.id.iv_resume_cover);
+        TextView tvSubj = findViewById(R.id.tv_resume_subject);
+        TextView tvUnit = findViewById(R.id.tv_resume_unit);
+        TextView tvPct = findViewById(R.id.tv_resume_pct);
+        ProgressBar pbRes = findViewById(R.id.pb_resume);
+        Button btnRes = findViewById(R.id.btn_resume_book);
+        final ImageView btnBm = findViewById(R.id.btn_resume_bookmark);
+
+        if (ivCover != null) ivCover.setImageResource(info.coverRes);
+        if (tvSubj != null) tvSubj.setText(res[1]);
+        if (tvUnit != null) tvUnit.setText(res[2]);
+        int pct = 20;
+        try { pct = Integer.parseInt(res[5]); } catch (Exception ignored) {}
+        if (tvPct != null) tvPct.setText(pct + "%");
+        if (pbRes != null) pbRes.setProgress(pct);
+        if (btnRes != null) btnRes.setOnClickListener(v -> SubjectCatalog.openTarget(this, res[3], res[4], res[1]));
+
+        if (btnBm != null) {
+            boolean saved = ThakerStore.isBookmarkSaved(this, res[4]);
+            btnBm.setImageResource(saved ? R.drawable.ic_bookmark_star : R.drawable.ic_bookmark_outline);
+            btnBm.setOnClickListener(v -> {
+                boolean nowSaved = ThakerStore.toggleBookmark(this, res[1], res[2], res[3], res[4]);
+                btnBm.setImageResource(nowSaved ? R.drawable.ic_bookmark_star : R.drawable.ic_bookmark_outline);
+                Toast.makeText(this, nowSaved ? "تم الحفظ في المحفوظات" : "أُزيل من المحفوظات", Toast.LENGTH_SHORT).show();
+            });
+        }
+    }
+
+    private void populateHomeSections() {
+        LinearLayout sec12 = findViewById(R.id.ll_grade12_section);
+        LinearLayout sec9 = findViewById(R.id.ll_grade9_section);
+        LinearLayout c12 = findViewById(R.id.ll_grade12_cards);
+        LinearLayout c9 = findViewById(R.id.ll_grade9_cards);
+        boolean isSec = "sec".equals(homeStageView);
+
+        if (sec12 != null) sec12.setVisibility(isSec ? View.VISIBLE : View.GONE);
+        if (sec9 != null) sec9.setVisibility(!isSec ? View.VISIBLE : View.GONE);
+
+        if (c12 != null && isSec) {
+            c12.removeAllViews();
+            for (SubjectCatalog.Info info : SubjectCatalog.byStage("sec")) {
+                c12.addView(buildSubjectCard(info, false));
+            }
+        }
+        if (c9 != null && !isSec) {
+            c9.removeAllViews();
+            for (SubjectCatalog.Info info : SubjectCatalog.byStage("prep")) {
+                c9.addView(buildSubjectCard(info, false));
+            }
+        }
+    }
+
+    private void setupSearchAndFilters() {
+        final EditText etSubj = findViewById(R.id.et_search_subjects);
+        final View clrSubj = findViewById(R.id.btn_clear_search_subjects);
+        if (etSubj != null) {
+            etSubj.addTextChangedListener(new TextWatcher() {
+                public void beforeTextChanged(CharSequence s, int a, int b, int c) {}
+                public void onTextChanged(CharSequence s, int a, int b, int c) {}
+                public void afterTextChanged(Editable s) {
+                    subjSearchQ = s.toString().trim();
+                    if (clrSubj != null) clrSubj.setVisibility(subjSearchQ.isEmpty() ? View.GONE : View.VISIBLE);
+                    populateSubjectsTab();
                 }
             });
-            bookmarksContainer.addView(empty);
-        } else {
-            for (String item : list) {
-                final String[] parts = item.split("\\|");
-                String label = parts.length > 0 ? parts[0] : item;
-                final String kind = parts.length > 1 ? parts[1] : "summary";
-                final String target = parts.length > 2 ? parts[2] : "science";
-                LinearLayout card = makeListCard("⭐ " + label, "اضغط للفتح مباشرة", R.drawable.card_white_rounded);
-                card.setOnClickListener(new View.OnClickListener() {
-                    @Override public void onClick(View v) {
-                        if ("html".equals(kind)) {
-                            Intent i = new Intent(MainActivity.this, LabActivity.class);
-                            i.putExtra("html_asset", target);
-                            startActivity(i);
-                        } else {
-                            Intent i = new Intent(MainActivity.this, SummaryActivity.class);
-                            i.putExtra("summary_subject", target);
-                            startActivity(i);
-                        }
-                    }
-                });
-                bookmarksContainer.addView(card);
-            }
+        }
+        if (clrSubj != null) clrSubj.setOnClickListener(v -> { if (etSubj != null) etSubj.setText(""); });
+
+        final EditText etLib = findViewById(R.id.et_search_library);
+        final View clrLib = findViewById(R.id.btn_clear_search_library);
+        if (etLib != null) {
+            etLib.addTextChangedListener(new TextWatcher() {
+                public void beforeTextChanged(CharSequence s, int a, int b, int c) {}
+                public void onTextChanged(CharSequence s, int a, int b, int c) {}
+                public void afterTextChanged(Editable s) {
+                    libSearchQ = s.toString().trim();
+                    if (clrLib != null) clrLib.setVisibility(libSearchQ.isEmpty() ? View.GONE : View.VISIBLE);
+                    populateLibraryTab();
+                }
+            });
+        }
+        if (clrLib != null) clrLib.setOnClickListener(v -> { if (etLib != null) etLib.setText(""); });
+
+        renderFilterChips(R.id.ll_subjects_filter_chips, true);
+        renderFilterChips(R.id.ll_library_filter_chips, false);
+    }
+
+    private void renderFilterChips(final int containerId, final boolean isSubjects) {
+        LinearLayout ll = findViewById(containerId);
+        if (ll == null) return;
+        ll.removeAllViews();
+        String[][] chips = {
+            { "all", "الكل" },
+            { "science", "علمية" },
+            { "arabic", "لغة عربية" },
+            { "islamic", "شرعية" },
+            { "prep", "الصف التاسع" }
+        };
+        String activeKey = isSubjects ? subjFilterCat : libFilterCat;
+        float d = getResources().getDisplayMetrics().density;
+        for (final String[] ch : chips) {
+            boolean act = ch[0].equals(activeKey);
+            TextView tv = new TextView(this);
+            tv.setText(ch[1]);
+            tv.setTextSize(12);
+            tv.setTypeface(FontUtil.getKufiBold(this));
+            tv.setPadding((int)(14*d), (int)(7*d), (int)(14*d), (int)(7*d));
+            tv.setBackgroundResource(act ? R.drawable.bg_segment_active : (ch[0].equals("science") ? R.drawable.pill_blue_soft : R.drawable.pill_gray));
+            tv.setTextColor(act ? 0xFFFFFFFF : ThemeUtil.resolveColor(this, R.attr.thakerTextPrimary, 0xFF0F172A));
+            LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(LinearLayout.LayoutParams.WRAP_CONTENT, LinearLayout.LayoutParams.WRAP_CONTENT);
+            lp.setMarginEnd((int)(8*d));
+            tv.setLayoutParams(lp);
+            tv.setOnClickListener(v -> {
+                if (isSubjects) {
+                    subjFilterCat = ch[0];
+                    renderFilterChips(containerId, true);
+                    populateSubjectsTab();
+                } else {
+                    libFilterCat = ch[0];
+                    renderFilterChips(containerId, false);
+                    populateLibraryTab();
+                }
+            });
+            ll.addView(tv);
         }
     }
 
-    private void buildSettingsTab() {
-        settingsContainer.removeAllViews();
-        addSectionTitle(settingsContainer, "⚙️ الإعدادات");
-        addMutedSub(settingsContainer, "تخصيص الحساب الدراسي والمظهر");
-
-        LinearLayout profCard = makeListCard("👤 الملف الشخصي: " + ThakerStore.getStudentName(this),
-            ThakerStore.getGradeLabel(this) + " · متبقي " + ThakerStore.getExamDaysLeft(this) + " يوماً للامتحان", R.drawable.card_white_rounded);
-        profCard.setOnClickListener(new View.OnClickListener() {
-            @Override public void onClick(View v) {
-                final EditText et = new EditText(MainActivity.this);
-                et.setText(ThakerStore.getStudentName(MainActivity.this));
-                new AlertDialog.Builder(MainActivity.this)
-                    .setTitle("تعديل اسم الطالب")
-                    .setView(et)
-                    .setPositiveButton("حفظ", new DialogInterface.OnClickListener() {
-                        @Override public void onClick(DialogInterface dialog, int which) {
-                            ThakerStore.setStudentName(MainActivity.this, et.getText().toString());
-                            refreshAllTabs();
-                        }
-                    }).setNegativeButton("إلغاء", null).show();
-            }
-        });
-        settingsContainer.addView(profCard);
-
-        LinearLayout themeRow = new LinearLayout(this);
-        themeRow.setBackgroundResource(R.drawable.card_white_rounded);
-        themeRow.setGravity(Gravity.CENTER_VERTICAL);
-        themeRow.setOrientation(LinearLayout.HORIZONTAL);
-        int p = (int) (14 * dp);
-        themeRow.setPadding(p, p, p, p);
-        LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(-1, -2);
-        lp.topMargin = (int) (10 * dp);
-        themeRow.setLayoutParams(lp);
-        TextView tvTheme = new TextView(this);
-        tvTheme.setText("🌙 الوضع الليلي الداكن");
-        tvTheme.setTextColor(ThakerStore.isDarkMode(this) ? 0xFFECFAF2 : 0xFF0F291E);
-        tvTheme.setTextSize(15);
-        tvTheme.setLayoutParams(new LinearLayout.LayoutParams(0, -2, 1f));
-        Switch sw = new Switch(this);
-        sw.setChecked(ThakerStore.isDarkMode(this));
-        sw.setOnCheckedChangeListener(new CompoundButton.OnCheckedChangeListener() {
-            @Override public void onCheckedChanged(CompoundButton buttonView, boolean isChecked) {
-                ThemeUtil.toggleDarkMode(MainActivity.this, isChecked);
-            }
-        });
-        themeRow.addView(tvTheme);
-        themeRow.addView(sw);
-        settingsContainer.addView(themeRow);
-
-        LinearLayout stageCard = makeListCard("🎓 تغيير المرحلة والصف والهدف", "إعادة فتح شاشة الإعداد الترحيبية", R.drawable.card_white_rounded);
-        stageCard.setOnClickListener(new View.OnClickListener() {
-            @Override public void onClick(View v) {
-                startActivity(new Intent(MainActivity.this, OnboardingActivity.class));
-            }
-        });
-        settingsContainer.addView(stageCard);
-
-        LinearLayout resetCard = makeListCard("🔄 إعادة تعيين التقدم والأخطاء", "مسح إحصائيات المذاكرة الحالية والبدء من جديد", R.drawable.card_white_rounded);
-        resetCard.setOnClickListener(new View.OnClickListener() {
-            @Override public void onClick(View v) {
-                new AlertDialog.Builder(MainActivity.this)
-                    .setTitle("تأكيد المسح")
-                    .setMessage("هل تريد إعادة تعيين جميع نقاط التقدم وسجل الأخطاء؟")
-                    .setPositiveButton("نعم، امسح", new DialogInterface.OnClickListener() {
-                        @Override public void onClick(DialogInterface dialog, int which) {
-                            ThakerStore.resetAll(MainActivity.this);
-                            ThakerStore.setOnboarded(MainActivity.this, true);
-                            refreshAllTabs();
-                            Toast.makeText(MainActivity.this, "تمت إعادة التعيين", Toast.LENGTH_SHORT).show();
-                        }
-                    }).setNegativeButton("إلغاء", null).show();
-            }
-        });
-        settingsContainer.addView(resetCard);
-
-        LinearLayout about = makeListCard("💚 عن تطبيق ذاكر (الإصدار 2.0)", "تطبيق تعليمي يمني شامل وتفاعلي ثلاثي الأبعاد يعمل بالكامل بلا إنترنت.", R.drawable.card_mint_tint);
-        settingsContainer.addView(about);
+    private void populateSubjectsTab() {
+        LinearLayout list = findViewById(R.id.ll_subjects_list);
+        if (list == null) return;
+        list.removeAllViews();
+        int count = 0;
+        for (SubjectCatalog.Info info : SubjectCatalog.ALL) {
+            if (!"all".equals(subjFilterCat) && !info.category.equals(subjFilterCat)) continue;
+            if (!subjSearchQ.isEmpty() && !info.title.contains(subjSearchQ) && !info.subtitle.contains(subjSearchQ)) continue;
+            list.addView(buildSubjectCard(info, false));
+            count++;
+        }
+        if (count == 0) addEmptyFilterHint(list, "لا توجد مواد مطابقة للبحث الحالي");
     }
 
-    private LinearLayout makeRow() {
-        LinearLayout r = new LinearLayout(this);
-        r.setOrientation(LinearLayout.HORIZONTAL);
-        return r;
+    private void populateLibraryTab() {
+        LinearLayout list = findViewById(R.id.ll_library_list);
+        if (list == null) return;
+        list.removeAllViews();
+        int count = 0;
+        for (SubjectCatalog.Info info : SubjectCatalog.ALL) {
+            if (!"all".equals(libFilterCat) && !info.category.equals(libFilterCat)) continue;
+            if (!libSearchQ.isEmpty() && !info.title.contains(libSearchQ) && !info.subtitle.contains(libSearchQ)) continue;
+            list.addView(buildSubjectCard(info, true));
+            count++;
+        }
+        if (count == 0) addEmptyFilterHint(list, "لا توجد كتب مطابقة للبحث الحالي");
     }
 
-    private View makeSpace(int widthDp) {
-        View v = new View(this);
-        v.setLayoutParams(new LinearLayout.LayoutParams((int) (widthDp * dp), 1));
-        return v;
+    private void addEmptyFilterHint(LinearLayout parent, String msg) {
+        float d = getResources().getDisplayMetrics().density;
+        TextView tv = new TextView(this);
+        tv.setText(msg);
+        tv.setGravity(Gravity.CENTER);
+        tv.setPadding((int)(20*d), (int)(40*d), (int)(20*d), (int)(20*d));
+        tv.setTextColor(ThemeUtil.resolveColor(this, R.attr.thakerTextSecondary, 0xFF475569));
+        tv.setTypeface(FontUtil.getSansMedium(this));
+        parent.addView(tv);
     }
 
-    private LinearLayout makeSubjectTile(String title, String sub, int coverRes, int bgRes, final String subjectKey, boolean weighted) {
+    private View buildSubjectCard(final SubjectCatalog.Info info, final boolean libraryMode) {
+        float d = getResources().getDisplayMetrics().density;
+        int mastery = ThakerStore.getMastery(this, info.key);
+
         LinearLayout card = new LinearLayout(this);
-        card.setOrientation(LinearLayout.VERTICAL);
-        card.setGravity(Gravity.CENTER_HORIZONTAL);
-        card.setBackgroundResource(bgRes);
-        card.setElevation(2 * dp);
-        int pad = (int) (12 * dp);
-        card.setPadding(pad, pad, pad, pad);
-        card.setLayoutParams(weighted ? new LinearLayout.LayoutParams(0, -2, 1f) : new LinearLayout.LayoutParams(-1, -2));
+        card.setOrientation(LinearLayout.HORIZONTAL);
+        card.setGravity(Gravity.CENTER_VERTICAL);
+        card.setBackgroundResource(R.drawable.card_surface);
+        card.setPadding((int)(12*d), (int)(12*d), (int)(12*d), (int)(12*d));
+        card.setElevation(2 * d);
+        LinearLayout.LayoutParams clp = new LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT);
+        clp.bottomMargin = (int)(10 * d);
+        card.setLayoutParams(clp);
 
-        ImageView iv = new ImageView(this);
-        int cw = (int) (78 * dp);
-        int ch = (int) (104 * dp);
-        iv.setLayoutParams(new LinearLayout.LayoutParams(cw, ch));
-        iv.setScaleType(ImageView.ScaleType.FIT_CENTER);
-        iv.setImageResource(coverRes);
-        card.addView(iv);
+        ImageView icon = new ImageView(this);
+        icon.setImageResource(libraryMode ? info.coverRes : info.iconRes);
+        LinearLayout.LayoutParams ilp = new LinearLayout.LayoutParams((int)((libraryMode ? 62 : 52) * d), (int)((libraryMode ? 82 : 52) * d));
+        icon.setLayoutParams(ilp);
+        icon.setScaleType(ImageView.ScaleType.FIT_CENTER);
+        card.addView(icon);
 
-        TextView tvT = new TextView(this);
-        tvT.setText(title);
-        tvT.setTextColor(ThakerStore.isDarkMode(this) ? 0xFFECFAF2 : 0xFF0F291E);
-        tvT.setTextSize(15);
-        tvT.setGravity(Gravity.CENTER);
-        tvT.setPadding(0, (int) (6 * dp), 0, 0);
-        tvT.getPaint().setFakeBoldText(true);
-        card.addView(tvT);
+        LinearLayout mid = new LinearLayout(this);
+        mid.setOrientation(LinearLayout.VERTICAL);
+        LinearLayout.LayoutParams mlp = new LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f);
+        mlp.setMarginStart((int)(12 * d));
+        mlp.setMarginEnd((int)(8 * d));
+        mid.setLayoutParams(mlp);
 
-        TextView tvS = new TextView(this);
-        tvS.setText(sub);
-        tvS.setTextColor(ThakerStore.isDarkMode(this) ? 0xFF9BC4B0 : 0xFF5A7267);
-        tvS.setTextSize(10);
-        tvS.setGravity(Gravity.CENTER);
-        tvS.setPadding(0, (int) (2 * dp), 0, 0);
-        card.addView(tvS);
+        LinearLayout titleRow = new LinearLayout(this);
+        titleRow.setOrientation(LinearLayout.HORIZONTAL);
+        titleRow.setGravity(Gravity.CENTER_VERTICAL);
 
-        card.setAlpha(0f);
-        card.setTranslationY(10 * dp);
-        final long delay = (long) ((tileEnterIndex++ % 8) * 45);
-        card.post(new Runnable() {
-            @Override public void run() {
-                card.animate().alpha(1f).translationY(0f).setDuration(320).setStartDelay(delay).setInterpolator(new DecelerateInterpolator());
-            }
-        });
-        card.setOnTouchListener(new View.OnTouchListener() {
-            @Override public boolean onTouch(View v, MotionEvent event) {
-                if (event.getAction() == MotionEvent.ACTION_DOWN) {
-                    v.animate().scaleX(0.96f).scaleY(0.96f).setDuration(110).setInterpolator(new DecelerateInterpolator());
-                } else if (event.getAction() == MotionEvent.ACTION_UP || event.getAction() == MotionEvent.ACTION_CANCEL) {
-                    v.animate().scaleX(1f).scaleY(1f).setDuration(180).setInterpolator(new DecelerateInterpolator());
-                }
-                return false;
-            }
-        });
-        card.setOnClickListener(new View.OnClickListener() {
-            @Override public void onClick(View v) {
-                Intent i = new Intent(MainActivity.this, SubjectActivity.class);
-                i.putExtra("subject_key", subjectKey);
+        TextView tvTitle = new TextView(this);
+        tvTitle.setText(info.title);
+        tvTitle.setTextSize(15);
+        tvTitle.setTypeface(FontUtil.getKufiBold(this));
+        tvTitle.setTextColor(ThemeUtil.resolveColor(this, R.attr.thakerTextPrimary, 0xFF0F172A));
+        titleRow.addView(tvTitle);
+
+        if (info.labFile != null) {
+            TextView labTag = new TextView(this);
+            labTag.setText("مختبر 3D");
+            labTag.setTextSize(10);
+            labTag.setTypeface(FontUtil.getKufiBold(this));
+            labTag.setBackgroundResource(R.drawable.pill_gold);
+            labTag.setTextColor(ThemeUtil.resolveColor(this, R.attr.thakerGoldText, 0xFFB45309));
+            labTag.setPadding((int)(7*d), (int)(2*d), (int)(7*d), (int)(2*d));
+            LinearLayout.LayoutParams tlp = new LinearLayout.LayoutParams(LinearLayout.LayoutParams.WRAP_CONTENT, LinearLayout.LayoutParams.WRAP_CONTENT);
+            tlp.setMarginStart((int)(7*d));
+            labTag.setLayoutParams(tlp);
+            titleRow.addView(labTag);
+        }
+        mid.addView(titleRow);
+
+        TextView tvSub = new TextView(this);
+        tvSub.setText(info.subtitle);
+        tvSub.setTextSize(12);
+        tvSub.setMaxLines(1);
+        tvSub.setTypeface(FontUtil.getSansMedium(this));
+        tvSub.setTextColor(ThemeUtil.resolveColor(this, R.attr.thakerTextSecondary, 0xFF475569));
+        mid.addView(tvSub);
+
+        LinearLayout progRow = new LinearLayout(this);
+        progRow.setOrientation(LinearLayout.HORIZONTAL);
+        progRow.setGravity(Gravity.CENTER_VERTICAL);
+        LinearLayout.LayoutParams prlp = new LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT);
+        prlp.topMargin = (int)(6 * d);
+        progRow.setLayoutParams(prlp);
+
+        ProgressBar pb = new ProgressBar(this, null, android.R.attr.progressBarStyleHorizontal);
+        pb.setMax(100);
+        pb.setProgress(mastery);
+        pb.setProgressDrawable(getResources().getDrawable(R.drawable.progress_mini_emerald, getTheme()));
+        pb.setLayoutParams(new LinearLayout.LayoutParams(0, (int)(5 * d), 1f));
+        progRow.addView(pb);
+
+        TextView tvPct = new TextView(this);
+        tvPct.setText(mastery + "%");
+        tvPct.setTextSize(11);
+        tvPct.setTypeface(FontUtil.getKufiBold(this));
+        tvPct.setTextColor(ThemeUtil.resolveColor(this, R.attr.thakerPrimary, 0xFF059669));
+        LinearLayout.LayoutParams plp = new LinearLayout.LayoutParams(LinearLayout.LayoutParams.WRAP_CONTENT, LinearLayout.LayoutParams.WRAP_CONTENT);
+        plp.setMarginStart((int)(8 * d));
+        tvPct.setLayoutParams(plp);
+        progRow.addView(tvPct);
+        mid.addView(progRow);
+
+        card.addView(mid);
+
+        ImageView chev = new ImageView(this);
+        chev.setImageResource(libraryMode ? R.drawable.ic_book_open : R.drawable.ic_chevron_left);
+        chev.setColorFilter(ThemeUtil.resolveColor(this, libraryMode ? R.attr.thakerPrimary : R.attr.thakerTextMuted, 0xFF059669));
+        chev.setLayoutParams(new LinearLayout.LayoutParams((int)(20 * d), (int)(20 * d)));
+        card.addView(chev);
+
+        card.setOnClickListener(v -> {
+            if (libraryMode) {
+                SubjectCatalog.openTarget(this, info.isPdf() ? "pdf" : "html", info.bookTarget, info.title);
+            } else {
+                Intent i = new Intent(this, SubjectActivity.class);
+                i.putExtra("subject_key", info.key);
                 startActivity(i);
             }
         });
         return card;
     }
 
-    private void addHtmlBookItem(String title, String sub, final String assetName) {
-        LinearLayout c = makeListCard(title, sub, R.drawable.card_white_rounded);
-        c.setOnClickListener(new View.OnClickListener() {
-            @Override public void onClick(View v) {
-                Intent i = new Intent(MainActivity.this, LabActivity.class);
-                i.putExtra("html_asset", assetName);
-                startActivity(i);
+    private void populateBookmarks() {
+        LinearLayout list = findViewById(R.id.ll_bookmarks_list);
+        View empty = findViewById(R.id.ll_bookmarks_empty);
+        TextView tvCount = findViewById(R.id.tv_bookmarks_count);
+        if (list == null) return;
+        list.removeAllViews();
+
+        JSONArray arr = ThakerStore.getBookmarks(this);
+        if (tvCount != null) tvCount.setText("عدد العناصر المحفوظة: " + arr.length());
+        if (empty != null) empty.setVisibility(arr.length() == 0 ? View.VISIBLE : View.GONE);
+
+        float d = getResources().getDisplayMetrics().density;
+        for (int i = arr.length() - 1; i >= 0; i--) {
+            final int idx = i;
+            JSONObject bm = arr.optJSONObject(i);
+            if (bm == null) continue;
+            final String title = bm.optString("title", "درس محفوظ");
+            final String sub = bm.optString("subtitle", "");
+            final String type = bm.optString("type", "html");
+            final String target = bm.optString("target", "chemistry-12th-book.html");
+
+            LinearLayout row = new LinearLayout(this);
+            row.setOrientation(LinearLayout.HORIZONTAL);
+            row.setGravity(Gravity.CENTER_VERTICAL);
+            row.setBackgroundResource(R.drawable.card_surface);
+            row.setPadding((int)(14*d), (int)(12*d), (int)(14*d), (int)(12*d));
+            LinearLayout.LayoutParams rlp = new LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT);
+            rlp.bottomMargin = (int)(10 * d);
+            row.setLayoutParams(rlp);
+
+            ImageView star = new ImageView(this);
+            star.setImageResource(R.drawable.ic_bookmark_star);
+            star.setColorFilter(0xFFF59E0B);
+            star.setLayoutParams(new LinearLayout.LayoutParams((int)(24*d), (int)(24*d)));
+            row.addView(star);
+
+            LinearLayout txt = new LinearLayout(this);
+            txt.setOrientation(LinearLayout.VERTICAL);
+            LinearLayout.LayoutParams tlp = new LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f);
+            tlp.setMarginStart((int)(12*d));
+            txt.setLayoutParams(tlp);
+
+            TextView t1 = new TextView(this);
+            t1.setText(title);
+            t1.setTextSize(15);
+            t1.setTypeface(FontUtil.getKufiBold(this));
+            t1.setTextColor(ThemeUtil.resolveColor(this, R.attr.thakerTextPrimary, 0xFF0F172A));
+            txt.addView(t1);
+
+            if (!sub.isEmpty()) {
+                TextView t2 = new TextView(this);
+                t2.setText(sub);
+                t2.setTextSize(12);
+                t2.setTypeface(FontUtil.getSansMedium(this));
+                t2.setTextColor(ThemeUtil.resolveColor(this, R.attr.thakerTextSecondary, 0xFF475569));
+                txt.addView(t2);
             }
+            row.addView(txt);
+
+            ImageView del = new ImageView(this);
+            del.setImageResource(R.drawable.ic_trash);
+            del.setColorFilter(ThemeUtil.resolveColor(this, R.attr.thakerRoseText, 0xFFBE123C));
+            del.setPadding((int)(8*d), (int)(8*d), (int)(8*d), (int)(8*d));
+            del.setLayoutParams(new LinearLayout.LayoutParams((int)(34*d), (int)(34*d)));
+            del.setOnClickListener(v -> {
+                ThakerStore.removeBookmark(this, idx);
+                populateBookmarks();
+                refreshHeaderAndResume();
+            });
+            row.addView(del);
+
+            row.setOnClickListener(v -> SubjectCatalog.openTarget(this, type, target, title));
+            list.addView(row);
+        }
+    }
+
+    private void setupSettingsView() {
+        Switch swDark = findViewById(R.id.switch_dark);
+        if (swDark != null) {
+            swDark.setChecked(ThakerStore.isDark(this));
+            swDark.setOnCheckedChangeListener((b, isChecked) -> {
+                ThakerStore.setDark(this, isChecked);
+                recreate();
+            });
+        }
+
+        View btnEditName = findViewById(R.id.btn_edit_profile);
+        if (btnEditName != null) btnEditName.setOnClickListener(v -> {
+            final EditText input = new EditText(this);
+            input.setText(ThakerStore.getName(this));
+            new AlertDialog.Builder(this)
+                .setTitle("تعديل اسم الطالب")
+                .setView(input)
+                .setPositiveButton("حفظ", (d, w) -> {
+                    ThakerStore.saveProfile(this, input.getText().toString(), ThakerStore.getStage(this), ThakerStore.getDaysLeft(this));
+                    refreshHeaderAndResume();
+                    refreshSettingsLabels();
+                })
+                .setNegativeButton("إلغاء", null)
+                .show();
         });
-        libraryContainer.addView(c);
-    }
 
-    private void addPdfBookItem(String title, final String bookKey) {
-        LinearLayout c = makeListCard(title, "عرض فوري بلا إنترنت مع تقريب وفهرس وحدات", R.drawable.card_white_rounded);
-        c.setOnClickListener(new View.OnClickListener() {
-            @Override public void onClick(View v) {
-                Intent i = new Intent(MainActivity.this, BookViewerActivity.class);
-                i.putExtra("book_key", bookKey);
-                startActivity(i);
-            }
+        View btnStage = findViewById(R.id.btn_stage_settings);
+        if (btnStage != null) btnStage.setOnClickListener(v -> {
+            String next = "sec".equals(homeStageView) ? "prep" : "sec";
+            homeStageView = next;
+            ThakerStore.setStage(this, next);
+            styleStageSwitcher();
+            populateHomeSections();
+            refreshHeaderAndResume();
+            refreshSettingsLabels();
+            Toast.makeText(this, "sec".equals(next) ? "تم التحويل إلى الثالث الثانوي" : "تم التحويل إلى الصف التاسع", Toast.LENGTH_SHORT).show();
         });
-        libraryContainer.addView(c);
+
+        View btnDays = findViewById(R.id.btn_edit_days);
+        if (btnDays != null) btnDays.setOnClickListener(v -> showNumberEditDialog("تعديل عدد الأيام المتبقية للامتحان", ThakerStore.getDaysLeft(this), val -> {
+            ThakerStore.setDaysLeft(this, val);
+            refreshHeaderAndResume();
+            refreshSettingsLabels();
+        }));
+
+        View btnGoal = findViewById(R.id.btn_edit_goal);
+        if (btnGoal != null) btnGoal.setOnClickListener(v -> showNumberEditDialog("تحديد الهدف اليومي للأسئلة", ThakerStore.getDailyGoalTarget(this), val -> {
+            ThakerStore.setDailyGoalTarget(this, val);
+            refreshHeaderAndResume();
+            refreshSettingsLabels();
+        }));
+
+        View btnProg = findViewById(R.id.btn_view_progress_settings);
+        if (btnProg != null) btnProg.setOnClickListener(v -> startActivity(new Intent(this, ProgressActivity.class)));
+
+        View btnAbout = findViewById(R.id.btn_about_thaker);
+        if (btnAbout != null) btnAbout.setOnClickListener(v -> new AlertDialog.Builder(this)
+            .setTitle("منصة ذاكر التعليمية التفاعلية")
+            .setMessage("الإصدار الاحترافي V3.5\n• 14 كتاباً دراسياً للثالث الثانوي والتاسع\n• 4 مختبرات علمية وهندسية ثلاثية الأبعاد\n• ملخصات ذكية، بنك أخطاء وتتبع تقدم\n• يعمل 100% بدون الحاجة إلى إنترنت.")
+            .setPositiveButton("حسناً", null)
+            .show());
+
+        View btnReset = findViewById(R.id.btn_reset_progress);
+        if (btnReset != null) btnReset.setOnClickListener(v -> new AlertDialog.Builder(this)
+            .setTitle("إعادة ضبط الإحصائيات")
+            .setMessage("هل تريد مسح سجل الاختبارات ونسب الإتقان والمحفوظات والبدء من جديد؟")
+            .setPositiveButton("نعم، إعادة الضبط", (d, w) -> {
+                ThakerStore.resetProgressOnly(this);
+                refreshAllDynamicViews();
+                Toast.makeText(this, "تمت إعادة الضبط", Toast.LENGTH_SHORT).show();
+            })
+            .setNegativeButton("تراجع", null)
+            .show());
     }
 
-    private LinearLayout makeListCard(String title, String sub, int bgRes) {
-        LinearLayout card = new LinearLayout(this);
-        card.setOrientation(LinearLayout.VERTICAL);
-        card.setBackgroundResource(bgRes);
-        card.setElevation(2 * dp);
-        int p = (int) (14 * dp);
-        card.setPadding(p, p, p, p);
-        LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(-1, -2);
-        lp.topMargin = (int) (10 * dp);
-        card.setLayoutParams(lp);
+    private interface IntCallback { void onValue(int val); }
 
-        TextView t = new TextView(this);
-        t.setText(title);
-        t.setTextColor(ThakerStore.isDarkMode(this) ? 0xFFECFAF2 : 0xFF0F291E);
-        t.setTextSize(15);
-        t.getPaint().setFakeBoldText(true);
-        card.addView(t);
-
-        TextView s = new TextView(this);
-        s.setText(sub);
-        s.setTextColor(ThakerStore.isDarkMode(this) ? 0xFF9BC4B0 : 0xFF5A7267);
-        s.setTextSize(12);
-        s.setPadding(0, (int) (3 * dp), 0, 0);
-        card.addView(s);
-        return card;
+    private void showNumberEditDialog(String title, int initial, IntCallback cb) {
+        final EditText et = new EditText(this);
+        et.setInputType(android.text.InputType.TYPE_CLASS_NUMBER);
+        et.setText(String.valueOf(initial));
+        new AlertDialog.Builder(this)
+            .setTitle(title)
+            .setView(et)
+            .setPositiveButton("تأكيد", (d, w) -> {
+                try {
+                    cb.onValue(Integer.parseInt(et.getText().toString().trim()));
+                } catch (Exception ignored) {}
+            })
+            .setNegativeButton("إلغاء", null)
+            .show();
     }
 
-    private void addSectionTitle(LinearLayout parent, String text) {
-        TextView t = new TextView(this);
-        t.setText(text);
-        t.setTextColor(ThakerStore.isDarkMode(this) ? 0xFFECFAF2 : 0xFF0F291E);
-        t.setTextSize(22);
-        t.getPaint().setFakeBoldText(true);
-        parent.addView(t);
-    }
-
-    private void addMutedSub(LinearLayout parent, String text) {
-        TextView t = new TextView(this);
-        t.setText(text);
-        t.setTextColor(ThakerStore.isDarkMode(this) ? 0xFF9BC4B0 : 0xFF5A7267);
-        t.setTextSize(13);
-        t.setPadding(0, (int) (2 * dp), 0, (int) (8 * dp));
-        parent.addView(t);
-    }
-
-    private void addSubSectionLabel(LinearLayout parent, String text) {
-        TextView t = new TextView(this);
-        t.setText(text);
-        t.setTextColor(0xFF059669);
-        t.setTextSize(14);
-        t.getPaint().setFakeBoldText(true);
-        t.setPadding(0, (int) (16 * dp), 0, (int) (8 * dp));
-        parent.addView(t);
+    private void refreshSettingsLabels() {
+        TextView tvName = findViewById(R.id.tv_settings_name);
+        TextView tvStage = findViewById(R.id.tv_settings_stage);
+        TextView tvDays = findViewById(R.id.tv_setting_days);
+        TextView tvGoal = findViewById(R.id.tv_setting_goal);
+        if (tvName != null) tvName.setText(ThakerStore.getName(this));
+        if (tvStage != null) tvStage.setText("المرحلة: " + ("sec".equals(homeStageView) ? "الثالث الثانوي" : "الصف التاسع الأساسي"));
+        if (tvDays != null) tvDays.setText("المتبقي: " + ThakerStore.getDaysLeft(this) + " يوماً");
+        if (tvGoal != null) tvGoal.setText(ThakerStore.getDailyGoalTarget(this) + " سؤالاً يومياً");
     }
 }

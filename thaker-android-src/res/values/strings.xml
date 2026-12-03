@@ -1,10 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">ذاكر</string>
-    <string name="app_subtitle">افهم · جرّب · أتقن</string>
-    <string name="nav_subjects">موادي</string>
-    <string name="nav_library">المكتبة</string>
+    <string name="app_tagline">منصتك التفاعلية الذكية للتفوق الدراسي</string>
     <string name="nav_home">الرئيسية</string>
-    <string name="nav_bookmarks">المفضلة</string>
+    <string name="nav_subjects">المواد</string>
+    <string name="nav_library">المكتبة</string>
+    <string name="nav_bookmarks">المحفوظات</string>
     <string name="nav_settings">الإعدادات</string>
 </resources>
