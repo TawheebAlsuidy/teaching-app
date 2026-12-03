@@ -4813,7 +4813,7 @@ def main():
 
     # Preserve BookViewerActivity.java cleanly while installing V2 Mint/Emerald UI & Architecture
     write_java_sources(BUILD_DIR)
-    v2_assets_gen.generate_v2_artwork(f"{BUILD_DIR}/res")
+    v2_assets_gen.generate_v2_artwork(f"{BUILD_DIR}/res", assets_root=f"{WORKSPACE}/assets/curriculum")
     v2_resources_gen.write_v2_resources(BUILD_DIR)
     v2_java_core.write_v2_core_java(BUILD_DIR)
     v2_java_screens.write_v2_screens_java(BUILD_DIR)

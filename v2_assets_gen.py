@@ -202,6 +202,33 @@ def _make_avatar_student(out_path):
     _antialias_save(img, out_path, (160, 160))
 
 
+def _make_book_cover_thumb(out_path, source_path, accent_rgb):
+    if not os.path.exists(source_path):
+        return False
+    try:
+        im = Image.open(source_path).convert('RGB')
+    except Exception:
+        return False
+    cw, ch = 240, 320
+    iw, ih = 212, 284
+    ratio = min(iw / max(1, im.width), ih / max(1, im.height))
+    nw = max(1, int(im.width * ratio))
+    nh = max(1, int(im.height * ratio))
+    cover = im.resize((nw, nh), Image.Resampling.LANCZOS).convert('RGBA')
+    inner = Image.new('RGBA', (iw, ih), (255, 255, 255, 255))
+    inner.paste(cover, ((iw - nw) // 2, (ih - nh) // 2))
+    mask = Image.new('L', (iw, ih), 0)
+    ImageDraw.Draw(mask).rounded_rectangle([0, 0, iw - 1, ih - 1], 16, fill=255)
+    canvas = Image.new('RGBA', (cw, ch), (0, 0, 0, 0))
+    d = ImageDraw.Draw(canvas)
+    _draw_rounded_rect(d, [8, 12, cw - 8, ch - 4], 22, fill=(0, 0, 0, 45))
+    _draw_rounded_rect(d, [4, 4, cw - 4, ch - 8], 22, fill=accent_rgb + (255,))
+    canvas.paste(inner, (14, 14), mask)
+    _draw_rounded_rect(d, [4, 4, cw - 4, ch - 8], 22, fill=None, outline=(255, 255, 255, 230), width=3)
+    canvas.save(out_path, 'PNG')
+    return True
+
+
 def _make_badge_icon(out_path, bg_rgba, kind):
     s = 256
     img = Image.new("RGBA", (s, s), (0, 0, 0, 0))
@@ -209,19 +236,16 @@ def _make_badge_icon(out_path, bg_rgba, kind):
     _draw_rounded_rect(d, [12, 12, s - 12, s - 12], 56, fill=bg_rgba)
 
     if kind == "prep":
-        # Coral Backpack
         _draw_rounded_rect(d, [84, 56, 172, 108], 24, fill=(0, 0, 0, 0), outline=(225, 29, 72, 255), width=12)
         _draw_rounded_rect(d, [68, 80, 188, 196], 30, fill=(244, 63, 94, 255))
         _draw_rounded_rect(d, [86, 126, 170, 182], 16, fill=(251, 113, 133, 255))
         _draw_rounded_rect(d, [96, 106, 160, 118], 6, fill=(254, 205, 211, 255))
     elif kind == "sec":
-        # Indigo / Emerald Graduation Cap
         d.polygon([(128, 66), (204, 104), (128, 142), (52, 104)], fill=(5, 150, 105, 255))
         d.polygon([(82, 128), (128, 150), (174, 128), (174, 172), (128, 188), (82, 172)], fill=(4, 120, 87, 255))
         d.line([(194, 108), (194, 164)], fill=(245, 158, 11, 255), width=9)
         d.ellipse([184, 160, 204, 180], fill=(245, 158, 11, 255))
     elif kind == "science":
-        # Emerald Lab Erlenmeyer Flask + Test Tube
         d.line([(106, 56), (150, 56)], fill=(4, 120, 87, 255), width=12)
         d.polygon([(112, 58), (144, 58), (186, 184), (70, 184)], fill=(16, 185, 129, 220))
         d.polygon([(88, 140), (168, 140), (186, 184), (70, 184)], fill=(5, 150, 105, 255))
@@ -229,20 +253,16 @@ def _make_badge_icon(out_path, bg_rgba, kind):
         d.ellipse([134, 158, 146, 170], fill=(255, 255, 255, 240))
         d.ellipse([120, 96, 134, 110], fill=(16, 185, 129, 200))
     elif kind == "math":
-        # Set-Square Triangle Ruler + Compass Accent
         d.polygon([(72, 184), (192, 184), (72, 64)], fill=(2, 132, 199, 235))
         d.polygon([(94, 162), (138, 162), (94, 118)], fill=(254, 249, 231, 255))
-        # Amber pencil overlay
         d.line([(140, 116), (192, 64)], fill=(245, 158, 11, 255), width=16)
         d.ellipse([130, 114, 148, 132], fill=(180, 83, 9, 255))
     elif kind == "physics":
-        # Orbital Atom
         d.ellipse([112, 112, 144, 144], fill=(2, 132, 199, 255))
         d.arc([58, 98, 198, 158], start=0, end=360, fill=(14, 165, 233, 255), width=10)
         d.arc([98, 58, 158, 198], start=0, end=360, fill=(5, 150, 105, 255), width=10)
         d.ellipse([178, 116, 196, 134], fill=(245, 158, 11, 255))
     elif kind == "chem":
-        # Benzene Hex + Drop
         pts = []
         for i in range(6):
             a = math.radians(i * 60)
@@ -251,13 +271,11 @@ def _make_badge_icon(out_path, bg_rgba, kind):
         d.ellipse([104, 104, 152, 152], outline=(4, 120, 87, 255), width=9)
         d.ellipse([166, 62, 192, 88], fill=(245, 158, 11, 255))
     elif kind == "bio":
-        # Stylized DNA / Leaf
         d.chord([68, 70, 188, 190], start=210, end=30, fill=(16, 185, 129, 255))
         d.chord([68, 70, 188, 190], start=30, end=210, fill=(5, 150, 105, 255))
         d.line([(86, 170), (170, 86)], fill=(255, 255, 255, 240), width=8)
         d.ellipse([106, 98, 126, 118], fill=(254, 243, 199, 255))
     elif kind == "quran":
-        # Emerald + Gold Open Mushaf Emblem
         d.polygon([(46, 82), (126, 94), (126, 184), (46, 170)], fill=(4, 120, 87, 255))
         d.polygon([(210, 82), (130, 94), (130, 184), (210, 170)], fill=(5, 150, 105, 255))
         d.polygon([(54, 88), (122, 99), (122, 174), (54, 163)], fill=(254, 252, 232, 255))
@@ -274,8 +292,15 @@ def _make_badge_icon(out_path, bg_rgba, kind):
     _antialias_save(img, out_path, (192, 192))
 
 
-def generate_v2_artwork(res_dir):
+def _make_cover_icon(out_path, source_path, accent_rgb, fallback_kind, fallback_bg):
+    if not _make_book_cover_thumb(out_path, source_path, accent_rgb):
+        _make_badge_icon(out_path, fallback_bg, fallback_kind)
+
+
+def generate_v2_artwork(res_dir, assets_root=None):
     """Generates all V2 icons and UI illustrations into res/."""
+    if assets_root is None:
+        assets_root = os.path.join(os.path.dirname(os.path.abspath(__file__)), "assets", "curriculum")
     generate_v2_icons(res_dir)
     nodpi = f"{res_dir}/drawable-nodpi"
     _make_splash_logo_card(f"{nodpi}/logo_splash_card.png")
@@ -291,3 +316,23 @@ def generate_v2_artwork(res_dir):
     _make_badge_icon(f"{nodpi}/ic_subj_bio.png", (220, 252, 231, 255), "bio")
     _make_badge_icon(f"{nodpi}/ic_subj_literature.png", (255, 251, 235, 255), "literature")
     _make_badge_icon(f"{nodpi}/ic_subj_quran.png", (236, 253, 245, 255), "quran")
+
+    g12 = f"{assets_root}/grade12"
+    covers = [
+        ("ic_cover_science.png", f"{assets_root}/grade9/science_p2/pages/page_001.jpg", (5, 150, 105), "science", (209, 250, 229, 255)),
+        ("ic_cover_math.png", f"{g12}/math/pages/page_009.jpg", (2, 132, 199), "math", (254, 243, 199, 255)),
+        ("ic_cover_math12.png", f"{g12}/math/pages/page_009.jpg", (2, 132, 199), "math", (254, 243, 199, 255)),
+        ("ic_cover_physics.png", f"{g12}/physics/pages/page_006.jpg", (14, 165, 233), "physics", (224, 242, 254, 255)),
+        ("ic_cover_chem.png", f"{g12}/chemistry/pages/page_005.jpg", (5, 150, 105), "chem", (204, 251, 241, 255)),
+        ("ic_cover_bio.png", f"{g12}/biology/pages/page_002.jpg", (16, 185, 129), "bio", (220, 252, 231, 255)),
+        ("ic_cover_literature.png", f"{g12}/arabic_lit/pages/page_007.jpg", (180, 83, 9), "literature", (255, 251, 235, 255)),
+        ("ic_cover_reading.png", f"{g12}/arabic_reading/pages/page_007.jpg", (5, 150, 105), "literature", (209, 250, 229, 255)),
+        ("ic_cover_grammar.png", f"{g12}/arabic_grammar/pages/page_004.jpg", (217, 119, 6), "literature", (255, 251, 235, 255)),
+        ("ic_cover_quran.png", f"{g12}/quran/pages/page_002.jpg", (4, 120, 87), "quran", (236, 253, 245, 255)),
+        ("ic_cover_iman.png", f"{g12}/iman/pages/page_004.jpg", (4, 120, 87), "quran", (236, 253, 245, 255)),
+        ("ic_cover_hadith.png", f"{g12}/hadith/pages/page_004.jpg", (217, 119, 6), "quran", (255, 251, 235, 255)),
+        ("ic_cover_fikh.png", f"{g12}/fikh/pages/page_004.jpg", (2, 132, 199), "quran", (224, 242, 254, 255)),
+        ("ic_cover_sirah.png", f"{g12}/sirah/pages/page_001.jpg", (5, 150, 105), "quran", (209, 250, 229, 255)),
+    ]
+    for name, source, accent, fallback_kind, fallback_bg in covers:
+        _make_cover_icon(f"{nodpi}/{name}", source, accent, fallback_kind, fallback_bg)

@@ -5,6 +5,7 @@ import android.content.Intent;
 import android.os.Bundle;
 import android.view.Gravity;
 import android.view.View;
+import android.view.animation.DecelerateInterpolator;
 import android.widget.Button;
 import android.widget.FrameLayout;
 import android.widget.ImageView;
@@ -51,6 +52,17 @@ public class SubjectActivity extends Activity {
         renderSubject();
     }
 
+    private void animateSubjectIcon() {
+        ivIcon.setAlpha(0f);
+        ivIcon.setScaleX(0.86f);
+        ivIcon.setScaleY(0.86f);
+        ivIcon.post(new Runnable() {
+            @Override public void run() {
+                ivIcon.animate().alpha(1f).scaleX(1f).scaleY(1f).setDuration(340).setInterpolator(new DecelerateInterpolator());
+            }
+        });
+    }
+
     private void renderSubject() {
         partsContainer.removeAllViews();
         int wrongCnt = ThakerStore.getWrongIds(this).size();
@@ -61,7 +73,7 @@ public class SubjectActivity extends Activity {
             tvTitle.setText("العلوم");
             tvMeta.setText("جزءان · 15 وحدة · تفاعلي + PDF");
             tvGradePill.setText("الصف التاسع");
-            ivIcon.setImageResource(R.drawable.ic_subj_science);
+            ivIcon.setImageResource(R.drawable.ic_cover_science);
             quizKey = "sci_p2";
 
             addPartCard("الجزء الأول", "المحاليل، التفاعلات الكيميائية، الصوت، الضوء، الإخراج والتكاثر",
@@ -77,7 +89,7 @@ public class SubjectActivity extends Activity {
             tvTitle.setText("الرياضيات 3D");
             tvMeta.setText("7 وحدات · 250 صفحة · 13 مجسماً تفاعلياً");
             tvGradePill.setText("الثالث الثانوي");
-            ivIcon.setImageResource(R.drawable.ic_subj_math);
+            ivIcon.setImageResource(R.drawable.ic_cover_math12);
             quizKey = "math_12";
 
             addPartCard("الكتاب التفاعلي الشامل ومعمل الرياضيات 3D", "الأعداد المركبة، ذات الحدين، القطوع، الهندسة الفضائية، الاحتمالات، المشتقات والتكامل",
@@ -88,18 +100,40 @@ public class SubjectActivity extends Activity {
             tvTitle.setText("الأدب والنصوص");
             tvMeta.setText("قسمان · 36 موضوعاً · 212 صفحة");
             tvGradePill.setText("الثالث الثانوي");
-            ivIcon.setImageResource(R.drawable.ic_subj_literature);
+            ivIcon.setImageResource(R.drawable.ic_cover_literature);
             quizKey = "arabic_lit";
 
             addPartCard("الكتاب التفاعلي للأدب والنصوص والنقد", "الأدب في العصرين المملوكي والعثماني، النهضة، المدارس الأدبية، والنقد الأدبي",
                 ThakerStore.getBookPct(this, "arabic_lit", 20), "212 صفحة تفاعلية", "36 تحليلاً جمالياً + بطاقات نصوص",
                 "افتح كتاب الأدب والنصوص التفاعلي", "html", "arabic-literature-12th-book.html",
                 "تصفح قسم النقد الأدبي", "arabic-literature-12th-book.html");
+        } else if ("arabic_reading".equals(subjectKey)) {
+            tvTitle.setText("القراءة");
+            tvMeta.setText("قسم واحد · 15 نصاً · 109 صفحات");
+            tvGradePill.setText("الثالث الثانوي");
+            ivIcon.setImageResource(R.drawable.ic_cover_reading);
+            quizKey = "arabic_reading";
+
+            addPartCard("كتاب القراءة التفاعلي", "نصوص قرآنية وأدبية واجتماعية وعلمية مع شروح مستخرجة من الكتاب ونقاط تفاعلية",
+                ThakerStore.getBookPct(this, "arabic_reading", 20), "109 صفحات تفاعلية", "15 نصاً + فهرس وتقويمات",
+                "📘 افتح كتاب القراءة التفاعلي", "html", "arabic-reading-12th-book.html",
+                "📖 تصفح النصوص المقررة", "arabic-reading-12th-book.html");
+        } else if ("arabic_grammar".equals(subjectKey)) {
+            tvTitle.setText("النحو والصرف");
+            tvMeta.setText("4 أقسام · 31 درساً · 203 صفحات");
+            tvGradePill.setText("الثالث الثانوي");
+            ivIcon.setImageResource(R.drawable.ic_cover_grammar);
+            quizKey = "arabic_grammar";
+
+            addPartCard("كتاب النحو والصرف التفاعلي", "المفاعيل والمستثنى، الحال والتمييز والعدد، الأساليب والتوابع، والجمل والإعراب والمعجم",
+                ThakerStore.getBookPct(this, "arabic_grammar", 20), "203 صفحات تفاعلية", "31 درساً + تقويمات",
+                "📗 افتح كتاب النحو والصرف التفاعلي", "html", "arabic-grammar-12th-book.html",
+                "📖 تصفح دروس النحو والصرف", "arabic-grammar-12th-book.html");
         } else if ("quran".equals(subjectKey)) {
             tvTitle.setText("القرآن الكريم وعلومه");
             tvMeta.setText("3 أقسام · 34 درساً · 188 صفحة");
             tvGradePill.setText("الثالث الثانوي");
-            ivIcon.setImageResource(R.drawable.ic_subj_quran);
+            ivIcon.setImageResource(R.drawable.ic_cover_quran);
             quizKey = "quran";
 
             addPartCard("كتاب القرآن الكريم التفاعلي + المصحف الصوتي", "تفسير سورة النور (الحصري المعلم)، علوم القرآن، و18 حصة تلاوة بالرسم العثماني",
@@ -110,7 +144,7 @@ public class SubjectActivity extends Activity {
             tvTitle.setText("الرياضيات");
             tvMeta.setText("جزءان · 8 وحدات · جبر وهندسة ومثلثات");
             tvGradePill.setText("الصف التاسع");
-            ivIcon.setImageResource(R.drawable.ic_subj_math);
+            ivIcon.setImageResource(R.drawable.ic_cover_math12);
             quizKey = "math_p1";
 
             addPartCard("الجزء الأول", "المجموعات والعلاقات، التطبيقات، الأعداد الحقيقية، تحليل المقادير",
@@ -126,7 +160,7 @@ public class SubjectActivity extends Activity {
             tvTitle.setText("الفيزياء 3D");
             tvMeta.setText("9 وحدات · 213 صفحة · 18 مختبراً تفاعلياً");
             tvGradePill.setText("الثالث الثانوي");
-            ivIcon.setImageResource(R.drawable.ic_subj_physics);
+            ivIcon.setImageResource(R.drawable.ic_cover_physics);
             quizKey = "phys_12";
 
             addPartCard("الكتاب التفاعلي الشامل", "كمية التحرك، التيار المتردد، الإلكترونيات، الفيزياء الذرية والنووية",
@@ -137,7 +171,7 @@ public class SubjectActivity extends Activity {
             tvTitle.setText("الأحياء 3D");
             tvMeta.setText("8 وحدات · 219 صفحة · 18 مختبراً تفاعلياً");
             tvGradePill.setText("الثالث الثانوي");
-            ivIcon.setImageResource(R.drawable.ic_subj_bio);
+            ivIcon.setImageResource(R.drawable.ic_cover_bio);
             quizKey = "bio_12";
 
             addPartCard("الكتاب التفاعلي الشامل", "التنظيم العصبي، الهرمونات، التكاثر، الوراثة وDNA والتقانة الحيوية والأرض",
@@ -148,7 +182,7 @@ public class SubjectActivity extends Activity {
             tvTitle.setText("الكيمياء 3D");
             tvMeta.setText("9 وحدات · 187 صفحة · 10 تجارب 3D في المعمل");
             tvGradePill.setText("الثالث الثانوي");
-            ivIcon.setImageResource(R.drawable.ic_subj_chem);
+            ivIcon.setImageResource(R.drawable.ic_cover_chem);
             quizKey = "chem_12";
 
             addPartCard("الكتاب التفاعلي الشامل ومعمل الكيمياء", "العناصر الانتقالية، الكيمياء الحرارية والكهربية، النووية والعضوية والبيئة",
@@ -157,6 +191,7 @@ public class SubjectActivity extends Activity {
                 "🔬 افتح مختبر الكيمياء 3D (10 تجارب)", "chem-lab-book.html");
         }
 
+        animateSubjectIcon();
         final String finalQuizKey = quizKey;
         findViewById(R.id.card_subj_exam).setOnClickListener(new View.OnClickListener() {
             @Override public void onClick(View v) {

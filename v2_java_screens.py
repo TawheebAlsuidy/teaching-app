@@ -28,7 +28,9 @@ import android.content.DialogInterface;
 import android.content.Intent;
 import android.os.Bundle;
 import android.view.Gravity;
+import android.view.MotionEvent;
 import android.view.View;
+import android.view.animation.DecelerateInterpolator;
 import android.widget.CompoundButton;
 import android.widget.EditText;
 import android.widget.ImageView;
@@ -49,6 +51,7 @@ public class MainActivity extends Activity {
     private TextView chkTask1, chkTask2;
     private LinearLayout homeSubjectsContainer, allSubjectsContainer, libraryContainer, bookmarksContainer, settingsContainer;
     private float dp;
+    private int tileEnterIndex;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -215,80 +218,82 @@ public class MainActivity extends Activity {
 
     private void buildHomeSubjectsGrid() {
         homeSubjectsContainer.removeAllViews();
+        tileEnterIndex = 0;
         if (ThakerStore.getStage(this) == 0) {
             LinearLayout row = makeRow();
-            row.addView(makeSubjectTile("العلوم", "جزءان · تفاعلي 3D", R.drawable.ic_subj_science, R.drawable.card_mint_tint, "science", true));
+            row.addView(makeSubjectTile("العلوم", "جزءان · تفاعلي 3D", R.drawable.ic_cover_science, R.drawable.card_mint_tint, "science", true));
             row.addView(makeSpace(10));
-            row.addView(makeSubjectTile("الرياضيات", "جزءان · هندسة وجبر", R.drawable.ic_subj_math, R.drawable.card_cream_tint, "math", true));
+            row.addView(makeSubjectTile("الرياضيات", "جزءان · هندسة وجبر", R.drawable.ic_cover_math, R.drawable.card_cream_tint, "math", true));
             homeSubjectsContainer.addView(row);
         } else {
             LinearLayout row1 = makeRow();
-            row1.addView(makeSubjectTile("الكيمياء 3D", "كتاب + معمل 10 تجارب", R.drawable.ic_subj_chem, R.drawable.card_mint_tint, "chemistry", true));
+            row1.addView(makeSubjectTile("الكيمياء 3D", "كتاب + معمل 10 تجارب", R.drawable.ic_cover_chem, R.drawable.card_mint_tint, "chemistry", true));
             row1.addView(makeSpace(10));
-            row1.addView(makeSubjectTile("الفيزياء 3D", "منهج تفاعلي", R.drawable.ic_subj_physics, R.drawable.card_cream_tint, "physics", true));
+            row1.addView(makeSubjectTile("الفيزياء 3D", "منهج تفاعلي", R.drawable.ic_cover_physics, R.drawable.card_cream_tint, "physics", true));
             homeSubjectsContainer.addView(row1);
 
             LinearLayout row2 = makeRow();
             row2.setPadding(0, (int) (10 * dp), 0, 0);
-            row2.addView(makeSubjectTile("الأحياء 3D", "منهج تفاعلي", R.drawable.ic_subj_bio, R.drawable.card_mint_tint, "biology", true));
+            row2.addView(makeSubjectTile("الأحياء 3D", "منهج تفاعلي", R.drawable.ic_cover_bio, R.drawable.card_mint_tint, "biology", true));
             row2.addView(makeSpace(10));
-            row2.addView(makeSubjectTile("الرياضيات 3D", "250 صفحة + 13 مجسماً", R.drawable.ic_subj_math, R.drawable.card_white_rounded, "math12", true));
+            row2.addView(makeSubjectTile("الرياضيات 3D", "250 صفحة + 13 مجسماً", R.drawable.ic_cover_math12, R.drawable.card_white_rounded, "math12", true));
             homeSubjectsContainer.addView(row2);
 
             LinearLayout row3 = makeRow();
             row3.setPadding(0, (int) (10 * dp), 0, 0);
-            row3.addView(makeSubjectTile("الأدب والنصوص", "212 صفحة + تحليل جمالي", R.drawable.ic_subj_literature, R.drawable.card_cream_tint, "arabic_lit", true));
+            row3.addView(makeSubjectTile("الأدب والنصوص", "212 صفحة + تحليل جمالي", R.drawable.ic_cover_literature, R.drawable.card_cream_tint, "arabic_lit", true));
             row3.addView(makeSpace(10));
-            row3.addView(makeSubjectTile("القرآن الكريم", "188 ص + الحصري + تقويمات", R.drawable.ic_subj_quran, R.drawable.card_mint_tint, "quran", true));
+            row3.addView(makeSubjectTile("القرآن الكريم", "188 ص + الحصري + تقويمات", R.drawable.ic_cover_quran, R.drawable.card_mint_tint, "quran", true));
             homeSubjectsContainer.addView(row3);
 
             LinearLayout row4 = makeRow();
             row4.setPadding(0, (int) (10 * dp), 0, 0);
-            row4.addView(makeSubjectTile("القراءة", "109 صفحات + 15 نصاً", R.drawable.ic_subj_literature, R.drawable.card_mint_tint, "arabic_reading", true));
+            row4.addView(makeSubjectTile("القراءة", "109 صفحات + 15 نصاً", R.drawable.ic_cover_reading, R.drawable.card_mint_tint, "arabic_reading", true));
             row4.addView(makeSpace(10));
-            row4.addView(makeSubjectTile("النحو والصرف", "203 صفحات + 31 درساً", R.drawable.ic_subj_literature, R.drawable.card_cream_tint, "arabic_grammar", true));
+            row4.addView(makeSubjectTile("النحو والصرف", "203 صفحات + 31 درساً", R.drawable.ic_cover_grammar, R.drawable.card_cream_tint, "arabic_grammar", true));
             homeSubjectsContainer.addView(row4);
         }
     }
 
     private void buildAllSubjectsTab() {
         allSubjectsContainer.removeAllViews();
+        tileEnterIndex = 0;
         addSectionTitle(allSubjectsContainer, "📚 موادي الدراسية");
         addMutedSub(allSubjectsContainer, "اختر أي مادة لفتح كتبها وملخصاتها واختباراتها");
 
         addSubSectionLabel(allSubjectsContainer, "المرحلة الإعدادية (الصف التاسع)");
         LinearLayout r1 = makeRow();
-        r1.addView(makeSubjectTile("العلوم", "15 وحدة · تفاعلي + PDF", R.drawable.ic_subj_science, R.drawable.card_mint_tint, "science", true));
+        r1.addView(makeSubjectTile("العلوم", "15 وحدة · تفاعلي + PDF", R.drawable.ic_cover_science, R.drawable.card_mint_tint, "science", true));
         r1.addView(makeSpace(10));
-        r1.addView(makeSubjectTile("الرياضيات", "الجبر + الدائرة والمثلثات", R.drawable.ic_subj_math, R.drawable.card_cream_tint, "math", true));
+        r1.addView(makeSubjectTile("الرياضيات", "الجبر + الدائرة والمثلثات", R.drawable.ic_cover_math, R.drawable.card_cream_tint, "math", true));
         allSubjectsContainer.addView(r1);
 
         addSubSectionLabel(allSubjectsContainer, "المرحلة الثانوية (الثالث الثانوي العلمي)");
         LinearLayout r2 = makeRow();
-        r2.addView(makeSubjectTile("الكيمياء 3D", "187 صفحة + معمل 10 تجارب", R.drawable.ic_subj_chem, R.drawable.card_mint_tint, "chemistry", true));
+        r2.addView(makeSubjectTile("الكيمياء 3D", "187 صفحة + معمل 10 تجارب", R.drawable.ic_cover_chem, R.drawable.card_mint_tint, "chemistry", true));
         r2.addView(makeSpace(10));
-        r2.addView(makeSubjectTile("الفيزياء 3D", "213 صفحة + معمل 18 تجربة", R.drawable.ic_subj_physics, R.drawable.card_cream_tint, "physics", true));
+        r2.addView(makeSubjectTile("الفيزياء 3D", "213 صفحة + معمل 18 تجربة", R.drawable.ic_cover_physics, R.drawable.card_cream_tint, "physics", true));
         allSubjectsContainer.addView(r2);
 
         LinearLayout r3 = makeRow();
         r3.setPadding(0, (int) (10 * dp), 0, 0);
-        r3.addView(makeSubjectTile("الأحياء 3D", "219 صفحة + معمل 18 تجربة", R.drawable.ic_subj_bio, R.drawable.card_mint_tint, "biology", true));
+        r3.addView(makeSubjectTile("الأحياء 3D", "219 صفحة + معمل 18 تجربة", R.drawable.ic_cover_bio, R.drawable.card_mint_tint, "biology", true));
         r3.addView(makeSpace(10));
-        r3.addView(makeSubjectTile("الرياضيات 3D", "250 صفحة + معمل 13 مجسماً", R.drawable.ic_subj_math, R.drawable.card_white_rounded, "math12", true));
+        r3.addView(makeSubjectTile("الرياضيات 3D", "250 صفحة + معمل 13 مجسماً", R.drawable.ic_cover_math12, R.drawable.card_white_rounded, "math12", true));
         allSubjectsContainer.addView(r3);
 
         LinearLayout r4 = makeRow();
         r4.setPadding(0, (int) (10 * dp), 0, 0);
-        r4.addView(makeSubjectTile("الأدب والنصوص", "212 صفحة + 36 تحليلاً جمالياً", R.drawable.ic_subj_literature, R.drawable.card_cream_tint, "arabic_lit", true));
+        r4.addView(makeSubjectTile("الأدب والنصوص", "212 صفحة + 36 تحليلاً جمالياً", R.drawable.ic_cover_literature, R.drawable.card_cream_tint, "arabic_lit", true));
         r4.addView(makeSpace(10));
-        r4.addView(makeSubjectTile("القرآن الكريم", "188 ص + 120 تلاوة للحصري", R.drawable.ic_subj_quran, R.drawable.card_mint_tint, "quran", true));
+        r4.addView(makeSubjectTile("القرآن الكريم", "188 ص + 120 تلاوة للحصري", R.drawable.ic_cover_quran, R.drawable.card_mint_tint, "quran", true));
         allSubjectsContainer.addView(r4);
 
         LinearLayout r5 = makeRow();
         r5.setPadding(0, (int) (10 * dp), 0, 0);
-        r5.addView(makeSubjectTile("القراءة", "109 صفحات · 15 نصاً · فهرس ذكي", R.drawable.ic_subj_literature, R.drawable.card_mint_tint, "arabic_reading", true));
+        r5.addView(makeSubjectTile("القراءة", "109 صفحات · 15 نصاً · فهرس ذكي", R.drawable.ic_cover_reading, R.drawable.card_mint_tint, "arabic_reading", true));
         r5.addView(makeSpace(10));
-        r5.addView(makeSubjectTile("النحو والصرف", "203 صفحات · 31 درساً · تقويمات", R.drawable.ic_subj_literature, R.drawable.card_cream_tint, "arabic_grammar", true));
+        r5.addView(makeSubjectTile("النحو والصرف", "203 صفحات · 31 درساً · تقويمات", R.drawable.ic_cover_grammar, R.drawable.card_cream_tint, "arabic_grammar", true));
         allSubjectsContainer.addView(r5);
     }
 
@@ -463,39 +468,59 @@ public class MainActivity extends Activity {
         return v;
     }
 
-    private LinearLayout makeSubjectTile(String title, String sub, int iconRes, int bgRes, final String subjectKey, boolean weighted) {
+    private LinearLayout makeSubjectTile(String title, String sub, int coverRes, int bgRes, final String subjectKey, boolean weighted) {
         LinearLayout card = new LinearLayout(this);
         card.setOrientation(LinearLayout.VERTICAL);
         card.setGravity(Gravity.CENTER_HORIZONTAL);
         card.setBackgroundResource(bgRes);
         card.setElevation(2 * dp);
-        int pad = (int) (14 * dp);
+        int pad = (int) (12 * dp);
         card.setPadding(pad, pad, pad, pad);
         card.setLayoutParams(weighted ? new LinearLayout.LayoutParams(0, -2, 1f) : new LinearLayout.LayoutParams(-1, -2));
 
         ImageView iv = new ImageView(this);
-        int sz = (int) (56 * dp);
-        iv.setLayoutParams(new LinearLayout.LayoutParams(sz, sz));
-        iv.setImageResource(iconRes);
+        int cw = (int) (78 * dp);
+        int ch = (int) (104 * dp);
+        iv.setLayoutParams(new LinearLayout.LayoutParams(cw, ch));
+        iv.setScaleType(ImageView.ScaleType.FIT_CENTER);
+        iv.setImageResource(coverRes);
         card.addView(iv);
 
         TextView tvT = new TextView(this);
         tvT.setText(title);
         tvT.setTextColor(ThakerStore.isDarkMode(this) ? 0xFFECFAF2 : 0xFF0F291E);
-        tvT.setTextSize(16);
+        tvT.setTextSize(15);
         tvT.setGravity(Gravity.CENTER);
-        tvT.setPadding(0, (int) (8 * dp), 0, 0);
+        tvT.setPadding(0, (int) (6 * dp), 0, 0);
         tvT.getPaint().setFakeBoldText(true);
         card.addView(tvT);
 
         TextView tvS = new TextView(this);
         tvS.setText(sub);
         tvS.setTextColor(ThakerStore.isDarkMode(this) ? 0xFF9BC4B0 : 0xFF5A7267);
-        tvS.setTextSize(11);
+        tvS.setTextSize(10);
         tvS.setGravity(Gravity.CENTER);
         tvS.setPadding(0, (int) (2 * dp), 0, 0);
         card.addView(tvS);
 
+        card.setAlpha(0f);
+        card.setTranslationY(10 * dp);
+        final long delay = (long) ((tileEnterIndex++ % 8) * 45);
+        card.post(new Runnable() {
+            @Override public void run() {
+                card.animate().alpha(1f).translationY(0f).setDuration(320).setStartDelay(delay).setInterpolator(new DecelerateInterpolator());
+            }
+        });
+        card.setOnTouchListener(new View.OnTouchListener() {
+            @Override public boolean onTouch(View v, MotionEvent event) {
+                if (event.getAction() == MotionEvent.ACTION_DOWN) {
+                    v.animate().scaleX(0.96f).scaleY(0.96f).setDuration(110).setInterpolator(new DecelerateInterpolator());
+                } else if (event.getAction() == MotionEvent.ACTION_UP || event.getAction() == MotionEvent.ACTION_CANCEL) {
+                    v.animate().scaleX(1f).scaleY(1f).setDuration(180).setInterpolator(new DecelerateInterpolator());
+                }
+                return false;
+            }
+        });
         card.setOnClickListener(new View.OnClickListener() {
             @Override public void onClick(View v) {
                 Intent i = new Intent(MainActivity.this, SubjectActivity.class);
@@ -595,6 +620,7 @@ import android.content.Intent;
 import android.os.Bundle;
 import android.view.Gravity;
 import android.view.View;
+import android.view.animation.DecelerateInterpolator;
 import android.widget.Button;
 import android.widget.FrameLayout;
 import android.widget.ImageView;
@@ -641,6 +667,17 @@ public class SubjectActivity extends Activity {
         renderSubject();
     }
 
+    private void animateSubjectIcon() {
+        ivIcon.setAlpha(0f);
+        ivIcon.setScaleX(0.86f);
+        ivIcon.setScaleY(0.86f);
+        ivIcon.post(new Runnable() {
+            @Override public void run() {
+                ivIcon.animate().alpha(1f).scaleX(1f).scaleY(1f).setDuration(340).setInterpolator(new DecelerateInterpolator());
+            }
+        });
+    }
+
     private void renderSubject() {
         partsContainer.removeAllViews();
         int wrongCnt = ThakerStore.getWrongIds(this).size();
@@ -651,7 +688,7 @@ public class SubjectActivity extends Activity {
             tvTitle.setText("العلوم");
             tvMeta.setText("جزءان · 15 وحدة · تفاعلي + PDF");
             tvGradePill.setText("الصف التاسع");
-            ivIcon.setImageResource(R.drawable.ic_subj_science);
+            ivIcon.setImageResource(R.drawable.ic_cover_science);
             quizKey = "sci_p2";
 
             addPartCard("الجزء الأول", "المحاليل، التفاعلات الكيميائية، الصوت، الضوء، الإخراج والتكاثر",
@@ -667,7 +704,7 @@ public class SubjectActivity extends Activity {
             tvTitle.setText("الرياضيات 3D");
             tvMeta.setText("7 وحدات · 250 صفحة · 13 مجسماً تفاعلياً");
             tvGradePill.setText("الثالث الثانوي");
-            ivIcon.setImageResource(R.drawable.ic_subj_math);
+            ivIcon.setImageResource(R.drawable.ic_cover_math12);
             quizKey = "math_12";
 
             addPartCard("الكتاب التفاعلي الشامل ومعمل الرياضيات 3D", "الأعداد المركبة، ذات الحدين، القطوع، الهندسة الفضائية، الاحتمالات، المشتقات والتكامل",
@@ -678,7 +715,7 @@ public class SubjectActivity extends Activity {
             tvTitle.setText("الأدب والنصوص");
             tvMeta.setText("قسمان · 36 موضوعاً · 212 صفحة");
             tvGradePill.setText("الثالث الثانوي");
-            ivIcon.setImageResource(R.drawable.ic_subj_literature);
+            ivIcon.setImageResource(R.drawable.ic_cover_literature);
             quizKey = "arabic_lit";
 
             addPartCard("الكتاب التفاعلي للأدب والنصوص والنقد", "الأدب في العصرين المملوكي والعثماني، النهضة، المدارس الأدبية، والنقد الأدبي",
@@ -689,7 +726,7 @@ public class SubjectActivity extends Activity {
             tvTitle.setText("القراءة");
             tvMeta.setText("قسم واحد · 15 نصاً · 109 صفحات");
             tvGradePill.setText("الثالث الثانوي");
-            ivIcon.setImageResource(R.drawable.ic_subj_literature);
+            ivIcon.setImageResource(R.drawable.ic_cover_reading);
             quizKey = "arabic_reading";
 
             addPartCard("كتاب القراءة التفاعلي", "نصوص قرآنية وأدبية واجتماعية وعلمية مع شروح مستخرجة من الكتاب ونقاط تفاعلية",
@@ -700,7 +737,7 @@ public class SubjectActivity extends Activity {
             tvTitle.setText("النحو والصرف");
             tvMeta.setText("4 أقسام · 31 درساً · 203 صفحات");
             tvGradePill.setText("الثالث الثانوي");
-            ivIcon.setImageResource(R.drawable.ic_subj_literature);
+            ivIcon.setImageResource(R.drawable.ic_cover_grammar);
             quizKey = "arabic_grammar";
 
             addPartCard("كتاب النحو والصرف التفاعلي", "المفاعيل والمستثنى، الحال والتمييز والعدد، الأساليب والتوابع، والجمل والإعراب والمعجم",
@@ -711,7 +748,7 @@ public class SubjectActivity extends Activity {
             tvTitle.setText("القرآن الكريم وعلومه");
             tvMeta.setText("3 أقسام · 34 درساً · 188 صفحة");
             tvGradePill.setText("الثالث الثانوي");
-            ivIcon.setImageResource(R.drawable.ic_subj_quran);
+            ivIcon.setImageResource(R.drawable.ic_cover_quran);
             quizKey = "quran";
 
             addPartCard("كتاب القرآن الكريم التفاعلي + المصحف الصوتي", "تفسير سورة النور (الحصري المعلم)، علوم القرآن، و18 حصة تلاوة بالرسم العثماني",
@@ -722,7 +759,7 @@ public class SubjectActivity extends Activity {
             tvTitle.setText("الرياضيات");
             tvMeta.setText("جزءان · 8 وحدات · جبر وهندسة ومثلثات");
             tvGradePill.setText("الصف التاسع");
-            ivIcon.setImageResource(R.drawable.ic_subj_math);
+            ivIcon.setImageResource(R.drawable.ic_cover_math12);
             quizKey = "math_p1";
 
             addPartCard("الجزء الأول", "المجموعات والعلاقات، التطبيقات، الأعداد الحقيقية، تحليل المقادير",
@@ -738,7 +775,7 @@ public class SubjectActivity extends Activity {
             tvTitle.setText("الفيزياء 3D");
             tvMeta.setText("9 وحدات · 213 صفحة · 18 مختبراً تفاعلياً");
             tvGradePill.setText("الثالث الثانوي");
-            ivIcon.setImageResource(R.drawable.ic_subj_physics);
+            ivIcon.setImageResource(R.drawable.ic_cover_physics);
             quizKey = "phys_12";
 
             addPartCard("الكتاب التفاعلي الشامل", "كمية التحرك، التيار المتردد، الإلكترونيات، الفيزياء الذرية والنووية",
@@ -749,7 +786,7 @@ public class SubjectActivity extends Activity {
             tvTitle.setText("الأحياء 3D");
             tvMeta.setText("8 وحدات · 219 صفحة · 18 مختبراً تفاعلياً");
             tvGradePill.setText("الثالث الثانوي");
-            ivIcon.setImageResource(R.drawable.ic_subj_bio);
+            ivIcon.setImageResource(R.drawable.ic_cover_bio);
             quizKey = "bio_12";
 
             addPartCard("الكتاب التفاعلي الشامل", "التنظيم العصبي، الهرمونات، التكاثر، الوراثة وDNA والتقانة الحيوية والأرض",
@@ -760,7 +797,7 @@ public class SubjectActivity extends Activity {
             tvTitle.setText("الكيمياء 3D");
             tvMeta.setText("9 وحدات · 187 صفحة · 10 تجارب 3D في المعمل");
             tvGradePill.setText("الثالث الثانوي");
-            ivIcon.setImageResource(R.drawable.ic_subj_chem);
+            ivIcon.setImageResource(R.drawable.ic_cover_chem);
             quizKey = "chem_12";
 
             addPartCard("الكتاب التفاعلي الشامل ومعمل الكيمياء", "العناصر الانتقالية، الكيمياء الحرارية والكهربية، النووية والعضوية والبيئة",
@@ -769,6 +806,7 @@ public class SubjectActivity extends Activity {
                 "🔬 افتح مختبر الكيمياء 3D (10 تجارب)", "chem-lab-book.html");
         }
 
+        animateSubjectIcon();
         final String finalQuizKey = quizKey;
         findViewById(R.id.card_subj_exam).setOnClickListener(new View.OnClickListener() {
             @Override public void onClick(View v) {
