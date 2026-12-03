@@ -86,9 +86,17 @@ def build_book(key, meta, source_lessons, catalog):
     glossary = {}
     unit_map = {uid: u for uid, u in ((u["id"], u) for u in meta["units"])}
 
-    for idx, (title, primary, extras, custom_obj) in enumerate(meta["lessons"], start=1):
+    for idx, row in enumerate(meta["lessons"], start=1):
+        if len(row) == 5:
+            title, primary, extras, custom_obj, page_range = row
+        else:
+            title, primary, extras, custom_obj = row
+            page_range = None
         lid = f"{prefix}-d{idx:02d}"
         src = source_lessons[idx - 1]
+        if page_range:
+            src = dict(src)
+            src["p_start"], src["p_end"] = page_range
         s, a = parse_ref(primary)
         refs = []
         for ref in [primary] + [r for r in (extras or []) if r != primary]:
@@ -386,7 +394,9 @@ def build_sirah_source():
         if re.search(r"(.)\1{4,}", l): return ""
         return l
     lessons = []
-    for idx,(title,primary,extras,(start,end)) in enumerate(SIRAH_META["lessons"], start=1):
+    for idx,row in enumerate(SIRAH_META["lessons"], start=1):
+        title = row[0]
+        start,end = row[-1]
         axes=[]; objectives=[]; taqwim=[]
         for pdf_page in range(start,end+1):
             path=os.path.join(ocr_dir,f"page_{pdf_page:03d}.txt")
