@@ -32,6 +32,22 @@ TOOLS = {
     "math_revolution": ["منحنى", "محور دوران", "أقراص متراكمة"],
 }
 
+STEP_PARAM_OVERRIDES = {
+    "math_complex": [{"theta": 0}, {"theta": 90}, {"theta": 45}],
+    "math_cone_sections": [{"tilt": 0}, {"tilt": 35}, {"tilt": 60}],
+    "math_ellipse": [{"a": 6, "b": 2}, {"a": 5, "b": 3}, {"a": 4, "b": 3}],
+    "math_hyperbola": [{"a": 2, "b": 2}, {"a": 2, "b": 4}, {"a": 3, "b": 2}],
+    "math_parabola": [{"p": 1}, {"p": 3}, {"p": 2}],
+    "math_3d_pythagoras": [{"a": 1}, {"a": 4}, {"a": 8}],
+    "math_line_plane": [{"alpha": 0}, {"alpha": 45}, {"alpha": 70}],
+    "math_dihedral": [{"phi": 0}, {"phi": 60}, {"phi": 90}],
+    "math_probability_space": [{"pa": 30, "pb": 10, "inter": 0}, {"pa": 55, "pb": 40, "inter": 20}, {"pa": 70, "pb": 60, "inter": 40}],
+    "math_derivative": [{"x": 1}, {"x": 4}, {"x": 8}],
+    "math_integral": [{"b": 2}, {"b": 6}, {"b": 10}],
+    "math_area_between": [{"b": 4}, {"b": 8}, {"b": 10}],
+    "math_revolution": [{"n": 4}, {"n": 10}, {"n": 20}],
+}
+
 QUIZZES = {
     "math_complex": {
         "q": "إذا كانت z = r(cosθ + i sinθ) فما الجزء الحقيقي a؟",
@@ -129,24 +145,32 @@ def build_experiments():
     lab = json.loads((BASE_DIR / "data/curriculum/grade12/math/geometry_lab.json").read_text(encoding="utf-8"))
     experiments = []
     for scene in lab["scenes"]:
+        sim_key = scene["sim_key"]
+        defaults = {c["id"]: c.get("default", c.get("min", 0)) for c in scene.get("controls", [])}
+        overrides = STEP_PARAM_OVERRIDES.get(sim_key, [])
         steps = []
-        for item in scene.get("steps", []):
+        for index, item in enumerate(scene.get("steps", [])):
             detail = item.get("detail", "")
             formula = item.get("formula", "")
+            params = dict(defaults)
+            if index < len(overrides):
+                params.update(overrides[index])
             steps.append({
                 "title": item.get("title", "خطوة"),
                 "desc": detail or formula or scene.get("prompt", ""),
-                "params": {c["id"]: c.get("default", c.get("min", 0)) for c in scene.get("controls", [])},
+                "params": params,
                 "obs": formula or detail,
             })
         while len(steps) < 3:
+            params = dict(defaults)
+            if len(steps) < len(overrides):
+                params.update(overrides[len(steps)])
             steps.append({
                 "title": f"خطوة {len(steps) + 1}: راقب العلاقة",
                 "desc": scene.get("prompt", "غيّر المتغير ولاحظ الأثر."),
-                "params": {c["id"]: c.get("default", c.get("min", 0)) for c in scene.get("controls", [])},
+                "params": params,
                 "obs": scene.get("formula", ""),
             })
-        sim_key = scene["sim_key"]
         experiments.append({
             "id": scene["id"],
             "unit": scene.get("unit_id", "u1"),
@@ -272,15 +296,20 @@ function build3dForExperiment() {
     const a = params.a ?? 3, b = params.b ?? 2, p = params.p ?? 2;
     for (let i = 0; i < 44; i++) {
       const t = i / 43;
-      let X = 0, Y = 0;
+      let X = 0, Y = 0, skip = false;
       if (st === 'math_ellipse') { const ang = t * Math.PI * 2; X = Math.cos(ang) * Math.min(1.25, a/5); Y = Math.sin(ang) * Math.min(0.85, b/5); }
-      else if (st === 'math_hyperbola') { const x = -1.25 + t*2.5; X = x; Y = Math.sign(x) * Math.sqrt(Math.max(0, x*x/a - 1)) * 0.42; }
-      else { const y = -1 + t*2; X = y*y/(4*p) * 1.15; Y = y; }
+      else if (st === 'math_hyperbola') { const x = -2.4 + t*4.8; if (Math.abs(x) < a) skip = true; else { X = x / 2; Y = Math.sign(x) * (b/a) * Math.sqrt(x*x - a*a) * 0.5; } }
+      else { const y = -2 + t*4; X = y*y/(4*p) * 0.8; Y = y * 0.55; }
+      if (skip) continue;
       const dot = new THREE.Mesh(new THREE.SphereGeometry(0.045, 10, 10), new THREE.MeshPhongMaterial({ color: 0x10b981 }));
       dot.position.set(X, Y, 0);
       curve.add(dot);
     }
     modelGroup.add(curve);
+    if (st === 'math_hyperbola') {
+      addLine([[-1.3,-(b/a)*0.65,0],[1.3,(b/a)*0.65,0]], 0xf59e0b);
+      addLine([[-1.3,(b/a)*0.65,0],[1.3,-(b/a)*0.65,0]], 0xf59e0b);
+    }
     addLine([[-1.35,0,0],[1.35,0,0]], 0x64748b);
     addLine([[0,-1.05,0],[0,1.05,0]], 0x64748b);
     dynObjs.curve = curve;
@@ -304,20 +333,25 @@ function build3dForExperiment() {
   } else if (st === 'math_derivative' || st === 'math_integral' || st === 'math_area_between') {
     const curve = new THREE.Group();
     for (let i = 0; i <= 18; i++) {
-      const x = i * 0.13 - 1.2, y = x*x*0.42 - 0.7;
+      const x = i * 0.13 - 1.2;
+      let y = x*x*0.42 - 0.7;
+      if (st === 'math_integral') y = x * 0.22 - 0.55;
+      if (st === 'math_area_between') y = x * 0.14 - 0.2;
       const dot = new THREE.Mesh(new THREE.SphereGeometry(0.045, 10, 10), new THREE.MeshPhongMaterial({ color: 0x10b981 }));
       dot.position.set(x, y, 0);
       curve.add(dot);
     }
     modelGroup.add(curve);
+    if (st === 'math_area_between') addLine([[-1.3,0.32,0],[1.3,0.32,0]], 0x10b981);
     dynObjs.marker = addMesh(new THREE.SphereGeometry(0.1, 16, 16), 0xf59e0b, 0, -0.55, 0);
   } else if (st === 'math_revolution') {
     const discs = new THREE.Group();
     for (let i = 0; i < 12; i++) {
-      const r = 0.12 + i * 0.095;
+      const t = i / 11;
+      const r = 0.04 + t * t * 0.62;
       const disc = new THREE.Mesh(new THREE.CylinderGeometry(r, r, 0.025, 24), new THREE.MeshPhongMaterial({ color: 0x10b981, transparent: true, opacity: 0.65 }));
       disc.rotation.z = Math.PI / 2;
-      disc.position.x = -1.25 + i * 0.22;
+      disc.position.x = -1.2 + i * 0.22;
       discs.add(disc);
     }
     modelGroup.add(discs);
@@ -433,9 +467,18 @@ function draw2DOverlay() {
     if (st === 'math_ellipse') {
       for (let t = 0; t <= Math.PI*2 + 0.01; t += 0.05) { const X = a*Math.cos(t), Y = b*Math.sin(t); if (t === 0) ctx.moveTo(px(X), py(Y)); else ctx.lineTo(px(X), py(Y)); }
     } else if (st === 'math_hyperbola') {
-      for (let x = -6; x <= 6; x += 0.1) if (Math.abs(x) >= a) { const y = (b/a)*Math.sqrt(x*x-a*a); ctx.lineTo(px(x), py(y)); }
-      ctx.stroke(); ctx.beginPath();
-      for (let x = -6; x <= 6; x += 0.1) if (Math.abs(x) >= a) { const y = -(b/a)*Math.sqrt(x*x-a*a); ctx.lineTo(px(x), py(y)); }
+      ctx.save();
+      ctx.setLineDash([5, 5]);
+      ctx.strokeStyle = '#f59e0b';
+      ctx.beginPath(); ctx.moveTo(px(-6), py((b/a)*6)); ctx.lineTo(px(6), py(-(b/a)*6)); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(px(-6), py(-(b/a)*6)); ctx.lineTo(px(6), py((b/a)*6)); ctx.stroke();
+      ctx.restore();
+      ctx.strokeStyle = '#10B981';
+      ctx.beginPath();
+      let started = false;
+      for (let x = -6; x <= 6; x += 0.1) if (Math.abs(x) >= a) { const y = (b/a)*Math.sqrt(x*x-a*a); if (!started) { ctx.moveTo(px(x), py(y)); started = true; } else ctx.lineTo(px(x), py(y)); }
+      ctx.stroke(); ctx.beginPath(); started = false;
+      for (let x = -6; x <= 6; x += 0.1) if (Math.abs(x) >= a) { const y = -(b/a)*Math.sqrt(x*x-a*a); if (!started) { ctx.moveTo(px(x), py(y)); started = true; } else ctx.lineTo(px(x), py(y)); }
     } else {
       for (let y = -5; y <= 5; y += 0.1) { const x = y*y/(4*p); if (y === -5) ctx.moveTo(px(x), py(y)); else ctx.lineTo(px(x), py(y)); }
     }
@@ -444,18 +487,43 @@ function draw2DOverlay() {
     ctx.strokeStyle = '#10B981'; ctx.lineWidth = 2;
     ctx.beginPath(); ctx.arc(cx - 34, cy, 58, 0, Math.PI*2); ctx.stroke();
     ctx.strokeStyle = '#38bdf8'; ctx.beginPath(); ctx.arc(cx + 34, cy, 58, 0, Math.PI*2); ctx.stroke();
-  } else if (st === 'math_derivative' || st === 'math_integral' || st === 'math_area_between') {
+  } else if (st === 'math_derivative') {
     ctx.strokeStyle = '#10B981'; ctx.lineWidth = 2; ctx.beginPath();
     for (let x = 0; x <= 9; x += 0.1) { const y = x*x/8; if (x === 0) ctx.moveTo(px(x), py(y)); else ctx.lineTo(px(x), py(y)); }
     ctx.stroke();
-    const bx = params.x ?? params.b ?? 5;
+    const mx = params.x ?? 4, my = mx*mx/8;
+    ctx.fillStyle = '#f59e0b';
+    ctx.beginPath(); ctx.arc(px(mx), py(my), 6, 0, Math.PI*2); ctx.fill();
+    label(`f′(${mx}) = ${fmt(mx/4)}`, px(Math.min(mx, 7.5)), py(my) - 14, '#fde68a', 12);
+  } else if (st === 'math_integral') {
+    const b = params.b ?? 6;
     ctx.fillStyle = 'rgba(16,185,129,0.22)';
-    ctx.fillRect(px(0), py(bx*bx/8), px(bx)-px(0), Math.max(0, py(0)-py(bx*bx/8)));
+    for (let x = 0; x <= b; x += 0.05) {
+      const y = x / 4;
+      ctx.fillRect(px(x), py(y), Math.max(1, px(0.06)-px(0)), Math.max(0, py(0)-py(y)));
+    }
+    ctx.strokeStyle = '#10B981'; ctx.lineWidth = 2; ctx.beginPath();
+    for (let x = 0; x <= 9; x += 0.1) { const y = x/4; if (x === 0) ctx.moveTo(px(x), py(y)); else ctx.lineTo(px(x), py(y)); }
+    ctx.stroke();
+    label(`A = b²/8 = ${fmt(b*b/8)}`, px(Math.min(b, 7.5)), py(b/4) - 14, '#fde68a', 12);
+  } else if (st === 'math_area_between') {
+    const b = params.b ?? 5;
+    ctx.fillStyle = 'rgba(16,185,129,0.22)';
+    for (let x = 0; x <= b; x += 0.04) {
+      const f = 2, g = x / 4;
+      ctx.fillRect(px(x), Math.min(py(f), py(g)), Math.max(1, px(0.05)-px(0)), Math.abs(py(f)-py(g)));
+    }
+    ctx.lineWidth = 2;
+    ctx.strokeStyle = '#10B981'; ctx.beginPath(); ctx.moveTo(px(0), py(2)); ctx.lineTo(px(9), py(2)); ctx.stroke();
+    ctx.strokeStyle = '#38bdf8'; ctx.beginPath(); ctx.moveTo(px(0), py(0)); ctx.lineTo(px(9), py(9/4)); ctx.stroke();
+    label('f(x)=2', px(7.4), py(2) - 10, '#6EE7B7', 11);
+    label('g(x)=x/4', px(7.6), py(9/4) + 18, '#7dd3fc', 11);
   } else if (st === 'math_revolution') {
-    for (let i = 0; i < Math.min(20, params.n ?? 10); i++) {
-      const y = py(i * 0.32 - 2.2), r = (i * 0.32 + 0.3) * (w/40);
-      ctx.strokeStyle = '#10B981'; ctx.lineWidth = 1;
-      ctx.beginPath(); ctx.ellipse(cx, y, r, 8, 0, 0, Math.PI*2); ctx.stroke();
+    const n = Math.min(20, Math.max(2, params.n ?? 10)), dx = 2 / n;
+    ctx.strokeStyle = '#10B981'; ctx.lineWidth = 1;
+    for (let i = 0; i < n; i++) {
+      const x = (i + 0.5) * dx, X = px(x), rf = (x * x) / 4, ry = Math.max(3, rf * (h / 5));
+      ctx.beginPath(); ctx.ellipse(X, cy, 5, ry, 0, 0, Math.PI*2); ctx.stroke();
     }
   } else if (st === 'math_3d_pythagoras' || st === 'math_line_plane' || st === 'math_dihedral') {
     label(computeSimulationResults().short, cx, cy, '#6EE7B7', 18);
@@ -488,7 +556,8 @@ function animateLoop() {
     }
     if ((st === 'math_derivative' || st === 'math_integral' || st === 'math_area_between') && dynObjs.marker) {
       const x = Math.max(-1.2, Math.min(1.2, ((params.x ?? params.b ?? 4) - 5) / 4));
-      dynObjs.marker.position.set(x, x*x*0.42 - 0.7, 0);
+      const y = st === 'math_derivative' ? x*x*0.42 - 0.7 : (st === 'math_integral' ? x*0.22 - 0.55 : 0.08);
+      dynObjs.marker.position.set(x, y, 0);
     }
     if (st === 'math_revolution' && dynObjs.discs) {
       dynObjs.discs.children.forEach((d, i) => { d.visible = i < Math.max(2, Math.min(12, params.n ?? 10)); });

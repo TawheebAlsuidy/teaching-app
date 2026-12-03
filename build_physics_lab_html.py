@@ -149,8 +149,8 @@ EXPERIMENTS = [
         ],
         "steps": [
             {"title": "الخطوة 1: تدوير الإطار الساكن حول محوره", "desc": "ابدأ بتدوير الإطار وهو ساكن؛ لاحظ الممانعة المبدئية للحركة.", "params": {"omega": 2, "radius": 35}, "obs": "يقاوم الجسم الساكن بدء دورانه بسبب قصوره الذاتي الدوراني I = ك·نق²."},
-            {"title": "الخطوة 2: محاولة إيقاف الإطار الدوار بسرعة", "desc": "أدر الإطار بقوة (ω = 10) ثم حاول إيقافه أو تغيير محور دورانه.", "params": {"omega": 10, "radius": 35}, "obs": "ستجد صعوبة كبيرة في إيقافه لأن كمية تحركه الزاوية كبيرة وتحافظ على محور الدوران ثابتاً."},
-            {"title": "الخطوة 3: حفظ كمية التحرك الزاوي بتقريب الكتل", "desc": "قلّل نصف القطر (تقريب الكتل للمحور)، ولاحظ ازدياد السرعة الزاوية تلقائياً ليبقى I·ω ثابتاً!", "params": {"omega": 9, "radius": 15}, "obs": "نقصان عزم القصور الذاتي يؤدي إلى زيادة السرعة الزاوية ω ليظل I·ω محفوظاً."}
+            {"title": "الخطوة 2: تدوير الإطار بسرعة ثابتة وتثبيت الكتل", "desc": "أدر الإطار بسرعة ω = 10 rad/s مع إبقاء الكتلتين عند نق = 35 سم، ولاحظ كمية التحرك الزاوي L = I·ω.", "params": {"omega": 10, "radius": 35, "omega0": 10, "radius0": 35}, "obs": "ستجد صعوبة كبيرة في إيقافه لأن كمية تحركه الزاوية كبيرة وتحافظ على محور الدوران ثابتاً."},
+            {"title": "الخطوة 3: حفظ كمية التحرك الزاوي بتقريب الكتل", "desc": "قرّب الكتلتين إلى نق = 15 سم دون عزم خارجي؛ ستزداد السرعة الزاوية تلقائياً بحيث يبقى L = I·ω ثابتاً.", "params": {"radius": 15, "omega0": 10, "radius0": 35}, "obs": "نقصان عزم القصور الذاتي يؤدي إلى زيادة السرعة الزاوية ω ليظل I·ω محفوظاً."}
         ],
         "conclusion": "كمية التحرك الزاوي تظل ثابتة ما لم تؤثر عليها عزوم دوران خارجية، وبها يحافظ كوكب الأرض على ثبات ميل محوره حول الشمس.",
         "quiz": {
@@ -756,18 +756,24 @@ function computeSimulationResults() {{
     }};
   }} else if (st === 'satellite') {{
     const v = p.speed ?? 8, alt = p.alt ?? 200;
-    const status = v >= 11.2 ? 'إفلات نهائي من الجاذبية!' : (v >= 7.7 && v < 8.5 ? 'مدار دائري مستقر حول الأرض ✅' : (v < 7.7 ? 'يسقط نحو الأرض في مسار منحني ⬇️' : 'مدار إهليلجي متطاول 🛸'));
+    const vc = Math.sqrt(3.986e5 / (6371 + alt));
+    const ve = Math.sqrt(2) * vc;
+    const status = v >= ve ? 'إفلات نهائي من الجاذبية!' : (Math.abs(v - vc) <= 0.35 ? 'مدار دائري مستقر حول الأرض ✅' : (v < vc ? 'يسقط نحو الأرض في مسار منحني ⬇️' : 'مدار إهليلجي متطاول 🛸'));
     return {{
       short: `ع=${{v}} كم/ث | ${{status}}`,
-      detail: `• سرعة القمر المطلوبة على ارتفاع ${{alt}} كم = <b>${{Math.sqrt(3.986e5/(6371+alt)).toFixed(2)}} km/s</b><br>• الحالة الحالية عند <b>${{v}} km/s</b>: <b>${{status}}</b>`
+      detail: `• السرعة المدارية الدائرية على ارتفاع ${{alt}} كم = <b>${{vc.toFixed(2)}} km/s</b><br>• سرعة الإفلات من الارتفاع نفسه = <b>${{ve.toFixed(2)}} km/s</b><br>• الحالة الحالية عند <b>${{v}} km/s</b>: <b>${{status}}</b>`
     }};
   }} else if (st === 'angular') {{
-    const w = p.omega ?? 5, r = (p.radius ?? 35) / 100;
-    const I = 2 * r * r;
-    const L = I * w;
+    const w0 = p.omega0 ?? 10, r0 = (p.radius0 ?? 35) / 100;
+    const r = (p.radius ?? r0 * 100) / 100;
+    const m = 2;
+    const I0 = m * r0 * r0;
+    const L = I0 * w0;
+    const I = m * r * r;
+    const w = L / I;
     return {{
-      short: `I=${{I.toFixed(3)}} kg·m² | L=${{L.toFixed(2)}}`,
-      detail: `• عزم القصور الذاتي الدوراني I = ك·نق² = <b>${{I.toFixed(3)}} kg·m²</b><br>• كمية التحرك الزاوي L = I·ω = <b>${{L.toFixed(3)}} kg·m²/s</b><br>• تقليل نق يخفض I ويرفع السرعة الزاوية ω.`
+      short: `I=${{I.toFixed(3)}} kg·m² | L=${{L.toFixed(3)}} | ω=${{w.toFixed(1)}} rad/s`,
+      detail: `• عزم القصور الذاتي الابتدائي I₀ = ك·نق₀² = <b>${{I0.toFixed(3)}} kg·m²</b> (ك = 2 kg)<br>• كمية التحرك الزاوي المحفوظة L = I₀·ω₀ = <b>${{L.toFixed(3)}} kg·m²/s</b><br>• بعد تغيير نصف القطر: I = <b>${{I.toFixed(3)}} kg·m²</b> وω = L/I = <b>${{w.toFixed(2)}} rad/s</b>`
     }};
   }} else if (st === 'projectiles') {{
     const v0 = p.v0 ?? 24, a = p.angle ?? 45, g = 10;
@@ -1092,11 +1098,23 @@ function animateLoop() {{
     }} else if (st === 'dynamo' && dynObjs.coil) {{
       dynObjs.coil.rotation.x = (params.theta ?? 90) * Math.PI / 180 + simTime * ((params.rpm ?? 4) * 0.4);
     }} else if (st === 'satellite' && dynObjs.sat) {{
-      const spd = (params.speed ?? 8) * 0.25;
-      const rad = (params.speed ?? 8) >= 11.2 ? 1.45 + ((simTime * 0.8) % 2.5) : 1.45;
+      const v = params.speed ?? 8;
+      const alt = params.alt ?? 200;
+      const vc = Math.sqrt(3.986e5 / (6371 + alt));
+      const ve = Math.sqrt(2) * vc;
+      const orbiting = Math.abs(v - vc) <= 0.35;
+      const escaping = v >= ve;
+      const falling = v < vc;
+      const spd = orbiting ? v * 0.25 : (falling ? Math.max(0.35, (vc - v) * 0.18) : v * 0.18);
+      const baseRad = 1.15 + (alt / 1500) * 0.55;
+      const rad = escaping ? baseRad + ((simTime * 0.55) % 1.8) : (falling ? Math.max(0.55, baseRad - ((simTime * (vc - v) * 0.16) % 0.8)) : (orbiting ? baseRad : baseRad * (1 + 0.32 * Math.min(1, (v - vc) / Math.max(0.1, ve - vc)))));
       dynObjs.sat.position.set(Math.cos(simTime * spd) * rad, 0, Math.sin(simTime * spd) * rad);
     }} else if (st === 'angular' && dynObjs.wheel) {{
-      dynObjs.wheel.rotation.z += (params.omega ?? 5) * 0.02;
+      const w0 = params.omega0 ?? 10, r0 = (params.radius0 ?? 35) / 100;
+      const r = (params.radius ?? 35) / 100;
+      const L = r0 * r0 * w0;
+      const w = L / (r * r);
+      dynObjs.wheel.rotation.z += w * 0.02;
     }} else if (st === 'bohr' && dynObjs.elec) {{
       const n2 = Math.max(params.n2 ?? 4, 2);
       const r = 0.55 + (n2 - 1) * 0.26;

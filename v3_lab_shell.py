@@ -499,7 +499,7 @@ function getExperiment5StepMeta(exp) {
     step1Btn: exp.step1Btn || 'افحص الأدوات والعينات',
     props: exp.props || tools,
     step2H: exp.step2H || `2. اضبط المتغيرات وتوقع النتيجة`,
-    step2P: exp.step2P || `${(exp.steps && exp.steps[0] ? exp.steps[0].desc : 'جهّز المنظومة واضبط القيم المطلوبة')}. <b>ماذا تتوقع أن يحدث عند التشغيل؟</b>`,
+    step2P: exp.step2P || `${(exp.steps && exp.steps[1] ? exp.steps[1].desc : 'جهّز المنظومة واضبط القيم المطلوبة')}. <b>ماذا تتوقع أن يحدث عند التشغيل؟</b>`,
     step2Btn: exp.step2Btn || 'شغّل التجربة الآن',
     predictions: defaultPreds,
     step3H: exp.step3H || `3. حدوث التجربة والملاحظة الحية!`,

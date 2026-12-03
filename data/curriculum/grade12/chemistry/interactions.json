@@ -256,7 +256,7 @@
       "id": "hs-chem12-p026-fig-1",
       "type": "interactive_3d",
       "diagram_ref": "diag-chem-2-3-nh4no3",
-      "indicator_label": "🔍 شكل (2-3): تحلل NH₄NO₃ (ماص) 3D",
+      "indicator_label": "🔍 شكل (2-3): ذوبان NH₄NO₃ (ماص) 3D",
       "highlight_color": "rgba(239, 68, 68, 0.14)",
       "bounds": {
         "x": 0.18,

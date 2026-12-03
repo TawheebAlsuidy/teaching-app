@@ -83,11 +83,13 @@ function buildChem3dScene(sk, addMesh, THREE, grp, dyn) {
     M(new THREE.ConeGeometry(0.12, 0.38, 16), 0xf97316, 0.12, 0.36, 0.08);
     dyn.push({ type: 'bob', mesh: g, amp: 0.08 });
   } else if (sk === 'chem_nh4no3_endo') {
-    C(0.22, 0.22, 1.1, 0xcbd5e1, -0.85, 0.15, 0, 0, 0, Math.PI / 2.6, 0.75);
-    M(new THREE.ConeGeometry(0.16, 0.38, 16), 0x38bdf8, -1.05, -0.35, 0);
-    beaker3(0.85, -0.2, 0x0ea5e9);
-    C(0.14, 0.14, 0.8, 0x7dd3fc, 0.85, 0.25, 0, 0, 0, 0, 0.45);
-    spinSlow(0.006);
+    beaker3(0, -0.25, 0x0ea5e9);
+    B(0.32, 0.2, 0.32, 0xf1f5f9, 0, 0.2, 0, 0, 0, 0, 0.9);
+    [0x38bdf8, 0x10b981, 0x38bdf8, 0x10b981].forEach((c, i) => {
+      const a = (i * Math.PI) / 2;
+      S(0.12, c, Math.cos(a) * 0.42, -0.35 + (i % 2) * 0.16, Math.sin(a) * 0.3, 0.72);
+    });
+    dyn.push({ type: 'bob', mesh: g, amp: 0.03 });
   } else if (sk === 'chem_system_surroundings') {
     B(2.2, 1.4, 1.4, 0x334155, 0, 0, 0, 0, 0, 0, 0.24);
     beaker3(0, -0.15, 0xf97316);

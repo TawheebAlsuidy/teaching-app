@@ -183,7 +183,7 @@ function drawChem2DSchematic(data, sliderVal, ctx, w, h) {
     fg.addColorStop(0, '#475569'); fg.addColorStop(0.45, '#ea580c'); fg.addColorStop(0.85, '#dc2626'); fg.addColorStop(1, '#fbbf24');
     ctx.fillStyle = fg; ctx.fill(); ctx.strokeStyle = '#cbd5e1'; ctx.lineWidth = 2; ctx.stroke();
     rrect(px(0.31), py(0.25), px(0.38), 22, 5, 'rgba(15,23,42,0.72)', 'rgba(253,230,138,0.45)');
-    txt('500°C: 3Fe₂O₃+CO → 2Fe₃O₄', px(0.5), py(0.25) + 11, '#fde68a', 9.5, 'center', false, px(0.35));
+    txt('500°C: 3Fe₂O₃+CO → 2Fe₃O₄+CO₂', px(0.5), py(0.25) + 11, '#fde68a', 9.5, 'center', false, px(0.35));
     rrect(px(0.29), py(0.49), px(0.42), 22, 5, 'rgba(15,23,42,0.72)', 'rgba(254,240,138,0.45)');
     txt('900°C: FeO+CO → Fe+CO₂', px(0.5), py(0.49) + 11, '#fef08a', 9.5, 'center', false, px(0.39));
     arr(px(0.08), py(0.74), px(0.28), py(0.74), '#f87171', 2);
@@ -223,13 +223,17 @@ function drawChem2DSchematic(data, sliderVal, ctx, w, h) {
     txt('قطعة K + لهب أرجواني (H₂ مشتعل)', px(0.5), py(0.14), '#fdba74', 11.5);
     txt('تفاعل طارد للحرارة ΔH < 0 🔥', px(0.5), py(0.28), '#fca5a5', 11);
   } else if (sk === 'chem_nh4no3_endo') {
-    rrect(px(0.10), py(0.28), px(0.24), 34, 10, 'rgba(203,213,225,0.2)', '#94a3b8');
-    txt('NH₄NO₃', px(0.22), py(0.28) + 17, '#fff', 11, 'center', false);
-    ctx.beginPath(); ctx.moveTo(px(0.34), py(0.32)); ctx.quadraticCurveTo(px(0.55), py(0.18), px(0.72), py(0.44));
-    ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 3; ctx.stroke();
-    beaker(px(0.74), py(0.86), px(0.28), usableH * 0.42, 'rgba(56,189,248,0.25)', 'جمع الغاز فوق الماء');
-    txt('↑ غاز N₂O', px(0.74), py(0.32), '#7dd3fc', 10.5);
-    txt('🔥 تسخين مستمر (ماص ΔH > 0)', px(0.25), py(0.74), '#fbbf24', 10.5, 'center', true, px(0.42));
+    beaker(px(0.5), py(0.86), px(0.48), usableH * 0.52, 'rgba(56,189,248,0.28)', 'ماء H₂O');
+    rrect(px(0.42), py(0.46), px(0.16), 24, 8, 'rgba(241,245,249,0.85)', '#cbd5e1');
+    txt('NH₄NO₃(s)', px(0.5), py(0.46) + 12, '#0f172a', 10.5, 'center', false);
+    ['NH₄⁺', 'NO₃⁻', 'NH₄⁺', 'NO₃⁻'].forEach((ion, i) => {
+      const ix = px(0.28) + i * px(0.14);
+      const iy = py(0.68) - (i % 2) * 14;
+      ctx.beginPath(); ctx.arc(ix, iy, 11, 0, Math.PI * 2); ctx.fillStyle = i % 2 ? 'rgba(14,165,233,0.25)' : 'rgba(16,185,129,0.25)'; ctx.fill();
+      ctx.strokeStyle = i % 2 ? '#0ea5e9' : '#10b981'; ctx.stroke();
+      txt(ion, ix, iy, '#e2e8f0', 8.5, 'center', false);
+    });
+    txt('ذوبان ماص للحرارة ΔH = +25.7 kJ/mol ❄', px(0.5), py(0.14), '#93c5fd', 11);
   } else if (sk === 'chem_system_surroundings') {
     rrect(px(0.08), py(0.08), px(0.84), usableH * 0.84, 14, 'rgba(30,41,59,0.45)', '#64748b');
     txt('الوسط المحيط (Surroundings)', px(0.5), py(0.17), '#94a3b8', 11);
