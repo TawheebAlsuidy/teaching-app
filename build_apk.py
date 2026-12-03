@@ -40,7 +40,13 @@ SOURCE_BIO_LAB = f"{WORKSPACE}/biology-12th-lab.html"
 SOURCE_MATH12_HTML = f"{WORKSPACE}/math-12th-book.html"
 SOURCE_MATH12_LAB = f"{WORKSPACE}/math-12th-lab.html"
 SOURCE_LIT12_HTML = f"{WORKSPACE}/arabic-literature-12th-book.html"
+SOURCE_READING12_HTML = f"{WORKSPACE}/arabic-reading-12th-book.html"
+SOURCE_GRAMMAR12_HTML = f"{WORKSPACE}/arabic-grammar-12th-book.html"
 SOURCE_QURAN12_HTML = f"{WORKSPACE}/quran-12th-book.html"
+SOURCE_IMAN12_HTML = f"{WORKSPACE}/iman-12th-book.html"
+SOURCE_HADITH12_HTML = f"{WORKSPACE}/hadith-12th-book.html"
+SOURCE_FIKH12_HTML = f"{WORKSPACE}/fikh-12th-book.html"
+SOURCE_SIRAH12_HTML = f"{WORKSPACE}/sirah-12th-book.html"
 SOURCE_SCI9_HTML = f"{WORKSPACE}/science9-interactive.html"
 SOURCE_SCI9_3D = f"{WORKSPACE}/science-9th-book.html"
 SOURCE_MATH9_3D = f"{WORKSPACE}/math-9th-book.html"
@@ -4625,9 +4631,27 @@ def copy_assets(base_dir):
     if os.path.exists(SOURCE_LIT12_HTML):
         shutil.copy2(SOURCE_LIT12_HTML, f"{assets_dir}/arabic-literature-12th-book.html")
         print(f"  ✓ Bundled 12th Arabic Lit Book: arabic-literature-12th-book.html ({os.path.getsize(SOURCE_LIT12_HTML) / 1024:.0f} KB)")
+    if os.path.exists(SOURCE_READING12_HTML):
+        shutil.copy2(SOURCE_READING12_HTML, f"{assets_dir}/arabic-reading-12th-book.html")
+        print(f"  ✓ Bundled 12th Arabic Reading Book: arabic-reading-12th-book.html ({os.path.getsize(SOURCE_READING12_HTML) / 1024:.0f} KB)")
+    if os.path.exists(SOURCE_GRAMMAR12_HTML):
+        shutil.copy2(SOURCE_GRAMMAR12_HTML, f"{assets_dir}/arabic-grammar-12th-book.html")
+        print(f"  ✓ Bundled 12th Arabic Grammar Book: arabic-grammar-12th-book.html ({os.path.getsize(SOURCE_GRAMMAR12_HTML) / 1024:.0f} KB)")
     if os.path.exists(SOURCE_QURAN12_HTML):
         shutil.copy2(SOURCE_QURAN12_HTML, f"{assets_dir}/quran-12th-book.html")
         print(f"  ✓ Bundled 12th Quran Book: quran-12th-book.html ({os.path.getsize(SOURCE_QURAN12_HTML) / 1024:.0f} KB)")
+    if os.path.exists(SOURCE_IMAN12_HTML):
+        shutil.copy2(SOURCE_IMAN12_HTML, f"{assets_dir}/iman-12th-book.html")
+        print(f"  ✓ Bundled 12th Iman Book: iman-12th-book.html ({os.path.getsize(SOURCE_IMAN12_HTML) / 1024:.0f} KB)")
+    if os.path.exists(SOURCE_HADITH12_HTML):
+        shutil.copy2(SOURCE_HADITH12_HTML, f"{assets_dir}/hadith-12th-book.html")
+        print(f"  ✓ Bundled 12th Hadith Book: hadith-12th-book.html ({os.path.getsize(SOURCE_HADITH12_HTML) / 1024:.0f} KB)")
+    if os.path.exists(SOURCE_FIKH12_HTML):
+        shutil.copy2(SOURCE_FIKH12_HTML, f"{assets_dir}/fikh-12th-book.html")
+        print(f"  ✓ Bundled 12th Fikh Book: fikh-12th-book.html ({os.path.getsize(SOURCE_FIKH12_HTML) / 1024:.0f} KB)")
+    if os.path.exists(SOURCE_SIRAH12_HTML):
+        shutil.copy2(SOURCE_SIRAH12_HTML, f"{assets_dir}/sirah-12th-book.html")
+        print(f"  ✓ Bundled 12th Sirah Book: sirah-12th-book.html ({os.path.getsize(SOURCE_SIRAH12_HTML) / 1024:.0f} KB)")
     if os.path.exists(SOURCE_SCI9_3D):
         shutil.copy2(SOURCE_SCI9_3D, f"{assets_dir}/science-9th-book.html")
         shutil.copy2(SOURCE_SCI9_3D, f"{assets_dir}/science9-interactive.html")

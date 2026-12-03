@@ -28,7 +28,13 @@ def sync():
         "biology-12th-book.html",
         "math-12th-book.html",
         "arabic-literature-12th-book.html",
+        "arabic-reading-12th-book.html",
+        "arabic-grammar-12th-book.html",
         "quran-12th-book.html",
+        "iman-12th-book.html",
+        "hadith-12th-book.html",
+        "fikh-12th-book.html",
+        "sirah-12th-book.html",
         "chem-lab-book.html",
         "math-12th-lab.html",
     ]

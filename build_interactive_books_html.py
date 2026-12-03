@@ -2351,7 +2351,7 @@ const UNITS = CURR_DATA?.units || [];
     html_new = html_new.replace("فهرس وحدات الجزء الثاني", f"فهرس وحدات {title_sub}")
     html_new = html_new.replace("المعادلات الكيميائية المرتبطة:", eq_label)
 
-    if subject_key in ("arabic_lit", "quran"):
+    if subject_key in ("arabic_lit", "arabic_reading", "arabic_grammar", "quran"):
         html_new = html_new.replace(
             "</head>",
             '<link rel="stylesheet" href="engine/vendor/fonts/fonts.css">\n<style id="arabic-lit-reader-theme">:root{--font-base:\'Cairo\',\'Amiri\',sans-serif} body{font-family:\'Cairo\',\'Amiri\',sans-serif} .title-main{font-family:\'Amiri\',\'Cairo\',serif}</style>\n</head>',
@@ -2425,7 +2425,7 @@ const UNITS = CURR_DATA?.units || [];
 """
     html_new = html_new.replace("</body>", injection)
 
-    if subject_key in ("arabic_lit", "quran"):
+    if subject_key in ("arabic_lit", "arabic_reading", "arabic_grammar", "quran"):
         html_new = "\n".join(line.rstrip() for line in html_new.splitlines()) + "\n"
 
     # Save to workspace root and mirror to android assets
@@ -2518,6 +2518,40 @@ def main():
         bundle_file="data/curriculum/grade12/arabic_lit/data_bundle.js",
         out_filename="arabic-literature-12th-book.html",
         eq_label="المحاور الأدبية والبلاغية المرتبطة:",
+        lab_html_file="",
+        lab_btn_label="",
+        default_diag=""
+    )
+
+    build_book(
+        subject_key="arabic_reading",
+        title_main="كتاب القراءة التفاعلي الذكي",
+        title_sub="الصف الثالث الثانوي",
+        primary_color="#0369A1",
+        primary_dark="#075985",
+        primary_light="#E0F2FE",
+        accent_color="#0EA5E9",
+        bundle_js_var="window.THAKER_CURRICULUM_G12_ARABIC_READING",
+        bundle_file="data/curriculum/grade12/arabic_reading/data_bundle.js",
+        out_filename="arabic-reading-12th-book.html",
+        eq_label="المفاهيم القرائية واللغوية المرتبطة:",
+        lab_html_file="",
+        lab_btn_label="",
+        default_diag=""
+    )
+
+    build_book(
+        subject_key="arabic_grammar",
+        title_main="كتاب النحو والصرف التفاعلي الذكي",
+        title_sub="الصف الثالث الثانوي",
+        primary_color="#7C3AED",
+        primary_dark="#5B21B6",
+        primary_light="#F5F3FF",
+        accent_color="#8B5CF6",
+        bundle_js_var="window.THAKER_CURRICULUM_G12_ARABIC_GRAMMAR",
+        bundle_file="data/curriculum/grade12/arabic_grammar/data_bundle.js",
+        out_filename="arabic-grammar-12th-book.html",
+        eq_label="القواعد النحوية والصرفية المرتبطة:",
         lab_html_file="",
         lab_btn_label="",
         default_diag=""

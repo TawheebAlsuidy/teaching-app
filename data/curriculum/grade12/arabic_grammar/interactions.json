@@ -1,0 +1,3450 @@
+{
+  "arabic_grammar-p007": [
+    {
+      "id": "hs-arabic_grammar-p007-explain",
+      "type": "explainable_text",
+      "explanation_ref": "exp-g01",
+      "indicator_label": "شرح الدرس",
+      "highlight_color": "rgba(2, 132, 199, 0.12)",
+      "bounds": {
+        "x": 0.3,
+        "y": 0.925,
+        "w": 0.4,
+        "h": 0.045
+      }
+    }
+  ],
+  "arabic_grammar-p008": [
+    {
+      "id": "hs-arabic_grammar-p008-explain",
+      "type": "explainable_text",
+      "explanation_ref": "exp-g01",
+      "indicator_label": "شرح الدرس",
+      "highlight_color": "rgba(2, 132, 199, 0.12)",
+      "bounds": {
+        "x": 0.3,
+        "y": 0.925,
+        "w": 0.4,
+        "h": 0.045
+      }
+    }
+  ],
+  "arabic_grammar-p009": [
+    {
+      "id": "hs-arabic_grammar-p009-explain",
+      "type": "explainable_text",
+      "explanation_ref": "exp-g01",
+      "indicator_label": "شرح الدرس",
+      "highlight_color": "rgba(2, 132, 199, 0.12)",
+      "bounds": {
+        "x": 0.3,
+        "y": 0.925,
+        "w": 0.4,
+        "h": 0.045
+      }
+    }
+  ],
+  "arabic_grammar-p010": [
+    {
+      "id": "hs-arabic_grammar-p010-explain",
+      "type": "explainable_text",
+      "explanation_ref": "exp-g01",
+      "indicator_label": "شرح الدرس",
+      "highlight_color": "rgba(2, 132, 199, 0.12)",
+      "bounds": {
+        "x": 0.3,
+        "y": 0.925,
+        "w": 0.4,
+        "h": 0.045
+      }
+    }
+  ],
+  "arabic_grammar-p011": [
+    {
+      "id": "hs-arabic_grammar-p011-explain",
+      "type": "explainable_text",
+      "explanation_ref": "exp-g01",
+      "indicator_label": "شرح الدرس",
+      "highlight_color": "rgba(2, 132, 199, 0.12)",
+      "bounds": {
+        "x": 0.3,
+        "y": 0.925,
+        "w": 0.4,
+        "h": 0.045
+      }
+    },
+    {
+      "id": "hs-arabic_grammar-p011-quiz",
+      "type": "assessment",
+      "assessment_ref": "quiz-g1",
+      "indicator_label": "اختبر فهمك",
+      "highlight_color": "rgba(16, 185, 129, 0.12)",
+      "bounds": {
+        "x": 0.72,
+        "y": 0.925,
+        "w": 0.24,
+        "h": 0.045
+      }
+    }
+  ],
+  "arabic_grammar-p012": [
+    {
+      "id": "hs-arabic_grammar-p012-explain",
+      "type": "explainable_text",
+      "explanation_ref": "exp-g02",
+      "indicator_label": "شرح الدرس",
+      "highlight_color": "rgba(2, 132, 199, 0.12)",
+      "bounds": {
+        "x": 0.3,
+        "y": 0.925,
+        "w": 0.4,
+        "h": 0.045
+      }
+    }
+  ],
+  "arabic_grammar-p013": [
+    {
+      "id": "hs-arabic_grammar-p013-explain",
+      "type": "explainable_text",
+      "explanation_ref": "exp-g02",
+      "indicator_label": "شرح الدرس",
+      "highlight_color": "rgba(2, 132, 199, 0.12)",
+      "bounds": {
+        "x": 0.3,
+        "y": 0.925,
+        "w": 0.4,
+        "h": 0.045
+      }
+    }
+  ],
+  "arabic_grammar-p014": [
+    {
+      "id": "hs-arabic_grammar-p014-explain",
+      "type": "explainable_text",
+      "explanation_ref": "exp-g02",
+      "indicator_label": "شرح الدرس",
+      "highlight_color": "rgba(2, 132, 199, 0.12)",
+      "bounds": {
+        "x": 0.3,
+        "y": 0.925,
+        "w": 0.4,
+        "h": 0.045
+      }
+    }
+  ],
+  "arabic_grammar-p015": [
+    {
+      "id": "hs-arabic_grammar-p015-explain",
+      "type": "explainable_text",
+      "explanation_ref": "exp-g02",
+      "indicator_label": "شرح الدرس",
+      "highlight_color": "rgba(2, 132, 199, 0.12)",
+      "bounds": {
+        "x": 0.3,
+        "y": 0.925,
+        "w": 0.4,
+        "h": 0.045
+      }
+    }
+  ],
+  "arabic_grammar-p016": [
+    {
+      "id": "hs-arabic_grammar-p016-explain",
+      "type": "explainable_text",
+      "explanation_ref": "exp-g02",
+      "indicator_label": "شرح الدرس",
+      "highlight_color": "rgba(2, 132, 199, 0.12)",
+      "bounds": {
+        "x": 0.3,
+        "y": 0.925,
+        "w": 0.4,
+        "h": 0.045
+      }
+    }
+  ],
+  "arabic_grammar-p017": [
+    {
+      "id": "hs-arabic_grammar-p017-explain",
+      "type": "explainable_text",
+      "explanation_ref": "exp-g02",
+      "indicator_label": "شرح الدرس",
+      "highlight_color": "rgba(2, 132, 199, 0.12)",
+      "bounds": {
+        "x": 0.3,
+        "y": 0.925,
+        "w": 0.4,
+        "h": 0.045
+      }
+    }
+  ],
+  "arabic_grammar-p018": [
+    {
+      "id": "hs-arabic_grammar-p018-explain",
+      "type": "explainable_text",
+      "explanation_ref": "exp-g02",
+      "indicator_label": "شرح الدرس",
+      "highlight_color": "rgba(2, 132, 199, 0.12)",
+      "bounds": {
+        "x": 0.3,
+        "y": 0.925,
+        "w": 0.4,
+        "h": 0.045
+      }
+    },
+    {
+      "id": "hs-arabic_grammar-p018-quiz",
+      "type": "assessment",
+      "assessment_ref": "quiz-g1",
+      "indicator_label": "اختبر فهمك",
+      "highlight_color": "rgba(16, 185, 129, 0.12)",
+      "bounds": {
+        "x": 0.72,
+        "y": 0.925,
+        "w": 0.24,
+        "h": 0.045
+      }
+    }
+  ],
+  "arabic_grammar-p019": [
+    {
+      "id": "hs-arabic_grammar-p019-explain",
+      "type": "explainable_text",
+      "explanation_ref": "exp-g03",
+      "indicator_label": "شرح الدرس",
+      "highlight_color": "rgba(2, 132, 199, 0.12)",
+      "bounds": {
+        "x": 0.3,
+        "y": 0.925,
+        "w": 0.4,
+        "h": 0.045
+      }
+    }
+  ],
+  "arabic_grammar-p020": [
+    {
+      "id": "hs-arabic_grammar-p020-explain",
+      "type": "explainable_text",
+      "explanation_ref": "exp-g03",
+      "indicator_label": "شرح الدرس",
+      "highlight_color": "rgba(2, 132, 199, 0.12)",
+      "bounds": {
+        "x": 0.3,
+        "y": 0.925,
+        "w": 0.4,
+        "h": 0.045
+      }
+    }
+  ],
+  "arabic_grammar-p021": [
+    {
+      "id": "hs-arabic_grammar-p021-explain",
+      "type": "explainable_text",
+      "explanation_ref": "exp-g03",
+      "indicator_label": "شرح الدرس",
+      "highlight_color": "rgba(2, 132, 199, 0.12)",
+      "bounds": {
+        "x": 0.3,
+        "y": 0.925,
+        "w": 0.4,
+        "h": 0.045
+      }
+    }
+  ],
+  "arabic_grammar-p022": [
+    {
+      "id": "hs-arabic_grammar-p022-explain",
+      "type": "explainable_text",
+      "explanation_ref": "exp-g03",
+      "indicator_label": "شرح الدرس",
+      "highlight_color": "rgba(2, 132, 199, 0.12)",
+      "bounds": {
+        "x": 0.3,
+        "y": 0.925,
+        "w": 0.4,
+        "h": 0.045
+      }
+    }
+  ],
+  "arabic_grammar-p023": [
+    {
+      "id": "hs-arabic_grammar-p023-explain",
+      "type": "explainable_text",
+      "explanation_ref": "exp-g03",
+      "indicator_label": "شرح الدرس",
+      "highlight_color": "rgba(2, 132, 199, 0.12)",
+      "bounds": {
+        "x": 0.3,
+        "y": 0.925,
+        "w": 0.4,
+        "h": 0.045
+      }
+    },
+    {
+      "id": "hs-arabic_grammar-p023-quiz",
+      "type": "assessment",
+      "assessment_ref": "quiz-g1",
+      "indicator_label": "اختبر فهمك",
+      "highlight_color": "rgba(16, 185, 129, 0.12)",
+      "bounds": {
+        "x": 0.72,
+        "y": 0.925,
+        "w": 0.24,
+        "h": 0.045
+      }
+    }
+  ],
+  "arabic_grammar-p024": [
+    {
+      "id": "hs-arabic_grammar-p024-explain",
+      "type": "explainable_text",
+      "explanation_ref": "exp-g04",
+      "indicator_label": "شرح الدرس",
+      "highlight_color": "rgba(2, 132, 199, 0.12)",
+      "bounds": {
+        "x": 0.3,
+        "y": 0.925,
+        "w": 0.4,
+        "h": 0.045
+      }
+    }
+  ],
+  "arabic_grammar-p025": [
+    {
+      "id": "hs-arabic_grammar-p025-explain",
+      "type": "explainable_text",
+      "explanation_ref": "exp-g04",
+      "indicator_label": "شرح الدرس",
+      "highlight_color": "rgba(2, 132, 199, 0.12)",
+      "bounds": {
+        "x": 0.3,
+        "y": 0.925,
+        "w": 0.4,
+        "h": 0.045
+      }
+    }
+  ],
+  "arabic_grammar-p026": [
+    {
+      "id": "hs-arabic_grammar-p026-explain",
+      "type": "explainable_text",
+      "explanation_ref": "exp-g04",
+      "indicator_label": "شرح الدرس",
+      "highlight_color": "rgba(2, 132, 199, 0.12)",
+      "bounds": {
+        "x": 0.3,
+        "y": 0.925,
+        "w": 0.4,
+        "h": 0.045
+      }
+    }
+  ],
+  "arabic_grammar-p027": [
+    {
+      "id": "hs-arabic_grammar-p027-explain",
+      "type": "explainable_text",
+      "explanation_ref": "exp-g04",
+      "indicator_label": "شرح الدرس",
+      "highlight_color": "rgba(2, 132, 199, 0.12)",
+      "bounds": {
+        "x": 0.3,
+        "y": 0.925,
+        "w": 0.4,
+        "h": 0.045
+      }
+    }
+  ],
+  "arabic_grammar-p028": [
+    {
+      "id": "hs-arabic_grammar-p028-explain",
+      "type": "explainable_text",
+      "explanation_ref": "exp-g04",
+      "indicator_label": "شرح الدرس",
+      "highlight_color": "rgba(2, 132, 199, 0.12)",
+      "bounds": {
+        "x": 0.3,
+        "y": 0.925,
+        "w": 0.4,
+        "h": 0.045
+      }
+    }
+  ],
+  "arabic_grammar-p029": [
+    {
+      "id": "hs-arabic_grammar-p029-explain",
+      "type": "explainable_text",
+      "explanation_ref": "exp-g04",
+      "indicator_label": "شرح الدرس",
+      "highlight_color": "rgba(2, 132, 199, 0.12)",
+      "bounds": {
+        "x": 0.3,
+        "y": 0.925,
+        "w": 0.4,
+        "h": 0.045
+      }
+    }
+  ],
+  "arabic_grammar-p030": [
+    {
+      "id": "hs-arabic_grammar-p030-explain",
+      "type": "explainable_text",
+      "explanation_ref": "exp-g04",
+      "indicator_label": "شرح الدرس",
+      "highlight_color": "rgba(2, 132, 199, 0.12)",
+      "bounds": {
+        "x": 0.3,
+        "y": 0.925,
+        "w": 0.4,
+        "h": 0.045
+      }
+    }
+  ],
+  "arabic_grammar-p031": [
+    {
+      "id": "hs-arabic_grammar-p031-explain",
+      "type": "explainable_text",
+      "explanation_ref": "exp-g04",
+      "indicator_label": "شرح الدرس",
+      "highlight_color": "rgba(2, 132, 199, 0.12)",
+      "bounds": {
+        "x": 0.3,
+        "y": 0.925,
+        "w": 0.4,
+        "h": 0.045
+      }
+    }
+  ],
+  "arabic_grammar-p032": [
+    {
+      "id": "hs-arabic_grammar-p032-explain",
+      "type": "explainable_text",
+      "explanation_ref": "exp-g04",
+      "indicator_label": "شرح الدرس",
+      "highlight_color": "rgba(2, 132, 199, 0.12)",
+      "bounds": {
+        "x": 0.3,
+        "y": 0.925,
+        "w": 0.4,
+        "h": 0.045
+      }
+    }
+  ],
+  "arabic_grammar-p033": [
+    {
+      "id": "hs-arabic_grammar-p033-explain",
+      "type": "explainable_text",
+      "explanation_ref": "exp-g04",
+      "indicator_label": "شرح الدرس",
+      "highlight_color": "rgba(2, 132, 199, 0.12)",
+      "bounds": {
+        "x": 0.3,
+        "y": 0.925,
+        "w": 0.4,
+        "h": 0.045
+      }
+    },
+    {
+      "id": "hs-arabic_grammar-p033-quiz",
+      "type": "assessment",
+      "assessment_ref": "quiz-g1",
+      "indicator_label": "اختبر فهمك",
+      "highlight_color": "rgba(16, 185, 129, 0.12)",
+      "bounds": {
+        "x": 0.72,
+        "y": 0.925,
+        "w": 0.24,
+        "h": 0.045
+      }
+    }
+  ],
+  "arabic_grammar-p034": [
+    {
+      "id": "hs-arabic_grammar-p034-explain",
+      "type": "explainable_text",
+      "explanation_ref": "exp-g05",
+      "indicator_label": "شرح الدرس",
+      "highlight_color": "rgba(2, 132, 199, 0.12)",
+      "bounds": {
+        "x": 0.3,
+        "y": 0.925,
+        "w": 0.4,
+        "h": 0.045
+      }
+    }
+  ],
+  "arabic_grammar-p035": [
+    {
+      "id": "hs-arabic_grammar-p035-explain",
+      "type": "explainable_text",
+      "explanation_ref": "exp-g05",
+      "indicator_label": "شرح الدرس",
+      "highlight_color": "rgba(2, 132, 199, 0.12)",
+      "bounds": {
+        "x": 0.3,
+        "y": 0.925,
+        "w": 0.4,
+        "h": 0.045
+      }
+    }
+  ],
+  "arabic_grammar-p036": [
+    {
+      "id": "hs-arabic_grammar-p036-explain",
+      "type": "explainable_text",
+      "explanation_ref": "exp-g05",
+      "indicator_label": "شرح الدرس",
+      "highlight_color": "rgba(2, 132, 199, 0.12)",
+      "bounds": {
+        "x": 0.3,
+        "y": 0.925,
+        "w": 0.4,
+        "h": 0.045
+      }
+    }
+  ],
+  "arabic_grammar-p037": [
+    {
+      "id": "hs-arabic_grammar-p037-explain",
+      "type": "explainable_text",
+      "explanation_ref": "exp-g05",
+      "indicator_label": "شرح الدرس",
+      "highlight_color": "rgba(2, 132, 199, 0.12)",
+      "bounds": {
+        "x": 0.3,
+        "y": 0.925,
+        "w": 0.4,
+        "h": 0.045
+      }
+    }
+  ],
+  "arabic_grammar-p038": [
+    {
+      "id": "hs-arabic_grammar-p038-explain",
+      "type": "explainable_text",
+      "explanation_ref": "exp-g05",
+      "indicator_label": "شرح الدرس",
+      "highlight_color": "rgba(2, 132, 199, 0.12)",
+      "bounds": {
+        "x": 0.3,
+        "y": 0.925,
+        "w": 0.4,
+        "h": 0.045
+      }
+    }
+  ],
+  "arabic_grammar-p039": [
+    {
+      "id": "hs-arabic_grammar-p039-explain",
+      "type": "explainable_text",
+      "explanation_ref": "exp-g05",
+      "indicator_label": "شرح الدرس",
+      "highlight_color": "rgba(2, 132, 199, 0.12)",
+      "bounds": {
+        "x": 0.3,
+        "y": 0.925,
+        "w": 0.4,
+        "h": 0.045
+      }
+    }
+  ],
+  "arabic_grammar-p040": [
+    {
+      "id": "hs-arabic_grammar-p040-explain",
+      "type": "explainable_text",
+      "explanation_ref": "exp-g05",
+      "indicator_label": "شرح الدرس",
+      "highlight_color": "rgba(2, 132, 199, 0.12)",
+      "bounds": {
+        "x": 0.3,
+        "y": 0.925,
+        "w": 0.4,
+        "h": 0.045
+      }
+    }
+  ],
+  "arabic_grammar-p041": [
+    {
+      "id": "hs-arabic_grammar-p041-explain",
+      "type": "explainable_text",
+      "explanation_ref": "exp-g05",
+      "indicator_label": "شرح الدرس",
+      "highlight_color": "rgba(2, 132, 199, 0.12)",
+      "bounds": {
+        "x": 0.3,
+        "y": 0.925,
+        "w": 0.4,
+        "h": 0.045
+      }
+    }
+  ],
+  "arabic_grammar-p042": [
+    {
+      "id": "hs-arabic_grammar-p042-explain",
+      "type": "explainable_text",
+      "explanation_ref": "exp-g05",
+      "indicator_label": "شرح الدرس",
+      "highlight_color": "rgba(2, 132, 199, 0.12)",
+      "bounds": {
+        "x": 0.3,
+        "y": 0.925,
+        "w": 0.4,
+        "h": 0.045
+      }
+    }
+  ],
+  "arabic_grammar-p043": [
+    {
+      "id": "hs-arabic_grammar-p043-explain",
+      "type": "explainable_text",
+      "explanation_ref": "exp-g05",
+      "indicator_label": "شرح الدرس",
+      "highlight_color": "rgba(2, 132, 199, 0.12)",
+      "bounds": {
+        "x": 0.3,
+        "y": 0.925,
+        "w": 0.4,
+        "h": 0.045
+      }
+    },
+    {
+      "id": "hs-arabic_grammar-p043-quiz",
+      "type": "assessment",
+      "assessment_ref": "quiz-g1",
+      "indicator_label": "اختبر فهمك",
+      "highlight_color": "rgba(16, 185, 129, 0.12)",
+      "bounds": {
+        "x": 0.72,
+        "y": 0.925,
+        "w": 0.24,
+        "h": 0.045
+      }
+    }
+  ],
+  "arabic_grammar-p044": [
+    {
+      "id": "hs-arabic_grammar-p044-explain",
+      "type": "explainable_text",
+      "explanation_ref": "exp-g06",
+      "indicator_label": "شرح الدرس",
+      "highlight_color": "rgba(2, 132, 199, 0.12)",
+      "bounds": {
+        "x": 0.3,
+        "y": 0.925,
+        "w": 0.4,
+        "h": 0.045
+      }
+    }
+  ],
+  "arabic_grammar-p045": [
+    {
+      "id": "hs-arabic_grammar-p045-explain",
+      "type": "explainable_text",
+      "explanation_ref": "exp-g06",
+      "indicator_label": "شرح الدرس",
+      "highlight_color": "rgba(2, 132, 199, 0.12)",
+      "bounds": {
+        "x": 0.3,
+        "y": 0.925,
+        "w": 0.4,
+        "h": 0.045
+      }
+    }
+  ],
+  "arabic_grammar-p046": [
+    {
+      "id": "hs-arabic_grammar-p046-explain",
+      "type": "explainable_text",
+      "explanation_ref": "exp-g06",
+      "indicator_label": "شرح الدرس",
+      "highlight_color": "rgba(2, 132, 199, 0.12)",
+      "bounds": {
+        "x": 0.3,
+        "y": 0.925,
+        "w": 0.4,
+        "h": 0.045
+      }
+    }
+  ],
+  "arabic_grammar-p047": [
+    {
+      "id": "hs-arabic_grammar-p047-explain",
+      "type": "explainable_text",
+      "explanation_ref": "exp-g06",
+      "indicator_label": "شرح الدرس",
+      "highlight_color": "rgba(2, 132, 199, 0.12)",
+      "bounds": {
+        "x": 0.3,
+        "y": 0.925,
+        "w": 0.4,
+        "h": 0.045
+      }
+    },
+    {
+      "id": "hs-arabic_grammar-p047-quiz",
+      "type": "assessment",
+      "assessment_ref": "quiz-g1",
+      "indicator_label": "اختبر فهمك",
+      "highlight_color": "rgba(16, 185, 129, 0.12)",
+      "bounds": {
+        "x": 0.72,
+        "y": 0.925,
+        "w": 0.24,
+        "h": 0.045
+      }
+    }
+  ],
+  "arabic_grammar-p048": [
+    {
+      "id": "hs-arabic_grammar-p048-explain",
+      "type": "explainable_text",
+      "explanation_ref": "exp-g07",
+      "indicator_label": "شرح الدرس",
+      "highlight_color": "rgba(2, 132, 199, 0.12)",
+      "bounds": {
+        "x": 0.3,
+        "y": 0.925,
+        "w": 0.4,
+        "h": 0.045
+      }
+    }
+  ],
+  "arabic_grammar-p049": [
+    {
+      "id": "hs-arabic_grammar-p049-explain",
+      "type": "explainable_text",
+      "explanation_ref": "exp-g07",
+      "indicator_label": "شرح الدرس",
+      "highlight_color": "rgba(2, 132, 199, 0.12)",
+      "bounds": {
+        "x": 0.3,
+        "y": 0.925,
+        "w": 0.4,
+        "h": 0.045
+      }
+    }
+  ],
+  "arabic_grammar-p050": [
+    {
+      "id": "hs-arabic_grammar-p050-explain",
+      "type": "explainable_text",
+      "explanation_ref": "exp-g07",
+      "indicator_label": "شرح الدرس",
+      "highlight_color": "rgba(2, 132, 199, 0.12)",
+      "bounds": {
+        "x": 0.3,
+        "y": 0.925,
+        "w": 0.4,
+        "h": 0.045
+      }
+    }
+  ],
+  "arabic_grammar-p051": [
+    {
+      "id": "hs-arabic_grammar-p051-explain",
+      "type": "explainable_text",
+      "explanation_ref": "exp-g07",
+      "indicator_label": "شرح الدرس",
+      "highlight_color": "rgba(2, 132, 199, 0.12)",
+      "bounds": {
+        "x": 0.3,
+        "y": 0.925,
+        "w": 0.4,
+        "h": 0.045
+      }
+    }
+  ],
+  "arabic_grammar-p052": [
+    {
+      "id": "hs-arabic_grammar-p052-explain",
+      "type": "explainable_text",
+      "explanation_ref": "exp-g07",
+      "indicator_label": "شرح الدرس",
+      "highlight_color": "rgba(2, 132, 199, 0.12)",
+      "bounds": {
+        "x": 0.3,
+        "y": 0.925,
+        "w": 0.4,
+        "h": 0.045
+      }
+    }
+  ],
+  "arabic_grammar-p053": [
+    {
+      "id": "hs-arabic_grammar-p053-explain",
+      "type": "explainable_text",
+      "explanation_ref": "exp-g07",
+      "indicator_label": "شرح الدرس",
+      "highlight_color": "rgba(2, 132, 199, 0.12)",
+      "bounds": {
+        "x": 0.3,
+        "y": 0.925,
+        "w": 0.4,
+        "h": 0.045
+      }
+    }
+  ],
+  "arabic_grammar-p054": [
+    {
+      "id": "hs-arabic_grammar-p054-explain",
+      "type": "explainable_text",
+      "explanation_ref": "exp-g07",
+      "indicator_label": "شرح الدرس",
+      "highlight_color": "rgba(2, 132, 199, 0.12)",
+      "bounds": {
+        "x": 0.3,
+        "y": 0.925,
+        "w": 0.4,
+        "h": 0.045
+      }
+    },
+    {
+      "id": "hs-arabic_grammar-p054-quiz",
+      "type": "assessment",
+      "assessment_ref": "quiz-g1",
+      "indicator_label": "اختبر فهمك",
+      "highlight_color": "rgba(16, 185, 129, 0.12)",
+      "bounds": {
+        "x": 0.72,
+        "y": 0.925,
+        "w": 0.24,
+        "h": 0.045
+      }
+    }
+  ],
+  "arabic_grammar-p055": [
+    {
+      "id": "hs-arabic_grammar-p055-explain",
+      "type": "explainable_text",
+      "explanation_ref": "exp-g08",
+      "indicator_label": "شرح الدرس",
+      "highlight_color": "rgba(2, 132, 199, 0.12)",
+      "bounds": {
+        "x": 0.3,
+        "y": 0.925,
+        "w": 0.4,
+        "h": 0.045
+      }
+    }
+  ],
+  "arabic_grammar-p056": [
+    {
+      "id": "hs-arabic_grammar-p056-explain",
+      "type": "explainable_text",
+      "explanation_ref": "exp-g08",
+      "indicator_label": "شرح الدرس",
+      "highlight_color": "rgba(2, 132, 199, 0.12)",
+      "bounds": {
+        "x": 0.3,
+        "y": 0.925,
+        "w": 0.4,
+        "h": 0.045
+      }
+    }
+  ],
+  "arabic_grammar-p057": [
+    {
+      "id": "hs-arabic_grammar-p057-explain",
+      "type": "explainable_text",
+      "explanation_ref": "exp-g08",
+      "indicator_label": "شرح الدرس",
+      "highlight_color": "rgba(2, 132, 199, 0.12)",
+      "bounds": {
+        "x": 0.3,
+        "y": 0.925,
+        "w": 0.4,
+        "h": 0.045
+      }
+    }
+  ],
+  "arabic_grammar-p058": [
+    {
+      "id": "hs-arabic_grammar-p058-explain",
+      "type": "explainable_text",
+      "explanation_ref": "exp-g08",
+      "indicator_label": "شرح الدرس",
+      "highlight_color": "rgba(2, 132, 199, 0.12)",
+      "bounds": {
+        "x": 0.3,
+        "y": 0.925,
+        "w": 0.4,
+        "h": 0.045
+      }
+    },
+    {
+      "id": "hs-arabic_grammar-p058-quiz",
+      "type": "assessment",
+      "assessment_ref": "quiz-g1",
+      "indicator_label": "اختبر فهمك",
+      "highlight_color": "rgba(16, 185, 129, 0.12)",
+      "bounds": {
+        "x": 0.72,
+        "y": 0.925,
+        "w": 0.24,
+        "h": 0.045
+      }
+    }
+  ],
+  "arabic_grammar-p059": [
+    {
+      "id": "hs-arabic_grammar-p059-explain",
+      "type": "explainable_text",
+      "explanation_ref": "exp-g09",
+      "indicator_label": "شرح الدرس",
+      "highlight_color": "rgba(2, 132, 199, 0.12)",
+      "bounds": {
+        "x": 0.3,
+        "y": 0.925,
+        "w": 0.4,
+        "h": 0.045
+      }
+    }
+  ],
+  "arabic_grammar-p060": [
+    {
+      "id": "hs-arabic_grammar-p060-explain",
+      "type": "explainable_text",
+      "explanation_ref": "exp-g09",
+      "indicator_label": "شرح الدرس",
+      "highlight_color": "rgba(2, 132, 199, 0.12)",
+      "bounds": {
+        "x": 0.3,
+        "y": 0.925,
+        "w": 0.4,
+        "h": 0.045
+      }
+    }
+  ],
+  "arabic_grammar-p061": [
+    {
+      "id": "hs-arabic_grammar-p061-explain",
+      "type": "explainable_text",
+      "explanation_ref": "exp-g09",
+      "indicator_label": "شرح الدرس",
+      "highlight_color": "rgba(2, 132, 199, 0.12)",
+      "bounds": {
+        "x": 0.3,
+        "y": 0.925,
+        "w": 0.4,
+        "h": 0.045
+      }
+    }
+  ],
+  "arabic_grammar-p062": [
+    {
+      "id": "hs-arabic_grammar-p062-explain",
+      "type": "explainable_text",
+      "explanation_ref": "exp-g09",
+      "indicator_label": "شرح الدرس",
+      "highlight_color": "rgba(2, 132, 199, 0.12)",
+      "bounds": {
+        "x": 0.3,
+        "y": 0.925,
+        "w": 0.4,
+        "h": 0.045
+      }
+    }
+  ],
+  "arabic_grammar-p063": [
+    {
+      "id": "hs-arabic_grammar-p063-explain",
+      "type": "explainable_text",
+      "explanation_ref": "exp-g09",
+      "indicator_label": "شرح الدرس",
+      "highlight_color": "rgba(2, 132, 199, 0.12)",
+      "bounds": {
+        "x": 0.3,
+        "y": 0.925,
+        "w": 0.4,
+        "h": 0.045
+      }
+    }
+  ],
+  "arabic_grammar-p064": [
+    {
+      "id": "hs-arabic_grammar-p064-explain",
+      "type": "explainable_text",
+      "explanation_ref": "exp-g09",
+      "indicator_label": "شرح الدرس",
+      "highlight_color": "rgba(2, 132, 199, 0.12)",
+      "bounds": {
+        "x": 0.3,
+        "y": 0.925,
+        "w": 0.4,
+        "h": 0.045
+      }
+    }
+  ],
+  "arabic_grammar-p065": [
+    {
+      "id": "hs-arabic_grammar-p065-explain",
+      "type": "explainable_text",
+      "explanation_ref": "exp-g09",
+      "indicator_label": "شرح الدرس",
+      "highlight_color": "rgba(2, 132, 199, 0.12)",
+      "bounds": {
+        "x": 0.3,
+        "y": 0.925,
+        "w": 0.4,
+        "h": 0.045
+      }
+    }
+  ],
+  "arabic_grammar-p066": [
+    {
+      "id": "hs-arabic_grammar-p066-explain",
+      "type": "explainable_text",
+      "explanation_ref": "exp-g09",
+      "indicator_label": "شرح الدرس",
+      "highlight_color": "rgba(2, 132, 199, 0.12)",
+      "bounds": {
+        "x": 0.3,
+        "y": 0.925,
+        "w": 0.4,
+        "h": 0.045
+      }
+    }
+  ],
+  "arabic_grammar-p067": [
+    {
+      "id": "hs-arabic_grammar-p067-explain",
+      "type": "explainable_text",
+      "explanation_ref": "exp-g09",
+      "indicator_label": "شرح الدرس",
+      "highlight_color": "rgba(2, 132, 199, 0.12)",
+      "bounds": {
+        "x": 0.3,
+        "y": 0.925,
+        "w": 0.4,
+        "h": 0.045
+      }
+    }
+  ],
+  "arabic_grammar-p068": [
+    {
+      "id": "hs-arabic_grammar-p068-explain",
+      "type": "explainable_text",
+      "explanation_ref": "exp-g09",
+      "indicator_label": "شرح الدرس",
+      "highlight_color": "rgba(2, 132, 199, 0.12)",
+      "bounds": {
+        "x": 0.3,
+        "y": 0.925,
+        "w": 0.4,
+        "h": 0.045
+      }
+    },
+    {
+      "id": "hs-arabic_grammar-p068-quiz",
+      "type": "assessment",
+      "assessment_ref": "quiz-g1",
+      "indicator_label": "اختبر فهمك",
+      "highlight_color": "rgba(16, 185, 129, 0.12)",
+      "bounds": {
+        "x": 0.72,
+        "y": 0.925,
+        "w": 0.24,
+        "h": 0.045
+      }
+    }
+  ],
+  "arabic_grammar-p069": [
+    {
+      "id": "hs-arabic_grammar-p069-explain",
+      "type": "explainable_text",
+      "explanation_ref": "exp-g10",
+      "indicator_label": "شرح الدرس",
+      "highlight_color": "rgba(2, 132, 199, 0.12)",
+      "bounds": {
+        "x": 0.3,
+        "y": 0.925,
+        "w": 0.4,
+        "h": 0.045
+      }
+    }
+  ],
+  "arabic_grammar-p070": [
+    {
+      "id": "hs-arabic_grammar-p070-explain",
+      "type": "explainable_text",
+      "explanation_ref": "exp-g10",
+      "indicator_label": "شرح الدرس",
+      "highlight_color": "rgba(2, 132, 199, 0.12)",
+      "bounds": {
+        "x": 0.3,
+        "y": 0.925,
+        "w": 0.4,
+        "h": 0.045
+      }
+    }
+  ],
+  "arabic_grammar-p071": [
+    {
+      "id": "hs-arabic_grammar-p071-explain",
+      "type": "explainable_text",
+      "explanation_ref": "exp-g10",
+      "indicator_label": "شرح الدرس",
+      "highlight_color": "rgba(2, 132, 199, 0.12)",
+      "bounds": {
+        "x": 0.3,
+        "y": 0.925,
+        "w": 0.4,
+        "h": 0.045
+      }
+    }
+  ],
+  "arabic_grammar-p072": [
+    {
+      "id": "hs-arabic_grammar-p072-explain",
+      "type": "explainable_text",
+      "explanation_ref": "exp-g10",
+      "indicator_label": "شرح الدرس",
+      "highlight_color": "rgba(2, 132, 199, 0.12)",
+      "bounds": {
+        "x": 0.3,
+        "y": 0.925,
+        "w": 0.4,
+        "h": 0.045
+      }
+    }
+  ],
+  "arabic_grammar-p073": [
+    {
+      "id": "hs-arabic_grammar-p073-explain",
+      "type": "explainable_text",
+      "explanation_ref": "exp-g10",
+      "indicator_label": "شرح الدرس",
+      "highlight_color": "rgba(2, 132, 199, 0.12)",
+      "bounds": {
+        "x": 0.3,
+        "y": 0.925,
+        "w": 0.4,
+        "h": 0.045
+      }
+    },
+    {
+      "id": "hs-arabic_grammar-p073-quiz",
+      "type": "assessment",
+      "assessment_ref": "quiz-g2",
+      "indicator_label": "اختبر فهمك",
+      "highlight_color": "rgba(16, 185, 129, 0.12)",
+      "bounds": {
+        "x": 0.72,
+        "y": 0.925,
+        "w": 0.24,
+        "h": 0.045
+      }
+    }
+  ],
+  "arabic_grammar-p074": [
+    {
+      "id": "hs-arabic_grammar-p074-explain",
+      "type": "explainable_text",
+      "explanation_ref": "exp-g11",
+      "indicator_label": "شرح الدرس",
+      "highlight_color": "rgba(2, 132, 199, 0.12)",
+      "bounds": {
+        "x": 0.3,
+        "y": 0.925,
+        "w": 0.4,
+        "h": 0.045
+      }
+    }
+  ],
+  "arabic_grammar-p075": [
+    {
+      "id": "hs-arabic_grammar-p075-explain",
+      "type": "explainable_text",
+      "explanation_ref": "exp-g11",
+      "indicator_label": "شرح الدرس",
+      "highlight_color": "rgba(2, 132, 199, 0.12)",
+      "bounds": {
+        "x": 0.3,
+        "y": 0.925,
+        "w": 0.4,
+        "h": 0.045
+      }
+    }
+  ],
+  "arabic_grammar-p076": [
+    {
+      "id": "hs-arabic_grammar-p076-explain",
+      "type": "explainable_text",
+      "explanation_ref": "exp-g11",
+      "indicator_label": "شرح الدرس",
+      "highlight_color": "rgba(2, 132, 199, 0.12)",
+      "bounds": {
+        "x": 0.3,
+        "y": 0.925,
+        "w": 0.4,
+        "h": 0.045
+      }
+    }
+  ],
+  "arabic_grammar-p077": [
+    {
+      "id": "hs-arabic_grammar-p077-explain",
+      "type": "explainable_text",
+      "explanation_ref": "exp-g11",
+      "indicator_label": "شرح الدرس",
+      "highlight_color": "rgba(2, 132, 199, 0.12)",
+      "bounds": {
+        "x": 0.3,
+        "y": 0.925,
+        "w": 0.4,
+        "h": 0.045
+      }
+    },
+    {
+      "id": "hs-arabic_grammar-p077-quiz",
+      "type": "assessment",
+      "assessment_ref": "quiz-g2",
+      "indicator_label": "اختبر فهمك",
+      "highlight_color": "rgba(16, 185, 129, 0.12)",
+      "bounds": {
+        "x": 0.72,
+        "y": 0.925,
+        "w": 0.24,
+        "h": 0.045
+      }
+    }
+  ],
+  "arabic_grammar-p078": [
+    {
+      "id": "hs-arabic_grammar-p078-explain",
+      "type": "explainable_text",
+      "explanation_ref": "exp-g12",
+      "indicator_label": "شرح الدرس",
+      "highlight_color": "rgba(2, 132, 199, 0.12)",
+      "bounds": {
+        "x": 0.3,
+        "y": 0.925,
+        "w": 0.4,
+        "h": 0.045
+      }
+    }
+  ],
+  "arabic_grammar-p079": [
+    {
+      "id": "hs-arabic_grammar-p079-explain",
+      "type": "explainable_text",
+      "explanation_ref": "exp-g12",
+      "indicator_label": "شرح الدرس",
+      "highlight_color": "rgba(2, 132, 199, 0.12)",
+      "bounds": {
+        "x": 0.3,
+        "y": 0.925,
+        "w": 0.4,
+        "h": 0.045
+      }
+    }
+  ],
+  "arabic_grammar-p080": [
+    {
+      "id": "hs-arabic_grammar-p080-explain",
+      "type": "explainable_text",
+      "explanation_ref": "exp-g12",
+      "indicator_label": "شرح الدرس",
+      "highlight_color": "rgba(2, 132, 199, 0.12)",
+      "bounds": {
+        "x": 0.3,
+        "y": 0.925,
+        "w": 0.4,
+        "h": 0.045
+      }
+    }
+  ],
+  "arabic_grammar-p081": [
+    {
+      "id": "hs-arabic_grammar-p081-explain",
+      "type": "explainable_text",
+      "explanation_ref": "exp-g12",
+      "indicator_label": "شرح الدرس",
+      "highlight_color": "rgba(2, 132, 199, 0.12)",
+      "bounds": {
+        "x": 0.3,
+        "y": 0.925,
+        "w": 0.4,
+        "h": 0.045
+      }
+    }
+  ],
+  "arabic_grammar-p082": [
+    {
+      "id": "hs-arabic_grammar-p082-explain",
+      "type": "explainable_text",
+      "explanation_ref": "exp-g12",
+      "indicator_label": "شرح الدرس",
+      "highlight_color": "rgba(2, 132, 199, 0.12)",
+      "bounds": {
+        "x": 0.3,
+        "y": 0.925,
+        "w": 0.4,
+        "h": 0.045
+      }
+    }
+  ],
+  "arabic_grammar-p083": [
+    {
+      "id": "hs-arabic_grammar-p083-explain",
+      "type": "explainable_text",
+      "explanation_ref": "exp-g12",
+      "indicator_label": "شرح الدرس",
+      "highlight_color": "rgba(2, 132, 199, 0.12)",
+      "bounds": {
+        "x": 0.3,
+        "y": 0.925,
+        "w": 0.4,
+        "h": 0.045
+      }
+    }
+  ],
+  "arabic_grammar-p084": [
+    {
+      "id": "hs-arabic_grammar-p084-explain",
+      "type": "explainable_text",
+      "explanation_ref": "exp-g12",
+      "indicator_label": "شرح الدرس",
+      "highlight_color": "rgba(2, 132, 199, 0.12)",
+      "bounds": {
+        "x": 0.3,
+        "y": 0.925,
+        "w": 0.4,
+        "h": 0.045
+      }
+    },
+    {
+      "id": "hs-arabic_grammar-p084-quiz",
+      "type": "assessment",
+      "assessment_ref": "quiz-g2",
+      "indicator_label": "اختبر فهمك",
+      "highlight_color": "rgba(16, 185, 129, 0.12)",
+      "bounds": {
+        "x": 0.72,
+        "y": 0.925,
+        "w": 0.24,
+        "h": 0.045
+      }
+    }
+  ],
+  "arabic_grammar-p085": [
+    {
+      "id": "hs-arabic_grammar-p085-explain",
+      "type": "explainable_text",
+      "explanation_ref": "exp-g13",
+      "indicator_label": "شرح الدرس",
+      "highlight_color": "rgba(2, 132, 199, 0.12)",
+      "bounds": {
+        "x": 0.3,
+        "y": 0.925,
+        "w": 0.4,
+        "h": 0.045
+      }
+    }
+  ],
+  "arabic_grammar-p086": [
+    {
+      "id": "hs-arabic_grammar-p086-explain",
+      "type": "explainable_text",
+      "explanation_ref": "exp-g13",
+      "indicator_label": "شرح الدرس",
+      "highlight_color": "rgba(2, 132, 199, 0.12)",
+      "bounds": {
+        "x": 0.3,
+        "y": 0.925,
+        "w": 0.4,
+        "h": 0.045
+      }
+    }
+  ],
+  "arabic_grammar-p087": [
+    {
+      "id": "hs-arabic_grammar-p087-explain",
+      "type": "explainable_text",
+      "explanation_ref": "exp-g13",
+      "indicator_label": "شرح الدرس",
+      "highlight_color": "rgba(2, 132, 199, 0.12)",
+      "bounds": {
+        "x": 0.3,
+        "y": 0.925,
+        "w": 0.4,
+        "h": 0.045
+      }
+    }
+  ],
+  "arabic_grammar-p088": [
+    {
+      "id": "hs-arabic_grammar-p088-explain",
+      "type": "explainable_text",
+      "explanation_ref": "exp-g13",
+      "indicator_label": "شرح الدرس",
+      "highlight_color": "rgba(2, 132, 199, 0.12)",
+      "bounds": {
+        "x": 0.3,
+        "y": 0.925,
+        "w": 0.4,
+        "h": 0.045
+      }
+    }
+  ],
+  "arabic_grammar-p089": [
+    {
+      "id": "hs-arabic_grammar-p089-explain",
+      "type": "explainable_text",
+      "explanation_ref": "exp-g13",
+      "indicator_label": "شرح الدرس",
+      "highlight_color": "rgba(2, 132, 199, 0.12)",
+      "bounds": {
+        "x": 0.3,
+        "y": 0.925,
+        "w": 0.4,
+        "h": 0.045
+      }
+    }
+  ],
+  "arabic_grammar-p090": [
+    {
+      "id": "hs-arabic_grammar-p090-explain",
+      "type": "explainable_text",
+      "explanation_ref": "exp-g13",
+      "indicator_label": "شرح الدرس",
+      "highlight_color": "rgba(2, 132, 199, 0.12)",
+      "bounds": {
+        "x": 0.3,
+        "y": 0.925,
+        "w": 0.4,
+        "h": 0.045
+      }
+    }
+  ],
+  "arabic_grammar-p091": [
+    {
+      "id": "hs-arabic_grammar-p091-explain",
+      "type": "explainable_text",
+      "explanation_ref": "exp-g13",
+      "indicator_label": "شرح الدرس",
+      "highlight_color": "rgba(2, 132, 199, 0.12)",
+      "bounds": {
+        "x": 0.3,
+        "y": 0.925,
+        "w": 0.4,
+        "h": 0.045
+      }
+    }
+  ],
+  "arabic_grammar-p092": [
+    {
+      "id": "hs-arabic_grammar-p092-explain",
+      "type": "explainable_text",
+      "explanation_ref": "exp-g13",
+      "indicator_label": "شرح الدرس",
+      "highlight_color": "rgba(2, 132, 199, 0.12)",
+      "bounds": {
+        "x": 0.3,
+        "y": 0.925,
+        "w": 0.4,
+        "h": 0.045
+      }
+    }
+  ],
+  "arabic_grammar-p093": [
+    {
+      "id": "hs-arabic_grammar-p093-explain",
+      "type": "explainable_text",
+      "explanation_ref": "exp-g13",
+      "indicator_label": "شرح الدرس",
+      "highlight_color": "rgba(2, 132, 199, 0.12)",
+      "bounds": {
+        "x": 0.3,
+        "y": 0.925,
+        "w": 0.4,
+        "h": 0.045
+      }
+    }
+  ],
+  "arabic_grammar-p094": [
+    {
+      "id": "hs-arabic_grammar-p094-explain",
+      "type": "explainable_text",
+      "explanation_ref": "exp-g13",
+      "indicator_label": "شرح الدرس",
+      "highlight_color": "rgba(2, 132, 199, 0.12)",
+      "bounds": {
+        "x": 0.3,
+        "y": 0.925,
+        "w": 0.4,
+        "h": 0.045
+      }
+    },
+    {
+      "id": "hs-arabic_grammar-p094-quiz",
+      "type": "assessment",
+      "assessment_ref": "quiz-g2",
+      "indicator_label": "اختبر فهمك",
+      "highlight_color": "rgba(16, 185, 129, 0.12)",
+      "bounds": {
+        "x": 0.72,
+        "y": 0.925,
+        "w": 0.24,
+        "h": 0.045
+      }
+    }
+  ],
+  "arabic_grammar-p095": [
+    {
+      "id": "hs-arabic_grammar-p095-explain",
+      "type": "explainable_text",
+      "explanation_ref": "exp-g14",
+      "indicator_label": "شرح الدرس",
+      "highlight_color": "rgba(2, 132, 199, 0.12)",
+      "bounds": {
+        "x": 0.3,
+        "y": 0.925,
+        "w": 0.4,
+        "h": 0.045
+      }
+    }
+  ],
+  "arabic_grammar-p096": [
+    {
+      "id": "hs-arabic_grammar-p096-explain",
+      "type": "explainable_text",
+      "explanation_ref": "exp-g14",
+      "indicator_label": "شرح الدرس",
+      "highlight_color": "rgba(2, 132, 199, 0.12)",
+      "bounds": {
+        "x": 0.3,
+        "y": 0.925,
+        "w": 0.4,
+        "h": 0.045
+      }
+    }
+  ],
+  "arabic_grammar-p097": [
+    {
+      "id": "hs-arabic_grammar-p097-explain",
+      "type": "explainable_text",
+      "explanation_ref": "exp-g14",
+      "indicator_label": "شرح الدرس",
+      "highlight_color": "rgba(2, 132, 199, 0.12)",
+      "bounds": {
+        "x": 0.3,
+        "y": 0.925,
+        "w": 0.4,
+        "h": 0.045
+      }
+    }
+  ],
+  "arabic_grammar-p098": [
+    {
+      "id": "hs-arabic_grammar-p098-explain",
+      "type": "explainable_text",
+      "explanation_ref": "exp-g14",
+      "indicator_label": "شرح الدرس",
+      "highlight_color": "rgba(2, 132, 199, 0.12)",
+      "bounds": {
+        "x": 0.3,
+        "y": 0.925,
+        "w": 0.4,
+        "h": 0.045
+      }
+    }
+  ],
+  "arabic_grammar-p099": [
+    {
+      "id": "hs-arabic_grammar-p099-explain",
+      "type": "explainable_text",
+      "explanation_ref": "exp-g14",
+      "indicator_label": "شرح الدرس",
+      "highlight_color": "rgba(2, 132, 199, 0.12)",
+      "bounds": {
+        "x": 0.3,
+        "y": 0.925,
+        "w": 0.4,
+        "h": 0.045
+      }
+    },
+    {
+      "id": "hs-arabic_grammar-p099-quiz",
+      "type": "assessment",
+      "assessment_ref": "quiz-g2",
+      "indicator_label": "اختبر فهمك",
+      "highlight_color": "rgba(16, 185, 129, 0.12)",
+      "bounds": {
+        "x": 0.72,
+        "y": 0.925,
+        "w": 0.24,
+        "h": 0.045
+      }
+    }
+  ],
+  "arabic_grammar-p100": [
+    {
+      "id": "hs-arabic_grammar-p100-explain",
+      "type": "explainable_text",
+      "explanation_ref": "exp-g15",
+      "indicator_label": "شرح الدرس",
+      "highlight_color": "rgba(2, 132, 199, 0.12)",
+      "bounds": {
+        "x": 0.3,
+        "y": 0.925,
+        "w": 0.4,
+        "h": 0.045
+      }
+    }
+  ],
+  "arabic_grammar-p101": [
+    {
+      "id": "hs-arabic_grammar-p101-explain",
+      "type": "explainable_text",
+      "explanation_ref": "exp-g15",
+      "indicator_label": "شرح الدرس",
+      "highlight_color": "rgba(2, 132, 199, 0.12)",
+      "bounds": {
+        "x": 0.3,
+        "y": 0.925,
+        "w": 0.4,
+        "h": 0.045
+      }
+    }
+  ],
+  "arabic_grammar-p102": [
+    {
+      "id": "hs-arabic_grammar-p102-explain",
+      "type": "explainable_text",
+      "explanation_ref": "exp-g15",
+      "indicator_label": "شرح الدرس",
+      "highlight_color": "rgba(2, 132, 199, 0.12)",
+      "bounds": {
+        "x": 0.3,
+        "y": 0.925,
+        "w": 0.4,
+        "h": 0.045
+      }
+    }
+  ],
+  "arabic_grammar-p103": [
+    {
+      "id": "hs-arabic_grammar-p103-explain",
+      "type": "explainable_text",
+      "explanation_ref": "exp-g15",
+      "indicator_label": "شرح الدرس",
+      "highlight_color": "rgba(2, 132, 199, 0.12)",
+      "bounds": {
+        "x": 0.3,
+        "y": 0.925,
+        "w": 0.4,
+        "h": 0.045
+      }
+    },
+    {
+      "id": "hs-arabic_grammar-p103-quiz",
+      "type": "assessment",
+      "assessment_ref": "quiz-g2",
+      "indicator_label": "اختبر فهمك",
+      "highlight_color": "rgba(16, 185, 129, 0.12)",
+      "bounds": {
+        "x": 0.72,
+        "y": 0.925,
+        "w": 0.24,
+        "h": 0.045
+      }
+    }
+  ],
+  "arabic_grammar-p104": [
+    {
+      "id": "hs-arabic_grammar-p104-explain",
+      "type": "explainable_text",
+      "explanation_ref": "exp-g16",
+      "indicator_label": "شرح الدرس",
+      "highlight_color": "rgba(2, 132, 199, 0.12)",
+      "bounds": {
+        "x": 0.3,
+        "y": 0.925,
+        "w": 0.4,
+        "h": 0.045
+      }
+    }
+  ],
+  "arabic_grammar-p105": [
+    {
+      "id": "hs-arabic_grammar-p105-explain",
+      "type": "explainable_text",
+      "explanation_ref": "exp-g16",
+      "indicator_label": "شرح الدرس",
+      "highlight_color": "rgba(2, 132, 199, 0.12)",
+      "bounds": {
+        "x": 0.3,
+        "y": 0.925,
+        "w": 0.4,
+        "h": 0.045
+      }
+    }
+  ],
+  "arabic_grammar-p106": [
+    {
+      "id": "hs-arabic_grammar-p106-explain",
+      "type": "explainable_text",
+      "explanation_ref": "exp-g16",
+      "indicator_label": "شرح الدرس",
+      "highlight_color": "rgba(2, 132, 199, 0.12)",
+      "bounds": {
+        "x": 0.3,
+        "y": 0.925,
+        "w": 0.4,
+        "h": 0.045
+      }
+    },
+    {
+      "id": "hs-arabic_grammar-p106-quiz",
+      "type": "assessment",
+      "assessment_ref": "quiz-g2",
+      "indicator_label": "اختبر فهمك",
+      "highlight_color": "rgba(16, 185, 129, 0.12)",
+      "bounds": {
+        "x": 0.72,
+        "y": 0.925,
+        "w": 0.24,
+        "h": 0.045
+      }
+    }
+  ],
+  "arabic_grammar-p107": [
+    {
+      "id": "hs-arabic_grammar-p107-explain",
+      "type": "explainable_text",
+      "explanation_ref": "exp-g17",
+      "indicator_label": "شرح الدرس",
+      "highlight_color": "rgba(2, 132, 199, 0.12)",
+      "bounds": {
+        "x": 0.3,
+        "y": 0.925,
+        "w": 0.4,
+        "h": 0.045
+      }
+    }
+  ],
+  "arabic_grammar-p108": [
+    {
+      "id": "hs-arabic_grammar-p108-explain",
+      "type": "explainable_text",
+      "explanation_ref": "exp-g17",
+      "indicator_label": "شرح الدرس",
+      "highlight_color": "rgba(2, 132, 199, 0.12)",
+      "bounds": {
+        "x": 0.3,
+        "y": 0.925,
+        "w": 0.4,
+        "h": 0.045
+      }
+    }
+  ],
+  "arabic_grammar-p109": [
+    {
+      "id": "hs-arabic_grammar-p109-explain",
+      "type": "explainable_text",
+      "explanation_ref": "exp-g17",
+      "indicator_label": "شرح الدرس",
+      "highlight_color": "rgba(2, 132, 199, 0.12)",
+      "bounds": {
+        "x": 0.3,
+        "y": 0.925,
+        "w": 0.4,
+        "h": 0.045
+      }
+    }
+  ],
+  "arabic_grammar-p110": [
+    {
+      "id": "hs-arabic_grammar-p110-explain",
+      "type": "explainable_text",
+      "explanation_ref": "exp-g17",
+      "indicator_label": "شرح الدرس",
+      "highlight_color": "rgba(2, 132, 199, 0.12)",
+      "bounds": {
+        "x": 0.3,
+        "y": 0.925,
+        "w": 0.4,
+        "h": 0.045
+      }
+    }
+  ],
+  "arabic_grammar-p111": [
+    {
+      "id": "hs-arabic_grammar-p111-explain",
+      "type": "explainable_text",
+      "explanation_ref": "exp-g17",
+      "indicator_label": "شرح الدرس",
+      "highlight_color": "rgba(2, 132, 199, 0.12)",
+      "bounds": {
+        "x": 0.3,
+        "y": 0.925,
+        "w": 0.4,
+        "h": 0.045
+      }
+    }
+  ],
+  "arabic_grammar-p112": [
+    {
+      "id": "hs-arabic_grammar-p112-explain",
+      "type": "explainable_text",
+      "explanation_ref": "exp-g17",
+      "indicator_label": "شرح الدرس",
+      "highlight_color": "rgba(2, 132, 199, 0.12)",
+      "bounds": {
+        "x": 0.3,
+        "y": 0.925,
+        "w": 0.4,
+        "h": 0.045
+      }
+    }
+  ],
+  "arabic_grammar-p113": [
+    {
+      "id": "hs-arabic_grammar-p113-explain",
+      "type": "explainable_text",
+      "explanation_ref": "exp-g17",
+      "indicator_label": "شرح الدرس",
+      "highlight_color": "rgba(2, 132, 199, 0.12)",
+      "bounds": {
+        "x": 0.3,
+        "y": 0.925,
+        "w": 0.4,
+        "h": 0.045
+      }
+    },
+    {
+      "id": "hs-arabic_grammar-p113-quiz",
+      "type": "assessment",
+      "assessment_ref": "quiz-g3",
+      "indicator_label": "اختبر فهمك",
+      "highlight_color": "rgba(16, 185, 129, 0.12)",
+      "bounds": {
+        "x": 0.72,
+        "y": 0.925,
+        "w": 0.24,
+        "h": 0.045
+      }
+    }
+  ],
+  "arabic_grammar-p114": [
+    {
+      "id": "hs-arabic_grammar-p114-explain",
+      "type": "explainable_text",
+      "explanation_ref": "exp-g18",
+      "indicator_label": "شرح الدرس",
+      "highlight_color": "rgba(2, 132, 199, 0.12)",
+      "bounds": {
+        "x": 0.3,
+        "y": 0.925,
+        "w": 0.4,
+        "h": 0.045
+      }
+    }
+  ],
+  "arabic_grammar-p115": [
+    {
+      "id": "hs-arabic_grammar-p115-explain",
+      "type": "explainable_text",
+      "explanation_ref": "exp-g18",
+      "indicator_label": "شرح الدرس",
+      "highlight_color": "rgba(2, 132, 199, 0.12)",
+      "bounds": {
+        "x": 0.3,
+        "y": 0.925,
+        "w": 0.4,
+        "h": 0.045
+      }
+    }
+  ],
+  "arabic_grammar-p116": [
+    {
+      "id": "hs-arabic_grammar-p116-explain",
+      "type": "explainable_text",
+      "explanation_ref": "exp-g18",
+      "indicator_label": "شرح الدرس",
+      "highlight_color": "rgba(2, 132, 199, 0.12)",
+      "bounds": {
+        "x": 0.3,
+        "y": 0.925,
+        "w": 0.4,
+        "h": 0.045
+      }
+    }
+  ],
+  "arabic_grammar-p117": [
+    {
+      "id": "hs-arabic_grammar-p117-explain",
+      "type": "explainable_text",
+      "explanation_ref": "exp-g18",
+      "indicator_label": "شرح الدرس",
+      "highlight_color": "rgba(2, 132, 199, 0.12)",
+      "bounds": {
+        "x": 0.3,
+        "y": 0.925,
+        "w": 0.4,
+        "h": 0.045
+      }
+    }
+  ],
+  "arabic_grammar-p118": [
+    {
+      "id": "hs-arabic_grammar-p118-explain",
+      "type": "explainable_text",
+      "explanation_ref": "exp-g18",
+      "indicator_label": "شرح الدرس",
+      "highlight_color": "rgba(2, 132, 199, 0.12)",
+      "bounds": {
+        "x": 0.3,
+        "y": 0.925,
+        "w": 0.4,
+        "h": 0.045
+      }
+    },
+    {
+      "id": "hs-arabic_grammar-p118-quiz",
+      "type": "assessment",
+      "assessment_ref": "quiz-g3",
+      "indicator_label": "اختبر فهمك",
+      "highlight_color": "rgba(16, 185, 129, 0.12)",
+      "bounds": {
+        "x": 0.72,
+        "y": 0.925,
+        "w": 0.24,
+        "h": 0.045
+      }
+    }
+  ],
+  "arabic_grammar-p119": [
+    {
+      "id": "hs-arabic_grammar-p119-explain",
+      "type": "explainable_text",
+      "explanation_ref": "exp-g19",
+      "indicator_label": "شرح الدرس",
+      "highlight_color": "rgba(2, 132, 199, 0.12)",
+      "bounds": {
+        "x": 0.3,
+        "y": 0.925,
+        "w": 0.4,
+        "h": 0.045
+      }
+    }
+  ],
+  "arabic_grammar-p120": [
+    {
+      "id": "hs-arabic_grammar-p120-explain",
+      "type": "explainable_text",
+      "explanation_ref": "exp-g19",
+      "indicator_label": "شرح الدرس",
+      "highlight_color": "rgba(2, 132, 199, 0.12)",
+      "bounds": {
+        "x": 0.3,
+        "y": 0.925,
+        "w": 0.4,
+        "h": 0.045
+      }
+    }
+  ],
+  "arabic_grammar-p121": [
+    {
+      "id": "hs-arabic_grammar-p121-explain",
+      "type": "explainable_text",
+      "explanation_ref": "exp-g19",
+      "indicator_label": "شرح الدرس",
+      "highlight_color": "rgba(2, 132, 199, 0.12)",
+      "bounds": {
+        "x": 0.3,
+        "y": 0.925,
+        "w": 0.4,
+        "h": 0.045
+      }
+    }
+  ],
+  "arabic_grammar-p122": [
+    {
+      "id": "hs-arabic_grammar-p122-explain",
+      "type": "explainable_text",
+      "explanation_ref": "exp-g19",
+      "indicator_label": "شرح الدرس",
+      "highlight_color": "rgba(2, 132, 199, 0.12)",
+      "bounds": {
+        "x": 0.3,
+        "y": 0.925,
+        "w": 0.4,
+        "h": 0.045
+      }
+    }
+  ],
+  "arabic_grammar-p123": [
+    {
+      "id": "hs-arabic_grammar-p123-explain",
+      "type": "explainable_text",
+      "explanation_ref": "exp-g19",
+      "indicator_label": "شرح الدرس",
+      "highlight_color": "rgba(2, 132, 199, 0.12)",
+      "bounds": {
+        "x": 0.3,
+        "y": 0.925,
+        "w": 0.4,
+        "h": 0.045
+      }
+    }
+  ],
+  "arabic_grammar-p124": [
+    {
+      "id": "hs-arabic_grammar-p124-explain",
+      "type": "explainable_text",
+      "explanation_ref": "exp-g19",
+      "indicator_label": "شرح الدرس",
+      "highlight_color": "rgba(2, 132, 199, 0.12)",
+      "bounds": {
+        "x": 0.3,
+        "y": 0.925,
+        "w": 0.4,
+        "h": 0.045
+      }
+    }
+  ],
+  "arabic_grammar-p125": [
+    {
+      "id": "hs-arabic_grammar-p125-explain",
+      "type": "explainable_text",
+      "explanation_ref": "exp-g19",
+      "indicator_label": "شرح الدرس",
+      "highlight_color": "rgba(2, 132, 199, 0.12)",
+      "bounds": {
+        "x": 0.3,
+        "y": 0.925,
+        "w": 0.4,
+        "h": 0.045
+      }
+    },
+    {
+      "id": "hs-arabic_grammar-p125-quiz",
+      "type": "assessment",
+      "assessment_ref": "quiz-g3",
+      "indicator_label": "اختبر فهمك",
+      "highlight_color": "rgba(16, 185, 129, 0.12)",
+      "bounds": {
+        "x": 0.72,
+        "y": 0.925,
+        "w": 0.24,
+        "h": 0.045
+      }
+    }
+  ],
+  "arabic_grammar-p126": [
+    {
+      "id": "hs-arabic_grammar-p126-explain",
+      "type": "explainable_text",
+      "explanation_ref": "exp-g20",
+      "indicator_label": "شرح الدرس",
+      "highlight_color": "rgba(2, 132, 199, 0.12)",
+      "bounds": {
+        "x": 0.3,
+        "y": 0.925,
+        "w": 0.4,
+        "h": 0.045
+      }
+    }
+  ],
+  "arabic_grammar-p127": [
+    {
+      "id": "hs-arabic_grammar-p127-explain",
+      "type": "explainable_text",
+      "explanation_ref": "exp-g20",
+      "indicator_label": "شرح الدرس",
+      "highlight_color": "rgba(2, 132, 199, 0.12)",
+      "bounds": {
+        "x": 0.3,
+        "y": 0.925,
+        "w": 0.4,
+        "h": 0.045
+      }
+    }
+  ],
+  "arabic_grammar-p128": [
+    {
+      "id": "hs-arabic_grammar-p128-explain",
+      "type": "explainable_text",
+      "explanation_ref": "exp-g20",
+      "indicator_label": "شرح الدرس",
+      "highlight_color": "rgba(2, 132, 199, 0.12)",
+      "bounds": {
+        "x": 0.3,
+        "y": 0.925,
+        "w": 0.4,
+        "h": 0.045
+      }
+    }
+  ],
+  "arabic_grammar-p129": [
+    {
+      "id": "hs-arabic_grammar-p129-explain",
+      "type": "explainable_text",
+      "explanation_ref": "exp-g20",
+      "indicator_label": "شرح الدرس",
+      "highlight_color": "rgba(2, 132, 199, 0.12)",
+      "bounds": {
+        "x": 0.3,
+        "y": 0.925,
+        "w": 0.4,
+        "h": 0.045
+      }
+    }
+  ],
+  "arabic_grammar-p130": [
+    {
+      "id": "hs-arabic_grammar-p130-explain",
+      "type": "explainable_text",
+      "explanation_ref": "exp-g20",
+      "indicator_label": "شرح الدرس",
+      "highlight_color": "rgba(2, 132, 199, 0.12)",
+      "bounds": {
+        "x": 0.3,
+        "y": 0.925,
+        "w": 0.4,
+        "h": 0.045
+      }
+    }
+  ],
+  "arabic_grammar-p131": [
+    {
+      "id": "hs-arabic_grammar-p131-explain",
+      "type": "explainable_text",
+      "explanation_ref": "exp-g20",
+      "indicator_label": "شرح الدرس",
+      "highlight_color": "rgba(2, 132, 199, 0.12)",
+      "bounds": {
+        "x": 0.3,
+        "y": 0.925,
+        "w": 0.4,
+        "h": 0.045
+      }
+    }
+  ],
+  "arabic_grammar-p132": [
+    {
+      "id": "hs-arabic_grammar-p132-explain",
+      "type": "explainable_text",
+      "explanation_ref": "exp-g20",
+      "indicator_label": "شرح الدرس",
+      "highlight_color": "rgba(2, 132, 199, 0.12)",
+      "bounds": {
+        "x": 0.3,
+        "y": 0.925,
+        "w": 0.4,
+        "h": 0.045
+      }
+    }
+  ],
+  "arabic_grammar-p133": [
+    {
+      "id": "hs-arabic_grammar-p133-explain",
+      "type": "explainable_text",
+      "explanation_ref": "exp-g20",
+      "indicator_label": "شرح الدرس",
+      "highlight_color": "rgba(2, 132, 199, 0.12)",
+      "bounds": {
+        "x": 0.3,
+        "y": 0.925,
+        "w": 0.4,
+        "h": 0.045
+      }
+    },
+    {
+      "id": "hs-arabic_grammar-p133-quiz",
+      "type": "assessment",
+      "assessment_ref": "quiz-g3",
+      "indicator_label": "اختبر فهمك",
+      "highlight_color": "rgba(16, 185, 129, 0.12)",
+      "bounds": {
+        "x": 0.72,
+        "y": 0.925,
+        "w": 0.24,
+        "h": 0.045
+      }
+    }
+  ],
+  "arabic_grammar-p134": [
+    {
+      "id": "hs-arabic_grammar-p134-explain",
+      "type": "explainable_text",
+      "explanation_ref": "exp-g21",
+      "indicator_label": "شرح الدرس",
+      "highlight_color": "rgba(2, 132, 199, 0.12)",
+      "bounds": {
+        "x": 0.3,
+        "y": 0.925,
+        "w": 0.4,
+        "h": 0.045
+      }
+    }
+  ],
+  "arabic_grammar-p135": [
+    {
+      "id": "hs-arabic_grammar-p135-explain",
+      "type": "explainable_text",
+      "explanation_ref": "exp-g21",
+      "indicator_label": "شرح الدرس",
+      "highlight_color": "rgba(2, 132, 199, 0.12)",
+      "bounds": {
+        "x": 0.3,
+        "y": 0.925,
+        "w": 0.4,
+        "h": 0.045
+      }
+    }
+  ],
+  "arabic_grammar-p136": [
+    {
+      "id": "hs-arabic_grammar-p136-explain",
+      "type": "explainable_text",
+      "explanation_ref": "exp-g21",
+      "indicator_label": "شرح الدرس",
+      "highlight_color": "rgba(2, 132, 199, 0.12)",
+      "bounds": {
+        "x": 0.3,
+        "y": 0.925,
+        "w": 0.4,
+        "h": 0.045
+      }
+    },
+    {
+      "id": "hs-arabic_grammar-p136-quiz",
+      "type": "assessment",
+      "assessment_ref": "quiz-g3",
+      "indicator_label": "اختبر فهمك",
+      "highlight_color": "rgba(16, 185, 129, 0.12)",
+      "bounds": {
+        "x": 0.72,
+        "y": 0.925,
+        "w": 0.24,
+        "h": 0.045
+      }
+    }
+  ],
+  "arabic_grammar-p137": [
+    {
+      "id": "hs-arabic_grammar-p137-explain",
+      "type": "explainable_text",
+      "explanation_ref": "exp-g22",
+      "indicator_label": "شرح الدرس",
+      "highlight_color": "rgba(2, 132, 199, 0.12)",
+      "bounds": {
+        "x": 0.3,
+        "y": 0.925,
+        "w": 0.4,
+        "h": 0.045
+      }
+    }
+  ],
+  "arabic_grammar-p138": [
+    {
+      "id": "hs-arabic_grammar-p138-explain",
+      "type": "explainable_text",
+      "explanation_ref": "exp-g22",
+      "indicator_label": "شرح الدرس",
+      "highlight_color": "rgba(2, 132, 199, 0.12)",
+      "bounds": {
+        "x": 0.3,
+        "y": 0.925,
+        "w": 0.4,
+        "h": 0.045
+      }
+    }
+  ],
+  "arabic_grammar-p139": [
+    {
+      "id": "hs-arabic_grammar-p139-explain",
+      "type": "explainable_text",
+      "explanation_ref": "exp-g22",
+      "indicator_label": "شرح الدرس",
+      "highlight_color": "rgba(2, 132, 199, 0.12)",
+      "bounds": {
+        "x": 0.3,
+        "y": 0.925,
+        "w": 0.4,
+        "h": 0.045
+      }
+    }
+  ],
+  "arabic_grammar-p140": [
+    {
+      "id": "hs-arabic_grammar-p140-explain",
+      "type": "explainable_text",
+      "explanation_ref": "exp-g22",
+      "indicator_label": "شرح الدرس",
+      "highlight_color": "rgba(2, 132, 199, 0.12)",
+      "bounds": {
+        "x": 0.3,
+        "y": 0.925,
+        "w": 0.4,
+        "h": 0.045
+      }
+    }
+  ],
+  "arabic_grammar-p141": [
+    {
+      "id": "hs-arabic_grammar-p141-explain",
+      "type": "explainable_text",
+      "explanation_ref": "exp-g22",
+      "indicator_label": "شرح الدرس",
+      "highlight_color": "rgba(2, 132, 199, 0.12)",
+      "bounds": {
+        "x": 0.3,
+        "y": 0.925,
+        "w": 0.4,
+        "h": 0.045
+      }
+    }
+  ],
+  "arabic_grammar-p142": [
+    {
+      "id": "hs-arabic_grammar-p142-explain",
+      "type": "explainable_text",
+      "explanation_ref": "exp-g22",
+      "indicator_label": "شرح الدرس",
+      "highlight_color": "rgba(2, 132, 199, 0.12)",
+      "bounds": {
+        "x": 0.3,
+        "y": 0.925,
+        "w": 0.4,
+        "h": 0.045
+      }
+    }
+  ],
+  "arabic_grammar-p143": [
+    {
+      "id": "hs-arabic_grammar-p143-explain",
+      "type": "explainable_text",
+      "explanation_ref": "exp-g22",
+      "indicator_label": "شرح الدرس",
+      "highlight_color": "rgba(2, 132, 199, 0.12)",
+      "bounds": {
+        "x": 0.3,
+        "y": 0.925,
+        "w": 0.4,
+        "h": 0.045
+      }
+    }
+  ],
+  "arabic_grammar-p144": [
+    {
+      "id": "hs-arabic_grammar-p144-explain",
+      "type": "explainable_text",
+      "explanation_ref": "exp-g22",
+      "indicator_label": "شرح الدرس",
+      "highlight_color": "rgba(2, 132, 199, 0.12)",
+      "bounds": {
+        "x": 0.3,
+        "y": 0.925,
+        "w": 0.4,
+        "h": 0.045
+      }
+    }
+  ],
+  "arabic_grammar-p145": [
+    {
+      "id": "hs-arabic_grammar-p145-explain",
+      "type": "explainable_text",
+      "explanation_ref": "exp-g22",
+      "indicator_label": "شرح الدرس",
+      "highlight_color": "rgba(2, 132, 199, 0.12)",
+      "bounds": {
+        "x": 0.3,
+        "y": 0.925,
+        "w": 0.4,
+        "h": 0.045
+      }
+    },
+    {
+      "id": "hs-arabic_grammar-p145-quiz",
+      "type": "assessment",
+      "assessment_ref": "quiz-g3",
+      "indicator_label": "اختبر فهمك",
+      "highlight_color": "rgba(16, 185, 129, 0.12)",
+      "bounds": {
+        "x": 0.72,
+        "y": 0.925,
+        "w": 0.24,
+        "h": 0.045
+      }
+    }
+  ],
+  "arabic_grammar-p146": [
+    {
+      "id": "hs-arabic_grammar-p146-explain",
+      "type": "explainable_text",
+      "explanation_ref": "exp-g23",
+      "indicator_label": "شرح الدرس",
+      "highlight_color": "rgba(2, 132, 199, 0.12)",
+      "bounds": {
+        "x": 0.3,
+        "y": 0.925,
+        "w": 0.4,
+        "h": 0.045
+      }
+    }
+  ],
+  "arabic_grammar-p147": [
+    {
+      "id": "hs-arabic_grammar-p147-explain",
+      "type": "explainable_text",
+      "explanation_ref": "exp-g23",
+      "indicator_label": "شرح الدرس",
+      "highlight_color": "rgba(2, 132, 199, 0.12)",
+      "bounds": {
+        "x": 0.3,
+        "y": 0.925,
+        "w": 0.4,
+        "h": 0.045
+      }
+    }
+  ],
+  "arabic_grammar-p148": [
+    {
+      "id": "hs-arabic_grammar-p148-explain",
+      "type": "explainable_text",
+      "explanation_ref": "exp-g23",
+      "indicator_label": "شرح الدرس",
+      "highlight_color": "rgba(2, 132, 199, 0.12)",
+      "bounds": {
+        "x": 0.3,
+        "y": 0.925,
+        "w": 0.4,
+        "h": 0.045
+      }
+    }
+  ],
+  "arabic_grammar-p149": [
+    {
+      "id": "hs-arabic_grammar-p149-explain",
+      "type": "explainable_text",
+      "explanation_ref": "exp-g23",
+      "indicator_label": "شرح الدرس",
+      "highlight_color": "rgba(2, 132, 199, 0.12)",
+      "bounds": {
+        "x": 0.3,
+        "y": 0.925,
+        "w": 0.4,
+        "h": 0.045
+      }
+    }
+  ],
+  "arabic_grammar-p150": [
+    {
+      "id": "hs-arabic_grammar-p150-explain",
+      "type": "explainable_text",
+      "explanation_ref": "exp-g23",
+      "indicator_label": "شرح الدرس",
+      "highlight_color": "rgba(2, 132, 199, 0.12)",
+      "bounds": {
+        "x": 0.3,
+        "y": 0.925,
+        "w": 0.4,
+        "h": 0.045
+      }
+    }
+  ],
+  "arabic_grammar-p151": [
+    {
+      "id": "hs-arabic_grammar-p151-explain",
+      "type": "explainable_text",
+      "explanation_ref": "exp-g23",
+      "indicator_label": "شرح الدرس",
+      "highlight_color": "rgba(2, 132, 199, 0.12)",
+      "bounds": {
+        "x": 0.3,
+        "y": 0.925,
+        "w": 0.4,
+        "h": 0.045
+      }
+    },
+    {
+      "id": "hs-arabic_grammar-p151-quiz",
+      "type": "assessment",
+      "assessment_ref": "quiz-g3",
+      "indicator_label": "اختبر فهمك",
+      "highlight_color": "rgba(16, 185, 129, 0.12)",
+      "bounds": {
+        "x": 0.72,
+        "y": 0.925,
+        "w": 0.24,
+        "h": 0.045
+      }
+    }
+  ],
+  "arabic_grammar-p152": [
+    {
+      "id": "hs-arabic_grammar-p152-explain",
+      "type": "explainable_text",
+      "explanation_ref": "exp-g24",
+      "indicator_label": "شرح الدرس",
+      "highlight_color": "rgba(2, 132, 199, 0.12)",
+      "bounds": {
+        "x": 0.3,
+        "y": 0.925,
+        "w": 0.4,
+        "h": 0.045
+      }
+    }
+  ],
+  "arabic_grammar-p153": [
+    {
+      "id": "hs-arabic_grammar-p153-explain",
+      "type": "explainable_text",
+      "explanation_ref": "exp-g24",
+      "indicator_label": "شرح الدرس",
+      "highlight_color": "rgba(2, 132, 199, 0.12)",
+      "bounds": {
+        "x": 0.3,
+        "y": 0.925,
+        "w": 0.4,
+        "h": 0.045
+      }
+    }
+  ],
+  "arabic_grammar-p154": [
+    {
+      "id": "hs-arabic_grammar-p154-explain",
+      "type": "explainable_text",
+      "explanation_ref": "exp-g24",
+      "indicator_label": "شرح الدرس",
+      "highlight_color": "rgba(2, 132, 199, 0.12)",
+      "bounds": {
+        "x": 0.3,
+        "y": 0.925,
+        "w": 0.4,
+        "h": 0.045
+      }
+    }
+  ],
+  "arabic_grammar-p155": [
+    {
+      "id": "hs-arabic_grammar-p155-explain",
+      "type": "explainable_text",
+      "explanation_ref": "exp-g24",
+      "indicator_label": "شرح الدرس",
+      "highlight_color": "rgba(2, 132, 199, 0.12)",
+      "bounds": {
+        "x": 0.3,
+        "y": 0.925,
+        "w": 0.4,
+        "h": 0.045
+      }
+    }
+  ],
+  "arabic_grammar-p156": [
+    {
+      "id": "hs-arabic_grammar-p156-explain",
+      "type": "explainable_text",
+      "explanation_ref": "exp-g24",
+      "indicator_label": "شرح الدرس",
+      "highlight_color": "rgba(2, 132, 199, 0.12)",
+      "bounds": {
+        "x": 0.3,
+        "y": 0.925,
+        "w": 0.4,
+        "h": 0.045
+      }
+    }
+  ],
+  "arabic_grammar-p157": [
+    {
+      "id": "hs-arabic_grammar-p157-explain",
+      "type": "explainable_text",
+      "explanation_ref": "exp-g24",
+      "indicator_label": "شرح الدرس",
+      "highlight_color": "rgba(2, 132, 199, 0.12)",
+      "bounds": {
+        "x": 0.3,
+        "y": 0.925,
+        "w": 0.4,
+        "h": 0.045
+      }
+    }
+  ],
+  "arabic_grammar-p158": [
+    {
+      "id": "hs-arabic_grammar-p158-explain",
+      "type": "explainable_text",
+      "explanation_ref": "exp-g24",
+      "indicator_label": "شرح الدرس",
+      "highlight_color": "rgba(2, 132, 199, 0.12)",
+      "bounds": {
+        "x": 0.3,
+        "y": 0.925,
+        "w": 0.4,
+        "h": 0.045
+      }
+    },
+    {
+      "id": "hs-arabic_grammar-p158-quiz",
+      "type": "assessment",
+      "assessment_ref": "quiz-g3",
+      "indicator_label": "اختبر فهمك",
+      "highlight_color": "rgba(16, 185, 129, 0.12)",
+      "bounds": {
+        "x": 0.72,
+        "y": 0.925,
+        "w": 0.24,
+        "h": 0.045
+      }
+    }
+  ],
+  "arabic_grammar-p159": [
+    {
+      "id": "hs-arabic_grammar-p159-explain",
+      "type": "explainable_text",
+      "explanation_ref": "exp-g25",
+      "indicator_label": "شرح الدرس",
+      "highlight_color": "rgba(2, 132, 199, 0.12)",
+      "bounds": {
+        "x": 0.3,
+        "y": 0.925,
+        "w": 0.4,
+        "h": 0.045
+      }
+    }
+  ],
+  "arabic_grammar-p160": [
+    {
+      "id": "hs-arabic_grammar-p160-explain",
+      "type": "explainable_text",
+      "explanation_ref": "exp-g25",
+      "indicator_label": "شرح الدرس",
+      "highlight_color": "rgba(2, 132, 199, 0.12)",
+      "bounds": {
+        "x": 0.3,
+        "y": 0.925,
+        "w": 0.4,
+        "h": 0.045
+      }
+    }
+  ],
+  "arabic_grammar-p161": [
+    {
+      "id": "hs-arabic_grammar-p161-explain",
+      "type": "explainable_text",
+      "explanation_ref": "exp-g25",
+      "indicator_label": "شرح الدرس",
+      "highlight_color": "rgba(2, 132, 199, 0.12)",
+      "bounds": {
+        "x": 0.3,
+        "y": 0.925,
+        "w": 0.4,
+        "h": 0.045
+      }
+    }
+  ],
+  "arabic_grammar-p162": [
+    {
+      "id": "hs-arabic_grammar-p162-explain",
+      "type": "explainable_text",
+      "explanation_ref": "exp-g25",
+      "indicator_label": "شرح الدرس",
+      "highlight_color": "rgba(2, 132, 199, 0.12)",
+      "bounds": {
+        "x": 0.3,
+        "y": 0.925,
+        "w": 0.4,
+        "h": 0.045
+      }
+    }
+  ],
+  "arabic_grammar-p163": [
+    {
+      "id": "hs-arabic_grammar-p163-explain",
+      "type": "explainable_text",
+      "explanation_ref": "exp-g25",
+      "indicator_label": "شرح الدرس",
+      "highlight_color": "rgba(2, 132, 199, 0.12)",
+      "bounds": {
+        "x": 0.3,
+        "y": 0.925,
+        "w": 0.4,
+        "h": 0.045
+      }
+    }
+  ],
+  "arabic_grammar-p164": [
+    {
+      "id": "hs-arabic_grammar-p164-explain",
+      "type": "explainable_text",
+      "explanation_ref": "exp-g25",
+      "indicator_label": "شرح الدرس",
+      "highlight_color": "rgba(2, 132, 199, 0.12)",
+      "bounds": {
+        "x": 0.3,
+        "y": 0.925,
+        "w": 0.4,
+        "h": 0.045
+      }
+    }
+  ],
+  "arabic_grammar-p165": [
+    {
+      "id": "hs-arabic_grammar-p165-explain",
+      "type": "explainable_text",
+      "explanation_ref": "exp-g25",
+      "indicator_label": "شرح الدرس",
+      "highlight_color": "rgba(2, 132, 199, 0.12)",
+      "bounds": {
+        "x": 0.3,
+        "y": 0.925,
+        "w": 0.4,
+        "h": 0.045
+      }
+    }
+  ],
+  "arabic_grammar-p166": [
+    {
+      "id": "hs-arabic_grammar-p166-explain",
+      "type": "explainable_text",
+      "explanation_ref": "exp-g25",
+      "indicator_label": "شرح الدرس",
+      "highlight_color": "rgba(2, 132, 199, 0.12)",
+      "bounds": {
+        "x": 0.3,
+        "y": 0.925,
+        "w": 0.4,
+        "h": 0.045
+      }
+    },
+    {
+      "id": "hs-arabic_grammar-p166-quiz",
+      "type": "assessment",
+      "assessment_ref": "quiz-g3",
+      "indicator_label": "اختبر فهمك",
+      "highlight_color": "rgba(16, 185, 129, 0.12)",
+      "bounds": {
+        "x": 0.72,
+        "y": 0.925,
+        "w": 0.24,
+        "h": 0.045
+      }
+    }
+  ],
+  "arabic_grammar-p167": [
+    {
+      "id": "hs-arabic_grammar-p167-explain",
+      "type": "explainable_text",
+      "explanation_ref": "exp-g26",
+      "indicator_label": "شرح الدرس",
+      "highlight_color": "rgba(2, 132, 199, 0.12)",
+      "bounds": {
+        "x": 0.3,
+        "y": 0.925,
+        "w": 0.4,
+        "h": 0.045
+      }
+    }
+  ],
+  "arabic_grammar-p168": [
+    {
+      "id": "hs-arabic_grammar-p168-explain",
+      "type": "explainable_text",
+      "explanation_ref": "exp-g26",
+      "indicator_label": "شرح الدرس",
+      "highlight_color": "rgba(2, 132, 199, 0.12)",
+      "bounds": {
+        "x": 0.3,
+        "y": 0.925,
+        "w": 0.4,
+        "h": 0.045
+      }
+    }
+  ],
+  "arabic_grammar-p169": [
+    {
+      "id": "hs-arabic_grammar-p169-explain",
+      "type": "explainable_text",
+      "explanation_ref": "exp-g26",
+      "indicator_label": "شرح الدرس",
+      "highlight_color": "rgba(2, 132, 199, 0.12)",
+      "bounds": {
+        "x": 0.3,
+        "y": 0.925,
+        "w": 0.4,
+        "h": 0.045
+      }
+    },
+    {
+      "id": "hs-arabic_grammar-p169-quiz",
+      "type": "assessment",
+      "assessment_ref": "quiz-g3",
+      "indicator_label": "اختبر فهمك",
+      "highlight_color": "rgba(16, 185, 129, 0.12)",
+      "bounds": {
+        "x": 0.72,
+        "y": 0.925,
+        "w": 0.24,
+        "h": 0.045
+      }
+    }
+  ],
+  "arabic_grammar-p170": [
+    {
+      "id": "hs-arabic_grammar-p170-explain",
+      "type": "explainable_text",
+      "explanation_ref": "exp-g27",
+      "indicator_label": "شرح الدرس",
+      "highlight_color": "rgba(2, 132, 199, 0.12)",
+      "bounds": {
+        "x": 0.3,
+        "y": 0.925,
+        "w": 0.4,
+        "h": 0.045
+      }
+    }
+  ],
+  "arabic_grammar-p171": [
+    {
+      "id": "hs-arabic_grammar-p171-explain",
+      "type": "explainable_text",
+      "explanation_ref": "exp-g27",
+      "indicator_label": "شرح الدرس",
+      "highlight_color": "rgba(2, 132, 199, 0.12)",
+      "bounds": {
+        "x": 0.3,
+        "y": 0.925,
+        "w": 0.4,
+        "h": 0.045
+      }
+    }
+  ],
+  "arabic_grammar-p172": [
+    {
+      "id": "hs-arabic_grammar-p172-explain",
+      "type": "explainable_text",
+      "explanation_ref": "exp-g27",
+      "indicator_label": "شرح الدرس",
+      "highlight_color": "rgba(2, 132, 199, 0.12)",
+      "bounds": {
+        "x": 0.3,
+        "y": 0.925,
+        "w": 0.4,
+        "h": 0.045
+      }
+    }
+  ],
+  "arabic_grammar-p173": [
+    {
+      "id": "hs-arabic_grammar-p173-explain",
+      "type": "explainable_text",
+      "explanation_ref": "exp-g27",
+      "indicator_label": "شرح الدرس",
+      "highlight_color": "rgba(2, 132, 199, 0.12)",
+      "bounds": {
+        "x": 0.3,
+        "y": 0.925,
+        "w": 0.4,
+        "h": 0.045
+      }
+    }
+  ],
+  "arabic_grammar-p174": [
+    {
+      "id": "hs-arabic_grammar-p174-explain",
+      "type": "explainable_text",
+      "explanation_ref": "exp-g27",
+      "indicator_label": "شرح الدرس",
+      "highlight_color": "rgba(2, 132, 199, 0.12)",
+      "bounds": {
+        "x": 0.3,
+        "y": 0.925,
+        "w": 0.4,
+        "h": 0.045
+      }
+    }
+  ],
+  "arabic_grammar-p175": [
+    {
+      "id": "hs-arabic_grammar-p175-explain",
+      "type": "explainable_text",
+      "explanation_ref": "exp-g27",
+      "indicator_label": "شرح الدرس",
+      "highlight_color": "rgba(2, 132, 199, 0.12)",
+      "bounds": {
+        "x": 0.3,
+        "y": 0.925,
+        "w": 0.4,
+        "h": 0.045
+      }
+    }
+  ],
+  "arabic_grammar-p176": [
+    {
+      "id": "hs-arabic_grammar-p176-explain",
+      "type": "explainable_text",
+      "explanation_ref": "exp-g27",
+      "indicator_label": "شرح الدرس",
+      "highlight_color": "rgba(2, 132, 199, 0.12)",
+      "bounds": {
+        "x": 0.3,
+        "y": 0.925,
+        "w": 0.4,
+        "h": 0.045
+      }
+    }
+  ],
+  "arabic_grammar-p177": [
+    {
+      "id": "hs-arabic_grammar-p177-explain",
+      "type": "explainable_text",
+      "explanation_ref": "exp-g27",
+      "indicator_label": "شرح الدرس",
+      "highlight_color": "rgba(2, 132, 199, 0.12)",
+      "bounds": {
+        "x": 0.3,
+        "y": 0.925,
+        "w": 0.4,
+        "h": 0.045
+      }
+    }
+  ],
+  "arabic_grammar-p178": [
+    {
+      "id": "hs-arabic_grammar-p178-explain",
+      "type": "explainable_text",
+      "explanation_ref": "exp-g27",
+      "indicator_label": "شرح الدرس",
+      "highlight_color": "rgba(2, 132, 199, 0.12)",
+      "bounds": {
+        "x": 0.3,
+        "y": 0.925,
+        "w": 0.4,
+        "h": 0.045
+      }
+    }
+  ],
+  "arabic_grammar-p179": [
+    {
+      "id": "hs-arabic_grammar-p179-explain",
+      "type": "explainable_text",
+      "explanation_ref": "exp-g27",
+      "indicator_label": "شرح الدرس",
+      "highlight_color": "rgba(2, 132, 199, 0.12)",
+      "bounds": {
+        "x": 0.3,
+        "y": 0.925,
+        "w": 0.4,
+        "h": 0.045
+      }
+    },
+    {
+      "id": "hs-arabic_grammar-p179-quiz",
+      "type": "assessment",
+      "assessment_ref": "quiz-g4",
+      "indicator_label": "اختبر فهمك",
+      "highlight_color": "rgba(16, 185, 129, 0.12)",
+      "bounds": {
+        "x": 0.72,
+        "y": 0.925,
+        "w": 0.24,
+        "h": 0.045
+      }
+    }
+  ],
+  "arabic_grammar-p180": [
+    {
+      "id": "hs-arabic_grammar-p180-explain",
+      "type": "explainable_text",
+      "explanation_ref": "exp-g28",
+      "indicator_label": "شرح الدرس",
+      "highlight_color": "rgba(2, 132, 199, 0.12)",
+      "bounds": {
+        "x": 0.3,
+        "y": 0.925,
+        "w": 0.4,
+        "h": 0.045
+      }
+    }
+  ],
+  "arabic_grammar-p181": [
+    {
+      "id": "hs-arabic_grammar-p181-explain",
+      "type": "explainable_text",
+      "explanation_ref": "exp-g28",
+      "indicator_label": "شرح الدرس",
+      "highlight_color": "rgba(2, 132, 199, 0.12)",
+      "bounds": {
+        "x": 0.3,
+        "y": 0.925,
+        "w": 0.4,
+        "h": 0.045
+      }
+    }
+  ],
+  "arabic_grammar-p182": [
+    {
+      "id": "hs-arabic_grammar-p182-explain",
+      "type": "explainable_text",
+      "explanation_ref": "exp-g28",
+      "indicator_label": "شرح الدرس",
+      "highlight_color": "rgba(2, 132, 199, 0.12)",
+      "bounds": {
+        "x": 0.3,
+        "y": 0.925,
+        "w": 0.4,
+        "h": 0.045
+      }
+    }
+  ],
+  "arabic_grammar-p183": [
+    {
+      "id": "hs-arabic_grammar-p183-explain",
+      "type": "explainable_text",
+      "explanation_ref": "exp-g28",
+      "indicator_label": "شرح الدرس",
+      "highlight_color": "rgba(2, 132, 199, 0.12)",
+      "bounds": {
+        "x": 0.3,
+        "y": 0.925,
+        "w": 0.4,
+        "h": 0.045
+      }
+    }
+  ],
+  "arabic_grammar-p184": [
+    {
+      "id": "hs-arabic_grammar-p184-explain",
+      "type": "explainable_text",
+      "explanation_ref": "exp-g28",
+      "indicator_label": "شرح الدرس",
+      "highlight_color": "rgba(2, 132, 199, 0.12)",
+      "bounds": {
+        "x": 0.3,
+        "y": 0.925,
+        "w": 0.4,
+        "h": 0.045
+      }
+    }
+  ],
+  "arabic_grammar-p185": [
+    {
+      "id": "hs-arabic_grammar-p185-explain",
+      "type": "explainable_text",
+      "explanation_ref": "exp-g28",
+      "indicator_label": "شرح الدرس",
+      "highlight_color": "rgba(2, 132, 199, 0.12)",
+      "bounds": {
+        "x": 0.3,
+        "y": 0.925,
+        "w": 0.4,
+        "h": 0.045
+      }
+    }
+  ],
+  "arabic_grammar-p186": [
+    {
+      "id": "hs-arabic_grammar-p186-explain",
+      "type": "explainable_text",
+      "explanation_ref": "exp-g28",
+      "indicator_label": "شرح الدرس",
+      "highlight_color": "rgba(2, 132, 199, 0.12)",
+      "bounds": {
+        "x": 0.3,
+        "y": 0.925,
+        "w": 0.4,
+        "h": 0.045
+      }
+    },
+    {
+      "id": "hs-arabic_grammar-p186-quiz",
+      "type": "assessment",
+      "assessment_ref": "quiz-g4",
+      "indicator_label": "اختبر فهمك",
+      "highlight_color": "rgba(16, 185, 129, 0.12)",
+      "bounds": {
+        "x": 0.72,
+        "y": 0.925,
+        "w": 0.24,
+        "h": 0.045
+      }
+    }
+  ],
+  "arabic_grammar-p187": [
+    {
+      "id": "hs-arabic_grammar-p187-explain",
+      "type": "explainable_text",
+      "explanation_ref": "exp-g29",
+      "indicator_label": "شرح الدرس",
+      "highlight_color": "rgba(2, 132, 199, 0.12)",
+      "bounds": {
+        "x": 0.3,
+        "y": 0.925,
+        "w": 0.4,
+        "h": 0.045
+      }
+    }
+  ],
+  "arabic_grammar-p188": [
+    {
+      "id": "hs-arabic_grammar-p188-explain",
+      "type": "explainable_text",
+      "explanation_ref": "exp-g29",
+      "indicator_label": "شرح الدرس",
+      "highlight_color": "rgba(2, 132, 199, 0.12)",
+      "bounds": {
+        "x": 0.3,
+        "y": 0.925,
+        "w": 0.4,
+        "h": 0.045
+      }
+    }
+  ],
+  "arabic_grammar-p189": [
+    {
+      "id": "hs-arabic_grammar-p189-explain",
+      "type": "explainable_text",
+      "explanation_ref": "exp-g29",
+      "indicator_label": "شرح الدرس",
+      "highlight_color": "rgba(2, 132, 199, 0.12)",
+      "bounds": {
+        "x": 0.3,
+        "y": 0.925,
+        "w": 0.4,
+        "h": 0.045
+      }
+    }
+  ],
+  "arabic_grammar-p190": [
+    {
+      "id": "hs-arabic_grammar-p190-explain",
+      "type": "explainable_text",
+      "explanation_ref": "exp-g29",
+      "indicator_label": "شرح الدرس",
+      "highlight_color": "rgba(2, 132, 199, 0.12)",
+      "bounds": {
+        "x": 0.3,
+        "y": 0.925,
+        "w": 0.4,
+        "h": 0.045
+      }
+    }
+  ],
+  "arabic_grammar-p191": [
+    {
+      "id": "hs-arabic_grammar-p191-explain",
+      "type": "explainable_text",
+      "explanation_ref": "exp-g29",
+      "indicator_label": "شرح الدرس",
+      "highlight_color": "rgba(2, 132, 199, 0.12)",
+      "bounds": {
+        "x": 0.3,
+        "y": 0.925,
+        "w": 0.4,
+        "h": 0.045
+      }
+    }
+  ],
+  "arabic_grammar-p192": [
+    {
+      "id": "hs-arabic_grammar-p192-explain",
+      "type": "explainable_text",
+      "explanation_ref": "exp-g29",
+      "indicator_label": "شرح الدرس",
+      "highlight_color": "rgba(2, 132, 199, 0.12)",
+      "bounds": {
+        "x": 0.3,
+        "y": 0.925,
+        "w": 0.4,
+        "h": 0.045
+      }
+    }
+  ],
+  "arabic_grammar-p193": [
+    {
+      "id": "hs-arabic_grammar-p193-explain",
+      "type": "explainable_text",
+      "explanation_ref": "exp-g29",
+      "indicator_label": "شرح الدرس",
+      "highlight_color": "rgba(2, 132, 199, 0.12)",
+      "bounds": {
+        "x": 0.3,
+        "y": 0.925,
+        "w": 0.4,
+        "h": 0.045
+      }
+    },
+    {
+      "id": "hs-arabic_grammar-p193-quiz",
+      "type": "assessment",
+      "assessment_ref": "quiz-g4",
+      "indicator_label": "اختبر فهمك",
+      "highlight_color": "rgba(16, 185, 129, 0.12)",
+      "bounds": {
+        "x": 0.72,
+        "y": 0.925,
+        "w": 0.24,
+        "h": 0.045
+      }
+    }
+  ],
+  "arabic_grammar-p194": [
+    {
+      "id": "hs-arabic_grammar-p194-explain",
+      "type": "explainable_text",
+      "explanation_ref": "exp-g30",
+      "indicator_label": "شرح الدرس",
+      "highlight_color": "rgba(2, 132, 199, 0.12)",
+      "bounds": {
+        "x": 0.3,
+        "y": 0.925,
+        "w": 0.4,
+        "h": 0.045
+      }
+    }
+  ],
+  "arabic_grammar-p195": [
+    {
+      "id": "hs-arabic_grammar-p195-explain",
+      "type": "explainable_text",
+      "explanation_ref": "exp-g30",
+      "indicator_label": "شرح الدرس",
+      "highlight_color": "rgba(2, 132, 199, 0.12)",
+      "bounds": {
+        "x": 0.3,
+        "y": 0.925,
+        "w": 0.4,
+        "h": 0.045
+      }
+    }
+  ],
+  "arabic_grammar-p196": [
+    {
+      "id": "hs-arabic_grammar-p196-explain",
+      "type": "explainable_text",
+      "explanation_ref": "exp-g30",
+      "indicator_label": "شرح الدرس",
+      "highlight_color": "rgba(2, 132, 199, 0.12)",
+      "bounds": {
+        "x": 0.3,
+        "y": 0.925,
+        "w": 0.4,
+        "h": 0.045
+      }
+    }
+  ],
+  "arabic_grammar-p197": [
+    {
+      "id": "hs-arabic_grammar-p197-explain",
+      "type": "explainable_text",
+      "explanation_ref": "exp-g30",
+      "indicator_label": "شرح الدرس",
+      "highlight_color": "rgba(2, 132, 199, 0.12)",
+      "bounds": {
+        "x": 0.3,
+        "y": 0.925,
+        "w": 0.4,
+        "h": 0.045
+      }
+    }
+  ],
+  "arabic_grammar-p198": [
+    {
+      "id": "hs-arabic_grammar-p198-explain",
+      "type": "explainable_text",
+      "explanation_ref": "exp-g30",
+      "indicator_label": "شرح الدرس",
+      "highlight_color": "rgba(2, 132, 199, 0.12)",
+      "bounds": {
+        "x": 0.3,
+        "y": 0.925,
+        "w": 0.4,
+        "h": 0.045
+      }
+    }
+  ],
+  "arabic_grammar-p199": [
+    {
+      "id": "hs-arabic_grammar-p199-explain",
+      "type": "explainable_text",
+      "explanation_ref": "exp-g30",
+      "indicator_label": "شرح الدرس",
+      "highlight_color": "rgba(2, 132, 199, 0.12)",
+      "bounds": {
+        "x": 0.3,
+        "y": 0.925,
+        "w": 0.4,
+        "h": 0.045
+      }
+    },
+    {
+      "id": "hs-arabic_grammar-p199-quiz",
+      "type": "assessment",
+      "assessment_ref": "quiz-g4",
+      "indicator_label": "اختبر فهمك",
+      "highlight_color": "rgba(16, 185, 129, 0.12)",
+      "bounds": {
+        "x": 0.72,
+        "y": 0.925,
+        "w": 0.24,
+        "h": 0.045
+      }
+    }
+  ],
+  "arabic_grammar-p200": [
+    {
+      "id": "hs-arabic_grammar-p200-explain",
+      "type": "explainable_text",
+      "explanation_ref": "exp-g31",
+      "indicator_label": "شرح الدرس",
+      "highlight_color": "rgba(2, 132, 199, 0.12)",
+      "bounds": {
+        "x": 0.3,
+        "y": 0.925,
+        "w": 0.4,
+        "h": 0.045
+      }
+    }
+  ],
+  "arabic_grammar-p201": [
+    {
+      "id": "hs-arabic_grammar-p201-explain",
+      "type": "explainable_text",
+      "explanation_ref": "exp-g31",
+      "indicator_label": "شرح الدرس",
+      "highlight_color": "rgba(2, 132, 199, 0.12)",
+      "bounds": {
+        "x": 0.3,
+        "y": 0.925,
+        "w": 0.4,
+        "h": 0.045
+      }
+    }
+  ],
+  "arabic_grammar-p202": [
+    {
+      "id": "hs-arabic_grammar-p202-explain",
+      "type": "explainable_text",
+      "explanation_ref": "exp-g31",
+      "indicator_label": "شرح الدرس",
+      "highlight_color": "rgba(2, 132, 199, 0.12)",
+      "bounds": {
+        "x": 0.3,
+        "y": 0.925,
+        "w": 0.4,
+        "h": 0.045
+      }
+    }
+  ],
+  "arabic_grammar-p203": [
+    {
+      "id": "hs-arabic_grammar-p203-explain",
+      "type": "explainable_text",
+      "explanation_ref": "exp-g31",
+      "indicator_label": "شرح الدرس",
+      "highlight_color": "rgba(2, 132, 199, 0.12)",
+      "bounds": {
+        "x": 0.3,
+        "y": 0.925,
+        "w": 0.4,
+        "h": 0.045
+      }
+    }
+  ],
+  "arabic_grammar-p204": [
+    {
+      "id": "hs-arabic_grammar-p204-explain",
+      "type": "explainable_text",
+      "explanation_ref": "exp-g31",
+      "indicator_label": "شرح الدرس",
+      "highlight_color": "rgba(2, 132, 199, 0.12)",
+      "bounds": {
+        "x": 0.3,
+        "y": 0.925,
+        "w": 0.4,
+        "h": 0.045
+      }
+    }
+  ],
+  "arabic_grammar-p205": [
+    {
+      "id": "hs-arabic_grammar-p205-explain",
+      "type": "explainable_text",
+      "explanation_ref": "exp-g31",
+      "indicator_label": "شرح الدرس",
+      "highlight_color": "rgba(2, 132, 199, 0.12)",
+      "bounds": {
+        "x": 0.3,
+        "y": 0.925,
+        "w": 0.4,
+        "h": 0.045
+      }
+    }
+  ],
+  "arabic_grammar-p206": [
+    {
+      "id": "hs-arabic_grammar-p206-explain",
+      "type": "explainable_text",
+      "explanation_ref": "exp-g31",
+      "indicator_label": "شرح الدرس",
+      "highlight_color": "rgba(2, 132, 199, 0.12)",
+      "bounds": {
+        "x": 0.3,
+        "y": 0.925,
+        "w": 0.4,
+        "h": 0.045
+      }
+    }
+  ],
+  "arabic_grammar-p207": [
+    {
+      "id": "hs-arabic_grammar-p207-explain",
+      "type": "explainable_text",
+      "explanation_ref": "exp-g31",
+      "indicator_label": "شرح الدرس",
+      "highlight_color": "rgba(2, 132, 199, 0.12)",
+      "bounds": {
+        "x": 0.3,
+        "y": 0.925,
+        "w": 0.4,
+        "h": 0.045
+      }
+    }
+  ],
+  "arabic_grammar-p208": [
+    {
+      "id": "hs-arabic_grammar-p208-explain",
+      "type": "explainable_text",
+      "explanation_ref": "exp-g31",
+      "indicator_label": "شرح الدرس",
+      "highlight_color": "rgba(2, 132, 199, 0.12)",
+      "bounds": {
+        "x": 0.3,
+        "y": 0.925,
+        "w": 0.4,
+        "h": 0.045
+      }
+    }
+  ],
+  "arabic_grammar-p209": [
+    {
+      "id": "hs-arabic_grammar-p209-explain",
+      "type": "explainable_text",
+      "explanation_ref": "exp-g31",
+      "indicator_label": "شرح الدرس",
+      "highlight_color": "rgba(2, 132, 199, 0.12)",
+      "bounds": {
+        "x": 0.3,
+        "y": 0.925,
+        "w": 0.4,
+        "h": 0.045
+      }
+    },
+    {
+      "id": "hs-arabic_grammar-p209-quiz",
+      "type": "assessment",
+      "assessment_ref": "quiz-g4",
+      "indicator_label": "اختبر فهمك",
+      "highlight_color": "rgba(16, 185, 129, 0.12)",
+      "bounds": {
+        "x": 0.72,
+        "y": 0.925,
+        "w": 0.24,
+        "h": 0.045
+      }
+    }
+  ]
+}

@@ -153,6 +153,15 @@ class TestCurriculumIntegrity(unittest.TestCase):
             "chemistry-12th-book.html",
             "physics-12th-book.html",
             "biology-12th-book.html",
+            "math-12th-book.html",
+            "arabic-literature-12th-book.html",
+            "arabic-reading-12th-book.html",
+            "arabic-grammar-12th-book.html",
+            "quran-12th-book.html",
+            "iman-12th-book.html",
+            "hadith-12th-book.html",
+            "fikh-12th-book.html",
+            "sirah-12th-book.html",
             "chem-lab-book.html",
         ]
 
@@ -630,6 +639,104 @@ class TestCurriculumIntegrity(unittest.TestCase):
         dst_dir = os.path.join(ROOT_DIR, "thaker-android-src/assets/data/curriculum/grade12/quran")
         for fname in ["manifest.json", "assessments.json", "verses.json", "data_bundle.js"]:
             self.assertEqual(os.path.getsize(os.path.join(base, fname)), os.path.getsize(os.path.join(dst_dir, fname)))
+
+    def test_14_arabic_reading_and_grammar_packs(self):
+        """Verify Grade 12 Arabic Reading and Grammar packs, hotspots, bundles, and offline HTML."""
+        specs = {
+            "arabic_reading": {
+                "pages": 109,
+                "topics": 15,
+                "sections": 1,
+                "offset": "book_page = pdf_page -2",
+                "bundle_var": "window.THAKER_CURRICULUM_G12_ARABIC_READING",
+                "html": "arabic-reading-12th-book.html",
+            },
+            "arabic_grammar": {
+                "pages": 203,
+                "topics": 31,
+                "sections": 4,
+                "offset": "book_page = pdf_page +3",
+                "bundle_var": "window.THAKER_CURRICULUM_G12_ARABIC_GRAMMAR",
+                "html": "arabic-grammar-12th-book.html",
+            },
+        }
+        cdn_re = re.compile(r'<(?:script|link)[^>]*(?:src|href)=["\']https?://', re.IGNORECASE)
+
+        for pack, spec in specs.items():
+            base = os.path.join(ROOT_DIR, "data/curriculum/grade12", pack)
+            names = [
+                "manifest", "sections", "pages", "topics", "lessons", "interactions",
+                "explanations", "assessments", "glossary", "source_text",
+            ]
+            data = {}
+            for name in names:
+                with open(os.path.join(base, f"{name}.json"), "r", encoding="utf-8") as f:
+                    data[name] = json.load(f)
+
+            with open(os.path.join(base, "data_bundle.js"), "r", encoding="utf-8") as f:
+                bundle_text = f.read()
+            self.assertTrue(bundle_text.startswith(spec["bundle_var"] + " ="))
+            bundle_payload = bundle_text.split("=", 1)[1].strip().rstrip(";").strip()
+            self.assertEqual(json.loads(bundle_payload), data, f"{pack} data_bundle.js is out of sync")
+
+            self.assertEqual(len(data["pages"]), spec["pages"])
+            self.assertEqual(len(data["topics"]), spec["topics"])
+            self.assertEqual(len(data["sections"]), spec["sections"])
+            self.assertEqual(data["manifest"]["schema_version"], "2.0.0")
+            self.assertEqual(data["manifest"]["edition"]["page_offset"], spec["offset"])
+            self.assertEqual(len(data["lessons"]), spec["topics"])
+
+            page_ids = {page["page_id"] for page in data["pages"]}
+            for page in data["pages"]:
+                self.assertTrue(os.path.exists(os.path.join(ROOT_DIR, page["image"])), page["image"])
+                self.assertTrue(os.path.exists(os.path.join(ROOT_DIR, page["image_full"])), page["image_full"])
+                self.assertTrue(os.path.exists(os.path.join(
+                    ROOT_DIR, "thaker-android-src/assets", page["image"]
+                )), f"Android mirror missing: {page['image']}")
+
+            self.assertEqual(set(data["interactions"]), page_ids)
+            allowed_types = {"explainable_text", "assessment"}
+            for page_id, spots in data["interactions"].items():
+                self.assertTrue(spots, f"{page_id} has no hotspots")
+                for spot in spots:
+                    self.assertIn(spot["type"], allowed_types)
+                    bounds = spot["bounds"]
+                    for key in ("x", "y", "w", "h"):
+                        self.assertGreaterEqual(bounds[key], 0.0)
+                        self.assertLessEqual(bounds[key], 1.0)
+                    self.assertLessEqual(bounds["x"] + bounds["w"], 1.0)
+                    self.assertLessEqual(bounds["y"] + bounds["h"], 1.0)
+                    self.assertGreaterEqual(bounds["y"], 0.85)
+                    if spot["type"] == "explainable_text":
+                        self.assertIn(spot["explanation_ref"], data["explanations"])
+                    else:
+                        self.assertIn(spot["assessment_ref"], data["assessments"])
+
+            for explanation in data["explanations"].values():
+                self.assertTrue(explanation["levels"]["basic"])
+                self.assertTrue(explanation["source_note"])
+            self.assertGreaterEqual(sum(len(q) for q in data["assessments"].values()), spec["topics"])
+
+            html_name = spec["html"]
+            html_path = os.path.join(ROOT_DIR, html_name)
+            asset_path = os.path.join(ROOT_DIR, "thaker-android-src/assets", html_name)
+            self.assertTrue(os.path.exists(html_path), f"Missing {html_name}")
+            self.assertTrue(os.path.exists(asset_path), f"Missing Android mirror for {html_name}")
+            with open(html_path, "r", encoding="utf-8") as f:
+                content = f.read()
+            self.assertEqual(cdn_re.findall(content), [], f"{html_name} contains online CDN links")
+            self.assertIn(spec["bundle_var"], content)
+            self.assertIn("engine/vendor/fonts/fonts.css", content)
+            self.assertIn("hotspotSummaryPill", content)
+
+            dst_dir = os.path.join(
+                ROOT_DIR, "thaker-android-src/assets/data/curriculum/grade12", pack
+            )
+            for fname in ["manifest.json", "pages.json", "interactions.json", "assessments.json", "data_bundle.js"]:
+                src_file = os.path.join(base, fname)
+                dst_file = os.path.join(dst_dir, fname)
+                self.assertTrue(os.path.exists(dst_file), f"Android mirror missing: {fname}")
+                self.assertEqual(os.path.getsize(src_file), os.path.getsize(dst_file))
 
 if __name__ == "__main__":
     unittest.main()

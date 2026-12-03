@@ -1,0 +1,62 @@
+[
+  {
+    "id": "term-arabic_grammar-01",
+    "term": "المفعول المطلق",
+    "definition": "مصدر منصوب يذكر بعد فعله لتوكيده أو بيان نوعه أو عدده.",
+    "source": "educational_addition"
+  },
+  {
+    "id": "term-arabic_grammar-02",
+    "term": "المفعول لأجله",
+    "definition": "مصدر قلبي منصوب يبين سبب حدوث الفعل.",
+    "source": "educational_addition"
+  },
+  {
+    "id": "term-arabic_grammar-03",
+    "term": "المفعول فيه",
+    "definition": "اسم منصوب يدل على زمان أو مكان وقوع الفعل.",
+    "source": "educational_addition"
+  },
+  {
+    "id": "term-arabic_grammar-04",
+    "term": "المفعول معه",
+    "definition": "اسم منصوب بعد واو بمعنى مع مسبوقة بفعل أو شبهه.",
+    "source": "educational_addition"
+  },
+  {
+    "id": "term-arabic_grammar-05",
+    "term": "المستثنى",
+    "definition": "اسم يخرج من حكم عام بواسطة أداة استثناء.",
+    "source": "educational_addition"
+  },
+  {
+    "id": "term-arabic_grammar-06",
+    "term": "الحال",
+    "definition": "اسم نكرة منصوب يبين هيئة صاحبه عند وقوع الفعل.",
+    "source": "educational_addition"
+  },
+  {
+    "id": "term-arabic_grammar-07",
+    "term": "التمييز",
+    "definition": "اسم نكرة منصوب يزيل إبهام ما قبله.",
+    "source": "educational_addition"
+  },
+  {
+    "id": "term-arabic_grammar-08",
+    "term": "النعت",
+    "definition": "تابع يصف منعوته ويبين صفة من صفاته.",
+    "source": "educational_addition"
+  },
+  {
+    "id": "term-arabic_grammar-09",
+    "term": "البدل",
+    "definition": "تابع يحل محل متبوعه أو جزء منه في الحكم الإعرابي.",
+    "source": "educational_addition"
+  },
+  {
+    "id": "term-arabic_grammar-10",
+    "term": "التوكيد",
+    "definition": "تابع يزيل الشك ويقوي الكلام.",
+    "source": "educational_addition"
+  }
+]

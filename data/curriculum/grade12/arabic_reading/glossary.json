@@ -1,0 +1,26 @@
+[
+  {
+    "id": "term-arabic_reading-01",
+    "term": "القراءة الواعية",
+    "definition": "قراءة تجمع بين فهم المعنى وتذوق الأسلوب وربط النص بواقعه.",
+    "source": "educational_addition"
+  },
+  {
+    "id": "term-arabic_reading-02",
+    "term": "البيان",
+    "definition": "أسلوب أدبي يوضح المعنى ويجلوه بالصورة والتركيب المؤثر.",
+    "source": "educational_addition"
+  },
+  {
+    "id": "term-arabic_reading-03",
+    "term": "العولمة",
+    "definition": "اتجاه يجعل العالم متقارباً في الاتصال والاقتصاد والثقافة مع فوائد ومخاطر.",
+    "source": "educational_addition"
+  },
+  {
+    "id": "term-arabic_reading-04",
+    "term": "استشراف المستقبل",
+    "definition": "دراسة الاحتمالات المستقبلية وتهيئة الوسائل لمواجهتها أو الاستفادة منها.",
+    "source": "educational_addition"
+  }
+]

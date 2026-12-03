@@ -1,0 +1,46 @@
+{
+  "schema_version": "2.0.0",
+  "pack_id": "arabic-reading-g12-interactive-2026",
+  "subject": "arabic_reading",
+  "grade": 12,
+  "edition": {
+    "title": "القراءة - الصف الثالث الثانوي",
+    "ministry": "الجمهورية اليمنية - وزارة التربية والتعليم - قطاع المناهج",
+    "curriculum_version": "1447هـ - 2026م",
+    "official_pdf": "القراءة-ثالث-ثانوي.pdf",
+    "total_pdf_pages": 115,
+    "start_pdf_page": 7,
+    "end_pdf_page": 115,
+    "total_book_pages": 109,
+    "page_offset": "book_page = pdf_page -2",
+    "toc_pdf_pages": [
+      7,
+      8
+    ],
+    "toc_book_pages": [
+      5,
+      6
+    ]
+  },
+  "features": {
+    "original_page_rendering": true,
+    "interactive_overlays": true,
+    "smart_text_bottom_sheet": true,
+    "offline_reading": true,
+    "offline_audio_synthesis": true,
+    "multi_student_profiles": true
+  },
+  "data_files": [
+    "manifest.json",
+    "sections.json",
+    "pages.json",
+    "topics.json",
+    "lessons.json",
+    "interactions.json",
+    "explanations.json",
+    "assessments.json",
+    "glossary.json",
+    "source_text.json",
+    "data_bundle.js"
+  ]
+}

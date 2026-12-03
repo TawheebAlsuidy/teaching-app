@@ -1,0 +1,1832 @@
+{
+  "arabic_reading-p005": [
+    {
+      "id": "hs-arabic_reading-p005-explain",
+      "type": "explainable_text",
+      "explanation_ref": "exp-r01",
+      "indicator_label": "شرح الدرس",
+      "highlight_color": "rgba(2, 132, 199, 0.12)",
+      "bounds": {
+        "x": 0.3,
+        "y": 0.925,
+        "w": 0.4,
+        "h": 0.045
+      }
+    }
+  ],
+  "arabic_reading-p006": [
+    {
+      "id": "hs-arabic_reading-p006-explain",
+      "type": "explainable_text",
+      "explanation_ref": "exp-r01",
+      "indicator_label": "شرح الدرس",
+      "highlight_color": "rgba(2, 132, 199, 0.12)",
+      "bounds": {
+        "x": 0.3,
+        "y": 0.925,
+        "w": 0.4,
+        "h": 0.045
+      }
+    }
+  ],
+  "arabic_reading-p007": [
+    {
+      "id": "hs-arabic_reading-p007-explain",
+      "type": "explainable_text",
+      "explanation_ref": "exp-r01",
+      "indicator_label": "شرح الدرس",
+      "highlight_color": "rgba(2, 132, 199, 0.12)",
+      "bounds": {
+        "x": 0.3,
+        "y": 0.925,
+        "w": 0.4,
+        "h": 0.045
+      }
+    }
+  ],
+  "arabic_reading-p008": [
+    {
+      "id": "hs-arabic_reading-p008-explain",
+      "type": "explainable_text",
+      "explanation_ref": "exp-r01",
+      "indicator_label": "شرح الدرس",
+      "highlight_color": "rgba(2, 132, 199, 0.12)",
+      "bounds": {
+        "x": 0.3,
+        "y": 0.925,
+        "w": 0.4,
+        "h": 0.045
+      }
+    }
+  ],
+  "arabic_reading-p009": [
+    {
+      "id": "hs-arabic_reading-p009-explain",
+      "type": "explainable_text",
+      "explanation_ref": "exp-r01",
+      "indicator_label": "شرح الدرس",
+      "highlight_color": "rgba(2, 132, 199, 0.12)",
+      "bounds": {
+        "x": 0.3,
+        "y": 0.925,
+        "w": 0.4,
+        "h": 0.045
+      }
+    }
+  ],
+  "arabic_reading-p010": [
+    {
+      "id": "hs-arabic_reading-p010-explain",
+      "type": "explainable_text",
+      "explanation_ref": "exp-r01",
+      "indicator_label": "شرح الدرس",
+      "highlight_color": "rgba(2, 132, 199, 0.12)",
+      "bounds": {
+        "x": 0.3,
+        "y": 0.925,
+        "w": 0.4,
+        "h": 0.045
+      }
+    },
+    {
+      "id": "hs-arabic_reading-p010-quiz",
+      "type": "assessment",
+      "assessment_ref": "quiz-r1",
+      "indicator_label": "اختبر فهمك",
+      "highlight_color": "rgba(16, 185, 129, 0.12)",
+      "bounds": {
+        "x": 0.72,
+        "y": 0.925,
+        "w": 0.24,
+        "h": 0.045
+      }
+    }
+  ],
+  "arabic_reading-p011": [
+    {
+      "id": "hs-arabic_reading-p011-explain",
+      "type": "explainable_text",
+      "explanation_ref": "exp-r02",
+      "indicator_label": "شرح الدرس",
+      "highlight_color": "rgba(2, 132, 199, 0.12)",
+      "bounds": {
+        "x": 0.3,
+        "y": 0.925,
+        "w": 0.4,
+        "h": 0.045
+      }
+    }
+  ],
+  "arabic_reading-p012": [
+    {
+      "id": "hs-arabic_reading-p012-explain",
+      "type": "explainable_text",
+      "explanation_ref": "exp-r02",
+      "indicator_label": "شرح الدرس",
+      "highlight_color": "rgba(2, 132, 199, 0.12)",
+      "bounds": {
+        "x": 0.3,
+        "y": 0.925,
+        "w": 0.4,
+        "h": 0.045
+      }
+    }
+  ],
+  "arabic_reading-p013": [
+    {
+      "id": "hs-arabic_reading-p013-explain",
+      "type": "explainable_text",
+      "explanation_ref": "exp-r02",
+      "indicator_label": "شرح الدرس",
+      "highlight_color": "rgba(2, 132, 199, 0.12)",
+      "bounds": {
+        "x": 0.3,
+        "y": 0.925,
+        "w": 0.4,
+        "h": 0.045
+      }
+    }
+  ],
+  "arabic_reading-p014": [
+    {
+      "id": "hs-arabic_reading-p014-explain",
+      "type": "explainable_text",
+      "explanation_ref": "exp-r02",
+      "indicator_label": "شرح الدرس",
+      "highlight_color": "rgba(2, 132, 199, 0.12)",
+      "bounds": {
+        "x": 0.3,
+        "y": 0.925,
+        "w": 0.4,
+        "h": 0.045
+      }
+    }
+  ],
+  "arabic_reading-p015": [
+    {
+      "id": "hs-arabic_reading-p015-explain",
+      "type": "explainable_text",
+      "explanation_ref": "exp-r02",
+      "indicator_label": "شرح الدرس",
+      "highlight_color": "rgba(2, 132, 199, 0.12)",
+      "bounds": {
+        "x": 0.3,
+        "y": 0.925,
+        "w": 0.4,
+        "h": 0.045
+      }
+    }
+  ],
+  "arabic_reading-p016": [
+    {
+      "id": "hs-arabic_reading-p016-explain",
+      "type": "explainable_text",
+      "explanation_ref": "exp-r02",
+      "indicator_label": "شرح الدرس",
+      "highlight_color": "rgba(2, 132, 199, 0.12)",
+      "bounds": {
+        "x": 0.3,
+        "y": 0.925,
+        "w": 0.4,
+        "h": 0.045
+      }
+    }
+  ],
+  "arabic_reading-p017": [
+    {
+      "id": "hs-arabic_reading-p017-explain",
+      "type": "explainable_text",
+      "explanation_ref": "exp-r02",
+      "indicator_label": "شرح الدرس",
+      "highlight_color": "rgba(2, 132, 199, 0.12)",
+      "bounds": {
+        "x": 0.3,
+        "y": 0.925,
+        "w": 0.4,
+        "h": 0.045
+      }
+    }
+  ],
+  "arabic_reading-p018": [
+    {
+      "id": "hs-arabic_reading-p018-explain",
+      "type": "explainable_text",
+      "explanation_ref": "exp-r02",
+      "indicator_label": "شرح الدرس",
+      "highlight_color": "rgba(2, 132, 199, 0.12)",
+      "bounds": {
+        "x": 0.3,
+        "y": 0.925,
+        "w": 0.4,
+        "h": 0.045
+      }
+    },
+    {
+      "id": "hs-arabic_reading-p018-quiz",
+      "type": "assessment",
+      "assessment_ref": "quiz-r1",
+      "indicator_label": "اختبر فهمك",
+      "highlight_color": "rgba(16, 185, 129, 0.12)",
+      "bounds": {
+        "x": 0.72,
+        "y": 0.925,
+        "w": 0.24,
+        "h": 0.045
+      }
+    }
+  ],
+  "arabic_reading-p019": [
+    {
+      "id": "hs-arabic_reading-p019-explain",
+      "type": "explainable_text",
+      "explanation_ref": "exp-r03",
+      "indicator_label": "شرح الدرس",
+      "highlight_color": "rgba(2, 132, 199, 0.12)",
+      "bounds": {
+        "x": 0.3,
+        "y": 0.925,
+        "w": 0.4,
+        "h": 0.045
+      }
+    }
+  ],
+  "arabic_reading-p020": [
+    {
+      "id": "hs-arabic_reading-p020-explain",
+      "type": "explainable_text",
+      "explanation_ref": "exp-r03",
+      "indicator_label": "شرح الدرس",
+      "highlight_color": "rgba(2, 132, 199, 0.12)",
+      "bounds": {
+        "x": 0.3,
+        "y": 0.925,
+        "w": 0.4,
+        "h": 0.045
+      }
+    }
+  ],
+  "arabic_reading-p021": [
+    {
+      "id": "hs-arabic_reading-p021-explain",
+      "type": "explainable_text",
+      "explanation_ref": "exp-r03",
+      "indicator_label": "شرح الدرس",
+      "highlight_color": "rgba(2, 132, 199, 0.12)",
+      "bounds": {
+        "x": 0.3,
+        "y": 0.925,
+        "w": 0.4,
+        "h": 0.045
+      }
+    }
+  ],
+  "arabic_reading-p022": [
+    {
+      "id": "hs-arabic_reading-p022-explain",
+      "type": "explainable_text",
+      "explanation_ref": "exp-r03",
+      "indicator_label": "شرح الدرس",
+      "highlight_color": "rgba(2, 132, 199, 0.12)",
+      "bounds": {
+        "x": 0.3,
+        "y": 0.925,
+        "w": 0.4,
+        "h": 0.045
+      }
+    }
+  ],
+  "arabic_reading-p023": [
+    {
+      "id": "hs-arabic_reading-p023-explain",
+      "type": "explainable_text",
+      "explanation_ref": "exp-r03",
+      "indicator_label": "شرح الدرس",
+      "highlight_color": "rgba(2, 132, 199, 0.12)",
+      "bounds": {
+        "x": 0.3,
+        "y": 0.925,
+        "w": 0.4,
+        "h": 0.045
+      }
+    }
+  ],
+  "arabic_reading-p024": [
+    {
+      "id": "hs-arabic_reading-p024-explain",
+      "type": "explainable_text",
+      "explanation_ref": "exp-r03",
+      "indicator_label": "شرح الدرس",
+      "highlight_color": "rgba(2, 132, 199, 0.12)",
+      "bounds": {
+        "x": 0.3,
+        "y": 0.925,
+        "w": 0.4,
+        "h": 0.045
+      }
+    }
+  ],
+  "arabic_reading-p025": [
+    {
+      "id": "hs-arabic_reading-p025-explain",
+      "type": "explainable_text",
+      "explanation_ref": "exp-r03",
+      "indicator_label": "شرح الدرس",
+      "highlight_color": "rgba(2, 132, 199, 0.12)",
+      "bounds": {
+        "x": 0.3,
+        "y": 0.925,
+        "w": 0.4,
+        "h": 0.045
+      }
+    }
+  ],
+  "arabic_reading-p026": [
+    {
+      "id": "hs-arabic_reading-p026-explain",
+      "type": "explainable_text",
+      "explanation_ref": "exp-r03",
+      "indicator_label": "شرح الدرس",
+      "highlight_color": "rgba(2, 132, 199, 0.12)",
+      "bounds": {
+        "x": 0.3,
+        "y": 0.925,
+        "w": 0.4,
+        "h": 0.045
+      }
+    }
+  ],
+  "arabic_reading-p027": [
+    {
+      "id": "hs-arabic_reading-p027-explain",
+      "type": "explainable_text",
+      "explanation_ref": "exp-r03",
+      "indicator_label": "شرح الدرس",
+      "highlight_color": "rgba(2, 132, 199, 0.12)",
+      "bounds": {
+        "x": 0.3,
+        "y": 0.925,
+        "w": 0.4,
+        "h": 0.045
+      }
+    }
+  ],
+  "arabic_reading-p028": [
+    {
+      "id": "hs-arabic_reading-p028-explain",
+      "type": "explainable_text",
+      "explanation_ref": "exp-r03",
+      "indicator_label": "شرح الدرس",
+      "highlight_color": "rgba(2, 132, 199, 0.12)",
+      "bounds": {
+        "x": 0.3,
+        "y": 0.925,
+        "w": 0.4,
+        "h": 0.045
+      }
+    },
+    {
+      "id": "hs-arabic_reading-p028-quiz",
+      "type": "assessment",
+      "assessment_ref": "quiz-r1",
+      "indicator_label": "اختبر فهمك",
+      "highlight_color": "rgba(16, 185, 129, 0.12)",
+      "bounds": {
+        "x": 0.72,
+        "y": 0.925,
+        "w": 0.24,
+        "h": 0.045
+      }
+    }
+  ],
+  "arabic_reading-p029": [
+    {
+      "id": "hs-arabic_reading-p029-explain",
+      "type": "explainable_text",
+      "explanation_ref": "exp-r04",
+      "indicator_label": "شرح الدرس",
+      "highlight_color": "rgba(2, 132, 199, 0.12)",
+      "bounds": {
+        "x": 0.3,
+        "y": 0.925,
+        "w": 0.4,
+        "h": 0.045
+      }
+    }
+  ],
+  "arabic_reading-p030": [
+    {
+      "id": "hs-arabic_reading-p030-explain",
+      "type": "explainable_text",
+      "explanation_ref": "exp-r04",
+      "indicator_label": "شرح الدرس",
+      "highlight_color": "rgba(2, 132, 199, 0.12)",
+      "bounds": {
+        "x": 0.3,
+        "y": 0.925,
+        "w": 0.4,
+        "h": 0.045
+      }
+    }
+  ],
+  "arabic_reading-p031": [
+    {
+      "id": "hs-arabic_reading-p031-explain",
+      "type": "explainable_text",
+      "explanation_ref": "exp-r04",
+      "indicator_label": "شرح الدرس",
+      "highlight_color": "rgba(2, 132, 199, 0.12)",
+      "bounds": {
+        "x": 0.3,
+        "y": 0.925,
+        "w": 0.4,
+        "h": 0.045
+      }
+    }
+  ],
+  "arabic_reading-p032": [
+    {
+      "id": "hs-arabic_reading-p032-explain",
+      "type": "explainable_text",
+      "explanation_ref": "exp-r04",
+      "indicator_label": "شرح الدرس",
+      "highlight_color": "rgba(2, 132, 199, 0.12)",
+      "bounds": {
+        "x": 0.3,
+        "y": 0.925,
+        "w": 0.4,
+        "h": 0.045
+      }
+    }
+  ],
+  "arabic_reading-p033": [
+    {
+      "id": "hs-arabic_reading-p033-explain",
+      "type": "explainable_text",
+      "explanation_ref": "exp-r04",
+      "indicator_label": "شرح الدرس",
+      "highlight_color": "rgba(2, 132, 199, 0.12)",
+      "bounds": {
+        "x": 0.3,
+        "y": 0.925,
+        "w": 0.4,
+        "h": 0.045
+      }
+    }
+  ],
+  "arabic_reading-p034": [
+    {
+      "id": "hs-arabic_reading-p034-explain",
+      "type": "explainable_text",
+      "explanation_ref": "exp-r04",
+      "indicator_label": "شرح الدرس",
+      "highlight_color": "rgba(2, 132, 199, 0.12)",
+      "bounds": {
+        "x": 0.3,
+        "y": 0.925,
+        "w": 0.4,
+        "h": 0.045
+      }
+    },
+    {
+      "id": "hs-arabic_reading-p034-quiz",
+      "type": "assessment",
+      "assessment_ref": "quiz-r1",
+      "indicator_label": "اختبر فهمك",
+      "highlight_color": "rgba(16, 185, 129, 0.12)",
+      "bounds": {
+        "x": 0.72,
+        "y": 0.925,
+        "w": 0.24,
+        "h": 0.045
+      }
+    }
+  ],
+  "arabic_reading-p035": [
+    {
+      "id": "hs-arabic_reading-p035-explain",
+      "type": "explainable_text",
+      "explanation_ref": "exp-r05",
+      "indicator_label": "شرح الدرس",
+      "highlight_color": "rgba(2, 132, 199, 0.12)",
+      "bounds": {
+        "x": 0.3,
+        "y": 0.925,
+        "w": 0.4,
+        "h": 0.045
+      }
+    }
+  ],
+  "arabic_reading-p036": [
+    {
+      "id": "hs-arabic_reading-p036-explain",
+      "type": "explainable_text",
+      "explanation_ref": "exp-r05",
+      "indicator_label": "شرح الدرس",
+      "highlight_color": "rgba(2, 132, 199, 0.12)",
+      "bounds": {
+        "x": 0.3,
+        "y": 0.925,
+        "w": 0.4,
+        "h": 0.045
+      }
+    }
+  ],
+  "arabic_reading-p037": [
+    {
+      "id": "hs-arabic_reading-p037-explain",
+      "type": "explainable_text",
+      "explanation_ref": "exp-r05",
+      "indicator_label": "شرح الدرس",
+      "highlight_color": "rgba(2, 132, 199, 0.12)",
+      "bounds": {
+        "x": 0.3,
+        "y": 0.925,
+        "w": 0.4,
+        "h": 0.045
+      }
+    }
+  ],
+  "arabic_reading-p038": [
+    {
+      "id": "hs-arabic_reading-p038-explain",
+      "type": "explainable_text",
+      "explanation_ref": "exp-r05",
+      "indicator_label": "شرح الدرس",
+      "highlight_color": "rgba(2, 132, 199, 0.12)",
+      "bounds": {
+        "x": 0.3,
+        "y": 0.925,
+        "w": 0.4,
+        "h": 0.045
+      }
+    }
+  ],
+  "arabic_reading-p039": [
+    {
+      "id": "hs-arabic_reading-p039-explain",
+      "type": "explainable_text",
+      "explanation_ref": "exp-r05",
+      "indicator_label": "شرح الدرس",
+      "highlight_color": "rgba(2, 132, 199, 0.12)",
+      "bounds": {
+        "x": 0.3,
+        "y": 0.925,
+        "w": 0.4,
+        "h": 0.045
+      }
+    }
+  ],
+  "arabic_reading-p040": [
+    {
+      "id": "hs-arabic_reading-p040-explain",
+      "type": "explainable_text",
+      "explanation_ref": "exp-r05",
+      "indicator_label": "شرح الدرس",
+      "highlight_color": "rgba(2, 132, 199, 0.12)",
+      "bounds": {
+        "x": 0.3,
+        "y": 0.925,
+        "w": 0.4,
+        "h": 0.045
+      }
+    }
+  ],
+  "arabic_reading-p041": [
+    {
+      "id": "hs-arabic_reading-p041-explain",
+      "type": "explainable_text",
+      "explanation_ref": "exp-r05",
+      "indicator_label": "شرح الدرس",
+      "highlight_color": "rgba(2, 132, 199, 0.12)",
+      "bounds": {
+        "x": 0.3,
+        "y": 0.925,
+        "w": 0.4,
+        "h": 0.045
+      }
+    },
+    {
+      "id": "hs-arabic_reading-p041-quiz",
+      "type": "assessment",
+      "assessment_ref": "quiz-r1",
+      "indicator_label": "اختبر فهمك",
+      "highlight_color": "rgba(16, 185, 129, 0.12)",
+      "bounds": {
+        "x": 0.72,
+        "y": 0.925,
+        "w": 0.24,
+        "h": 0.045
+      }
+    }
+  ],
+  "arabic_reading-p042": [
+    {
+      "id": "hs-arabic_reading-p042-explain",
+      "type": "explainable_text",
+      "explanation_ref": "exp-r06",
+      "indicator_label": "شرح الدرس",
+      "highlight_color": "rgba(2, 132, 199, 0.12)",
+      "bounds": {
+        "x": 0.3,
+        "y": 0.925,
+        "w": 0.4,
+        "h": 0.045
+      }
+    }
+  ],
+  "arabic_reading-p043": [
+    {
+      "id": "hs-arabic_reading-p043-explain",
+      "type": "explainable_text",
+      "explanation_ref": "exp-r06",
+      "indicator_label": "شرح الدرس",
+      "highlight_color": "rgba(2, 132, 199, 0.12)",
+      "bounds": {
+        "x": 0.3,
+        "y": 0.925,
+        "w": 0.4,
+        "h": 0.045
+      }
+    }
+  ],
+  "arabic_reading-p044": [
+    {
+      "id": "hs-arabic_reading-p044-explain",
+      "type": "explainable_text",
+      "explanation_ref": "exp-r06",
+      "indicator_label": "شرح الدرس",
+      "highlight_color": "rgba(2, 132, 199, 0.12)",
+      "bounds": {
+        "x": 0.3,
+        "y": 0.925,
+        "w": 0.4,
+        "h": 0.045
+      }
+    }
+  ],
+  "arabic_reading-p045": [
+    {
+      "id": "hs-arabic_reading-p045-explain",
+      "type": "explainable_text",
+      "explanation_ref": "exp-r06",
+      "indicator_label": "شرح الدرس",
+      "highlight_color": "rgba(2, 132, 199, 0.12)",
+      "bounds": {
+        "x": 0.3,
+        "y": 0.925,
+        "w": 0.4,
+        "h": 0.045
+      }
+    }
+  ],
+  "arabic_reading-p046": [
+    {
+      "id": "hs-arabic_reading-p046-explain",
+      "type": "explainable_text",
+      "explanation_ref": "exp-r06",
+      "indicator_label": "شرح الدرس",
+      "highlight_color": "rgba(2, 132, 199, 0.12)",
+      "bounds": {
+        "x": 0.3,
+        "y": 0.925,
+        "w": 0.4,
+        "h": 0.045
+      }
+    }
+  ],
+  "arabic_reading-p047": [
+    {
+      "id": "hs-arabic_reading-p047-explain",
+      "type": "explainable_text",
+      "explanation_ref": "exp-r06",
+      "indicator_label": "شرح الدرس",
+      "highlight_color": "rgba(2, 132, 199, 0.12)",
+      "bounds": {
+        "x": 0.3,
+        "y": 0.925,
+        "w": 0.4,
+        "h": 0.045
+      }
+    },
+    {
+      "id": "hs-arabic_reading-p047-quiz",
+      "type": "assessment",
+      "assessment_ref": "quiz-r1",
+      "indicator_label": "اختبر فهمك",
+      "highlight_color": "rgba(16, 185, 129, 0.12)",
+      "bounds": {
+        "x": 0.72,
+        "y": 0.925,
+        "w": 0.24,
+        "h": 0.045
+      }
+    }
+  ],
+  "arabic_reading-p048": [
+    {
+      "id": "hs-arabic_reading-p048-explain",
+      "type": "explainable_text",
+      "explanation_ref": "exp-r07",
+      "indicator_label": "شرح الدرس",
+      "highlight_color": "rgba(2, 132, 199, 0.12)",
+      "bounds": {
+        "x": 0.3,
+        "y": 0.925,
+        "w": 0.4,
+        "h": 0.045
+      }
+    }
+  ],
+  "arabic_reading-p049": [
+    {
+      "id": "hs-arabic_reading-p049-explain",
+      "type": "explainable_text",
+      "explanation_ref": "exp-r07",
+      "indicator_label": "شرح الدرس",
+      "highlight_color": "rgba(2, 132, 199, 0.12)",
+      "bounds": {
+        "x": 0.3,
+        "y": 0.925,
+        "w": 0.4,
+        "h": 0.045
+      }
+    }
+  ],
+  "arabic_reading-p050": [
+    {
+      "id": "hs-arabic_reading-p050-explain",
+      "type": "explainable_text",
+      "explanation_ref": "exp-r07",
+      "indicator_label": "شرح الدرس",
+      "highlight_color": "rgba(2, 132, 199, 0.12)",
+      "bounds": {
+        "x": 0.3,
+        "y": 0.925,
+        "w": 0.4,
+        "h": 0.045
+      }
+    }
+  ],
+  "arabic_reading-p051": [
+    {
+      "id": "hs-arabic_reading-p051-explain",
+      "type": "explainable_text",
+      "explanation_ref": "exp-r07",
+      "indicator_label": "شرح الدرس",
+      "highlight_color": "rgba(2, 132, 199, 0.12)",
+      "bounds": {
+        "x": 0.3,
+        "y": 0.925,
+        "w": 0.4,
+        "h": 0.045
+      }
+    }
+  ],
+  "arabic_reading-p052": [
+    {
+      "id": "hs-arabic_reading-p052-explain",
+      "type": "explainable_text",
+      "explanation_ref": "exp-r07",
+      "indicator_label": "شرح الدرس",
+      "highlight_color": "rgba(2, 132, 199, 0.12)",
+      "bounds": {
+        "x": 0.3,
+        "y": 0.925,
+        "w": 0.4,
+        "h": 0.045
+      }
+    }
+  ],
+  "arabic_reading-p053": [
+    {
+      "id": "hs-arabic_reading-p053-explain",
+      "type": "explainable_text",
+      "explanation_ref": "exp-r07",
+      "indicator_label": "شرح الدرس",
+      "highlight_color": "rgba(2, 132, 199, 0.12)",
+      "bounds": {
+        "x": 0.3,
+        "y": 0.925,
+        "w": 0.4,
+        "h": 0.045
+      }
+    }
+  ],
+  "arabic_reading-p054": [
+    {
+      "id": "hs-arabic_reading-p054-explain",
+      "type": "explainable_text",
+      "explanation_ref": "exp-r07",
+      "indicator_label": "شرح الدرس",
+      "highlight_color": "rgba(2, 132, 199, 0.12)",
+      "bounds": {
+        "x": 0.3,
+        "y": 0.925,
+        "w": 0.4,
+        "h": 0.045
+      }
+    },
+    {
+      "id": "hs-arabic_reading-p054-quiz",
+      "type": "assessment",
+      "assessment_ref": "quiz-r1",
+      "indicator_label": "اختبر فهمك",
+      "highlight_color": "rgba(16, 185, 129, 0.12)",
+      "bounds": {
+        "x": 0.72,
+        "y": 0.925,
+        "w": 0.24,
+        "h": 0.045
+      }
+    }
+  ],
+  "arabic_reading-p055": [
+    {
+      "id": "hs-arabic_reading-p055-explain",
+      "type": "explainable_text",
+      "explanation_ref": "exp-r08",
+      "indicator_label": "شرح الدرس",
+      "highlight_color": "rgba(2, 132, 199, 0.12)",
+      "bounds": {
+        "x": 0.3,
+        "y": 0.925,
+        "w": 0.4,
+        "h": 0.045
+      }
+    }
+  ],
+  "arabic_reading-p056": [
+    {
+      "id": "hs-arabic_reading-p056-explain",
+      "type": "explainable_text",
+      "explanation_ref": "exp-r08",
+      "indicator_label": "شرح الدرس",
+      "highlight_color": "rgba(2, 132, 199, 0.12)",
+      "bounds": {
+        "x": 0.3,
+        "y": 0.925,
+        "w": 0.4,
+        "h": 0.045
+      }
+    }
+  ],
+  "arabic_reading-p057": [
+    {
+      "id": "hs-arabic_reading-p057-explain",
+      "type": "explainable_text",
+      "explanation_ref": "exp-r08",
+      "indicator_label": "شرح الدرس",
+      "highlight_color": "rgba(2, 132, 199, 0.12)",
+      "bounds": {
+        "x": 0.3,
+        "y": 0.925,
+        "w": 0.4,
+        "h": 0.045
+      }
+    }
+  ],
+  "arabic_reading-p058": [
+    {
+      "id": "hs-arabic_reading-p058-explain",
+      "type": "explainable_text",
+      "explanation_ref": "exp-r08",
+      "indicator_label": "شرح الدرس",
+      "highlight_color": "rgba(2, 132, 199, 0.12)",
+      "bounds": {
+        "x": 0.3,
+        "y": 0.925,
+        "w": 0.4,
+        "h": 0.045
+      }
+    }
+  ],
+  "arabic_reading-p059": [
+    {
+      "id": "hs-arabic_reading-p059-explain",
+      "type": "explainable_text",
+      "explanation_ref": "exp-r08",
+      "indicator_label": "شرح الدرس",
+      "highlight_color": "rgba(2, 132, 199, 0.12)",
+      "bounds": {
+        "x": 0.3,
+        "y": 0.925,
+        "w": 0.4,
+        "h": 0.045
+      }
+    }
+  ],
+  "arabic_reading-p060": [
+    {
+      "id": "hs-arabic_reading-p060-explain",
+      "type": "explainable_text",
+      "explanation_ref": "exp-r08",
+      "indicator_label": "شرح الدرس",
+      "highlight_color": "rgba(2, 132, 199, 0.12)",
+      "bounds": {
+        "x": 0.3,
+        "y": 0.925,
+        "w": 0.4,
+        "h": 0.045
+      }
+    }
+  ],
+  "arabic_reading-p061": [
+    {
+      "id": "hs-arabic_reading-p061-explain",
+      "type": "explainable_text",
+      "explanation_ref": "exp-r08",
+      "indicator_label": "شرح الدرس",
+      "highlight_color": "rgba(2, 132, 199, 0.12)",
+      "bounds": {
+        "x": 0.3,
+        "y": 0.925,
+        "w": 0.4,
+        "h": 0.045
+      }
+    },
+    {
+      "id": "hs-arabic_reading-p061-quiz",
+      "type": "assessment",
+      "assessment_ref": "quiz-r1",
+      "indicator_label": "اختبر فهمك",
+      "highlight_color": "rgba(16, 185, 129, 0.12)",
+      "bounds": {
+        "x": 0.72,
+        "y": 0.925,
+        "w": 0.24,
+        "h": 0.045
+      }
+    }
+  ],
+  "arabic_reading-p062": [
+    {
+      "id": "hs-arabic_reading-p062-explain",
+      "type": "explainable_text",
+      "explanation_ref": "exp-r09",
+      "indicator_label": "شرح الدرس",
+      "highlight_color": "rgba(2, 132, 199, 0.12)",
+      "bounds": {
+        "x": 0.3,
+        "y": 0.925,
+        "w": 0.4,
+        "h": 0.045
+      }
+    }
+  ],
+  "arabic_reading-p063": [
+    {
+      "id": "hs-arabic_reading-p063-explain",
+      "type": "explainable_text",
+      "explanation_ref": "exp-r09",
+      "indicator_label": "شرح الدرس",
+      "highlight_color": "rgba(2, 132, 199, 0.12)",
+      "bounds": {
+        "x": 0.3,
+        "y": 0.925,
+        "w": 0.4,
+        "h": 0.045
+      }
+    }
+  ],
+  "arabic_reading-p064": [
+    {
+      "id": "hs-arabic_reading-p064-explain",
+      "type": "explainable_text",
+      "explanation_ref": "exp-r09",
+      "indicator_label": "شرح الدرس",
+      "highlight_color": "rgba(2, 132, 199, 0.12)",
+      "bounds": {
+        "x": 0.3,
+        "y": 0.925,
+        "w": 0.4,
+        "h": 0.045
+      }
+    }
+  ],
+  "arabic_reading-p065": [
+    {
+      "id": "hs-arabic_reading-p065-explain",
+      "type": "explainable_text",
+      "explanation_ref": "exp-r09",
+      "indicator_label": "شرح الدرس",
+      "highlight_color": "rgba(2, 132, 199, 0.12)",
+      "bounds": {
+        "x": 0.3,
+        "y": 0.925,
+        "w": 0.4,
+        "h": 0.045
+      }
+    }
+  ],
+  "arabic_reading-p066": [
+    {
+      "id": "hs-arabic_reading-p066-explain",
+      "type": "explainable_text",
+      "explanation_ref": "exp-r09",
+      "indicator_label": "شرح الدرس",
+      "highlight_color": "rgba(2, 132, 199, 0.12)",
+      "bounds": {
+        "x": 0.3,
+        "y": 0.925,
+        "w": 0.4,
+        "h": 0.045
+      }
+    }
+  ],
+  "arabic_reading-p067": [
+    {
+      "id": "hs-arabic_reading-p067-explain",
+      "type": "explainable_text",
+      "explanation_ref": "exp-r09",
+      "indicator_label": "شرح الدرس",
+      "highlight_color": "rgba(2, 132, 199, 0.12)",
+      "bounds": {
+        "x": 0.3,
+        "y": 0.925,
+        "w": 0.4,
+        "h": 0.045
+      }
+    }
+  ],
+  "arabic_reading-p068": [
+    {
+      "id": "hs-arabic_reading-p068-explain",
+      "type": "explainable_text",
+      "explanation_ref": "exp-r09",
+      "indicator_label": "شرح الدرس",
+      "highlight_color": "rgba(2, 132, 199, 0.12)",
+      "bounds": {
+        "x": 0.3,
+        "y": 0.925,
+        "w": 0.4,
+        "h": 0.045
+      }
+    }
+  ],
+  "arabic_reading-p069": [
+    {
+      "id": "hs-arabic_reading-p069-explain",
+      "type": "explainable_text",
+      "explanation_ref": "exp-r09",
+      "indicator_label": "شرح الدرس",
+      "highlight_color": "rgba(2, 132, 199, 0.12)",
+      "bounds": {
+        "x": 0.3,
+        "y": 0.925,
+        "w": 0.4,
+        "h": 0.045
+      }
+    },
+    {
+      "id": "hs-arabic_reading-p069-quiz",
+      "type": "assessment",
+      "assessment_ref": "quiz-r1",
+      "indicator_label": "اختبر فهمك",
+      "highlight_color": "rgba(16, 185, 129, 0.12)",
+      "bounds": {
+        "x": 0.72,
+        "y": 0.925,
+        "w": 0.24,
+        "h": 0.045
+      }
+    }
+  ],
+  "arabic_reading-p070": [
+    {
+      "id": "hs-arabic_reading-p070-explain",
+      "type": "explainable_text",
+      "explanation_ref": "exp-r10",
+      "indicator_label": "شرح الدرس",
+      "highlight_color": "rgba(2, 132, 199, 0.12)",
+      "bounds": {
+        "x": 0.3,
+        "y": 0.925,
+        "w": 0.4,
+        "h": 0.045
+      }
+    }
+  ],
+  "arabic_reading-p071": [
+    {
+      "id": "hs-arabic_reading-p071-explain",
+      "type": "explainable_text",
+      "explanation_ref": "exp-r10",
+      "indicator_label": "شرح الدرس",
+      "highlight_color": "rgba(2, 132, 199, 0.12)",
+      "bounds": {
+        "x": 0.3,
+        "y": 0.925,
+        "w": 0.4,
+        "h": 0.045
+      }
+    }
+  ],
+  "arabic_reading-p072": [
+    {
+      "id": "hs-arabic_reading-p072-explain",
+      "type": "explainable_text",
+      "explanation_ref": "exp-r10",
+      "indicator_label": "شرح الدرس",
+      "highlight_color": "rgba(2, 132, 199, 0.12)",
+      "bounds": {
+        "x": 0.3,
+        "y": 0.925,
+        "w": 0.4,
+        "h": 0.045
+      }
+    }
+  ],
+  "arabic_reading-p073": [
+    {
+      "id": "hs-arabic_reading-p073-explain",
+      "type": "explainable_text",
+      "explanation_ref": "exp-r10",
+      "indicator_label": "شرح الدرس",
+      "highlight_color": "rgba(2, 132, 199, 0.12)",
+      "bounds": {
+        "x": 0.3,
+        "y": 0.925,
+        "w": 0.4,
+        "h": 0.045
+      }
+    }
+  ],
+  "arabic_reading-p074": [
+    {
+      "id": "hs-arabic_reading-p074-explain",
+      "type": "explainable_text",
+      "explanation_ref": "exp-r10",
+      "indicator_label": "شرح الدرس",
+      "highlight_color": "rgba(2, 132, 199, 0.12)",
+      "bounds": {
+        "x": 0.3,
+        "y": 0.925,
+        "w": 0.4,
+        "h": 0.045
+      }
+    }
+  ],
+  "arabic_reading-p075": [
+    {
+      "id": "hs-arabic_reading-p075-explain",
+      "type": "explainable_text",
+      "explanation_ref": "exp-r10",
+      "indicator_label": "شرح الدرس",
+      "highlight_color": "rgba(2, 132, 199, 0.12)",
+      "bounds": {
+        "x": 0.3,
+        "y": 0.925,
+        "w": 0.4,
+        "h": 0.045
+      }
+    },
+    {
+      "id": "hs-arabic_reading-p075-quiz",
+      "type": "assessment",
+      "assessment_ref": "quiz-r1",
+      "indicator_label": "اختبر فهمك",
+      "highlight_color": "rgba(16, 185, 129, 0.12)",
+      "bounds": {
+        "x": 0.72,
+        "y": 0.925,
+        "w": 0.24,
+        "h": 0.045
+      }
+    }
+  ],
+  "arabic_reading-p076": [
+    {
+      "id": "hs-arabic_reading-p076-explain",
+      "type": "explainable_text",
+      "explanation_ref": "exp-r11",
+      "indicator_label": "شرح الدرس",
+      "highlight_color": "rgba(2, 132, 199, 0.12)",
+      "bounds": {
+        "x": 0.3,
+        "y": 0.925,
+        "w": 0.4,
+        "h": 0.045
+      }
+    }
+  ],
+  "arabic_reading-p077": [
+    {
+      "id": "hs-arabic_reading-p077-explain",
+      "type": "explainable_text",
+      "explanation_ref": "exp-r11",
+      "indicator_label": "شرح الدرس",
+      "highlight_color": "rgba(2, 132, 199, 0.12)",
+      "bounds": {
+        "x": 0.3,
+        "y": 0.925,
+        "w": 0.4,
+        "h": 0.045
+      }
+    }
+  ],
+  "arabic_reading-p078": [
+    {
+      "id": "hs-arabic_reading-p078-explain",
+      "type": "explainable_text",
+      "explanation_ref": "exp-r11",
+      "indicator_label": "شرح الدرس",
+      "highlight_color": "rgba(2, 132, 199, 0.12)",
+      "bounds": {
+        "x": 0.3,
+        "y": 0.925,
+        "w": 0.4,
+        "h": 0.045
+      }
+    }
+  ],
+  "arabic_reading-p079": [
+    {
+      "id": "hs-arabic_reading-p079-explain",
+      "type": "explainable_text",
+      "explanation_ref": "exp-r11",
+      "indicator_label": "شرح الدرس",
+      "highlight_color": "rgba(2, 132, 199, 0.12)",
+      "bounds": {
+        "x": 0.3,
+        "y": 0.925,
+        "w": 0.4,
+        "h": 0.045
+      }
+    }
+  ],
+  "arabic_reading-p080": [
+    {
+      "id": "hs-arabic_reading-p080-explain",
+      "type": "explainable_text",
+      "explanation_ref": "exp-r11",
+      "indicator_label": "شرح الدرس",
+      "highlight_color": "rgba(2, 132, 199, 0.12)",
+      "bounds": {
+        "x": 0.3,
+        "y": 0.925,
+        "w": 0.4,
+        "h": 0.045
+      }
+    }
+  ],
+  "arabic_reading-p081": [
+    {
+      "id": "hs-arabic_reading-p081-explain",
+      "type": "explainable_text",
+      "explanation_ref": "exp-r11",
+      "indicator_label": "شرح الدرس",
+      "highlight_color": "rgba(2, 132, 199, 0.12)",
+      "bounds": {
+        "x": 0.3,
+        "y": 0.925,
+        "w": 0.4,
+        "h": 0.045
+      }
+    },
+    {
+      "id": "hs-arabic_reading-p081-quiz",
+      "type": "assessment",
+      "assessment_ref": "quiz-r1",
+      "indicator_label": "اختبر فهمك",
+      "highlight_color": "rgba(16, 185, 129, 0.12)",
+      "bounds": {
+        "x": 0.72,
+        "y": 0.925,
+        "w": 0.24,
+        "h": 0.045
+      }
+    }
+  ],
+  "arabic_reading-p082": [
+    {
+      "id": "hs-arabic_reading-p082-explain",
+      "type": "explainable_text",
+      "explanation_ref": "exp-r12",
+      "indicator_label": "شرح الدرس",
+      "highlight_color": "rgba(2, 132, 199, 0.12)",
+      "bounds": {
+        "x": 0.3,
+        "y": 0.925,
+        "w": 0.4,
+        "h": 0.045
+      }
+    }
+  ],
+  "arabic_reading-p083": [
+    {
+      "id": "hs-arabic_reading-p083-explain",
+      "type": "explainable_text",
+      "explanation_ref": "exp-r12",
+      "indicator_label": "شرح الدرس",
+      "highlight_color": "rgba(2, 132, 199, 0.12)",
+      "bounds": {
+        "x": 0.3,
+        "y": 0.925,
+        "w": 0.4,
+        "h": 0.045
+      }
+    }
+  ],
+  "arabic_reading-p084": [
+    {
+      "id": "hs-arabic_reading-p084-explain",
+      "type": "explainable_text",
+      "explanation_ref": "exp-r12",
+      "indicator_label": "شرح الدرس",
+      "highlight_color": "rgba(2, 132, 199, 0.12)",
+      "bounds": {
+        "x": 0.3,
+        "y": 0.925,
+        "w": 0.4,
+        "h": 0.045
+      }
+    }
+  ],
+  "arabic_reading-p085": [
+    {
+      "id": "hs-arabic_reading-p085-explain",
+      "type": "explainable_text",
+      "explanation_ref": "exp-r12",
+      "indicator_label": "شرح الدرس",
+      "highlight_color": "rgba(2, 132, 199, 0.12)",
+      "bounds": {
+        "x": 0.3,
+        "y": 0.925,
+        "w": 0.4,
+        "h": 0.045
+      }
+    }
+  ],
+  "arabic_reading-p086": [
+    {
+      "id": "hs-arabic_reading-p086-explain",
+      "type": "explainable_text",
+      "explanation_ref": "exp-r12",
+      "indicator_label": "شرح الدرس",
+      "highlight_color": "rgba(2, 132, 199, 0.12)",
+      "bounds": {
+        "x": 0.3,
+        "y": 0.925,
+        "w": 0.4,
+        "h": 0.045
+      }
+    },
+    {
+      "id": "hs-arabic_reading-p086-quiz",
+      "type": "assessment",
+      "assessment_ref": "quiz-r1",
+      "indicator_label": "اختبر فهمك",
+      "highlight_color": "rgba(16, 185, 129, 0.12)",
+      "bounds": {
+        "x": 0.72,
+        "y": 0.925,
+        "w": 0.24,
+        "h": 0.045
+      }
+    }
+  ],
+  "arabic_reading-p087": [
+    {
+      "id": "hs-arabic_reading-p087-explain",
+      "type": "explainable_text",
+      "explanation_ref": "exp-r13",
+      "indicator_label": "شرح الدرس",
+      "highlight_color": "rgba(2, 132, 199, 0.12)",
+      "bounds": {
+        "x": 0.3,
+        "y": 0.925,
+        "w": 0.4,
+        "h": 0.045
+      }
+    }
+  ],
+  "arabic_reading-p088": [
+    {
+      "id": "hs-arabic_reading-p088-explain",
+      "type": "explainable_text",
+      "explanation_ref": "exp-r13",
+      "indicator_label": "شرح الدرس",
+      "highlight_color": "rgba(2, 132, 199, 0.12)",
+      "bounds": {
+        "x": 0.3,
+        "y": 0.925,
+        "w": 0.4,
+        "h": 0.045
+      }
+    }
+  ],
+  "arabic_reading-p089": [
+    {
+      "id": "hs-arabic_reading-p089-explain",
+      "type": "explainable_text",
+      "explanation_ref": "exp-r13",
+      "indicator_label": "شرح الدرس",
+      "highlight_color": "rgba(2, 132, 199, 0.12)",
+      "bounds": {
+        "x": 0.3,
+        "y": 0.925,
+        "w": 0.4,
+        "h": 0.045
+      }
+    }
+  ],
+  "arabic_reading-p090": [
+    {
+      "id": "hs-arabic_reading-p090-explain",
+      "type": "explainable_text",
+      "explanation_ref": "exp-r13",
+      "indicator_label": "شرح الدرس",
+      "highlight_color": "rgba(2, 132, 199, 0.12)",
+      "bounds": {
+        "x": 0.3,
+        "y": 0.925,
+        "w": 0.4,
+        "h": 0.045
+      }
+    }
+  ],
+  "arabic_reading-p091": [
+    {
+      "id": "hs-arabic_reading-p091-explain",
+      "type": "explainable_text",
+      "explanation_ref": "exp-r13",
+      "indicator_label": "شرح الدرس",
+      "highlight_color": "rgba(2, 132, 199, 0.12)",
+      "bounds": {
+        "x": 0.3,
+        "y": 0.925,
+        "w": 0.4,
+        "h": 0.045
+      }
+    }
+  ],
+  "arabic_reading-p092": [
+    {
+      "id": "hs-arabic_reading-p092-explain",
+      "type": "explainable_text",
+      "explanation_ref": "exp-r13",
+      "indicator_label": "شرح الدرس",
+      "highlight_color": "rgba(2, 132, 199, 0.12)",
+      "bounds": {
+        "x": 0.3,
+        "y": 0.925,
+        "w": 0.4,
+        "h": 0.045
+      }
+    }
+  ],
+  "arabic_reading-p093": [
+    {
+      "id": "hs-arabic_reading-p093-explain",
+      "type": "explainable_text",
+      "explanation_ref": "exp-r13",
+      "indicator_label": "شرح الدرس",
+      "highlight_color": "rgba(2, 132, 199, 0.12)",
+      "bounds": {
+        "x": 0.3,
+        "y": 0.925,
+        "w": 0.4,
+        "h": 0.045
+      }
+    },
+    {
+      "id": "hs-arabic_reading-p093-quiz",
+      "type": "assessment",
+      "assessment_ref": "quiz-r1",
+      "indicator_label": "اختبر فهمك",
+      "highlight_color": "rgba(16, 185, 129, 0.12)",
+      "bounds": {
+        "x": 0.72,
+        "y": 0.925,
+        "w": 0.24,
+        "h": 0.045
+      }
+    }
+  ],
+  "arabic_reading-p094": [
+    {
+      "id": "hs-arabic_reading-p094-explain",
+      "type": "explainable_text",
+      "explanation_ref": "exp-r14",
+      "indicator_label": "شرح الدرس",
+      "highlight_color": "rgba(2, 132, 199, 0.12)",
+      "bounds": {
+        "x": 0.3,
+        "y": 0.925,
+        "w": 0.4,
+        "h": 0.045
+      }
+    }
+  ],
+  "arabic_reading-p095": [
+    {
+      "id": "hs-arabic_reading-p095-explain",
+      "type": "explainable_text",
+      "explanation_ref": "exp-r14",
+      "indicator_label": "شرح الدرس",
+      "highlight_color": "rgba(2, 132, 199, 0.12)",
+      "bounds": {
+        "x": 0.3,
+        "y": 0.925,
+        "w": 0.4,
+        "h": 0.045
+      }
+    }
+  ],
+  "arabic_reading-p096": [
+    {
+      "id": "hs-arabic_reading-p096-explain",
+      "type": "explainable_text",
+      "explanation_ref": "exp-r14",
+      "indicator_label": "شرح الدرس",
+      "highlight_color": "rgba(2, 132, 199, 0.12)",
+      "bounds": {
+        "x": 0.3,
+        "y": 0.925,
+        "w": 0.4,
+        "h": 0.045
+      }
+    }
+  ],
+  "arabic_reading-p097": [
+    {
+      "id": "hs-arabic_reading-p097-explain",
+      "type": "explainable_text",
+      "explanation_ref": "exp-r14",
+      "indicator_label": "شرح الدرس",
+      "highlight_color": "rgba(2, 132, 199, 0.12)",
+      "bounds": {
+        "x": 0.3,
+        "y": 0.925,
+        "w": 0.4,
+        "h": 0.045
+      }
+    }
+  ],
+  "arabic_reading-p098": [
+    {
+      "id": "hs-arabic_reading-p098-explain",
+      "type": "explainable_text",
+      "explanation_ref": "exp-r14",
+      "indicator_label": "شرح الدرس",
+      "highlight_color": "rgba(2, 132, 199, 0.12)",
+      "bounds": {
+        "x": 0.3,
+        "y": 0.925,
+        "w": 0.4,
+        "h": 0.045
+      }
+    }
+  ],
+  "arabic_reading-p099": [
+    {
+      "id": "hs-arabic_reading-p099-explain",
+      "type": "explainable_text",
+      "explanation_ref": "exp-r14",
+      "indicator_label": "شرح الدرس",
+      "highlight_color": "rgba(2, 132, 199, 0.12)",
+      "bounds": {
+        "x": 0.3,
+        "y": 0.925,
+        "w": 0.4,
+        "h": 0.045
+      }
+    }
+  ],
+  "arabic_reading-p100": [
+    {
+      "id": "hs-arabic_reading-p100-explain",
+      "type": "explainable_text",
+      "explanation_ref": "exp-r14",
+      "indicator_label": "شرح الدرس",
+      "highlight_color": "rgba(2, 132, 199, 0.12)",
+      "bounds": {
+        "x": 0.3,
+        "y": 0.925,
+        "w": 0.4,
+        "h": 0.045
+      }
+    }
+  ],
+  "arabic_reading-p101": [
+    {
+      "id": "hs-arabic_reading-p101-explain",
+      "type": "explainable_text",
+      "explanation_ref": "exp-r14",
+      "indicator_label": "شرح الدرس",
+      "highlight_color": "rgba(2, 132, 199, 0.12)",
+      "bounds": {
+        "x": 0.3,
+        "y": 0.925,
+        "w": 0.4,
+        "h": 0.045
+      }
+    }
+  ],
+  "arabic_reading-p102": [
+    {
+      "id": "hs-arabic_reading-p102-explain",
+      "type": "explainable_text",
+      "explanation_ref": "exp-r14",
+      "indicator_label": "شرح الدرس",
+      "highlight_color": "rgba(2, 132, 199, 0.12)",
+      "bounds": {
+        "x": 0.3,
+        "y": 0.925,
+        "w": 0.4,
+        "h": 0.045
+      }
+    },
+    {
+      "id": "hs-arabic_reading-p102-quiz",
+      "type": "assessment",
+      "assessment_ref": "quiz-r1",
+      "indicator_label": "اختبر فهمك",
+      "highlight_color": "rgba(16, 185, 129, 0.12)",
+      "bounds": {
+        "x": 0.72,
+        "y": 0.925,
+        "w": 0.24,
+        "h": 0.045
+      }
+    }
+  ],
+  "arabic_reading-p103": [
+    {
+      "id": "hs-arabic_reading-p103-explain",
+      "type": "explainable_text",
+      "explanation_ref": "exp-r15",
+      "indicator_label": "شرح الدرس",
+      "highlight_color": "rgba(2, 132, 199, 0.12)",
+      "bounds": {
+        "x": 0.3,
+        "y": 0.925,
+        "w": 0.4,
+        "h": 0.045
+      }
+    }
+  ],
+  "arabic_reading-p104": [
+    {
+      "id": "hs-arabic_reading-p104-explain",
+      "type": "explainable_text",
+      "explanation_ref": "exp-r15",
+      "indicator_label": "شرح الدرس",
+      "highlight_color": "rgba(2, 132, 199, 0.12)",
+      "bounds": {
+        "x": 0.3,
+        "y": 0.925,
+        "w": 0.4,
+        "h": 0.045
+      }
+    }
+  ],
+  "arabic_reading-p105": [
+    {
+      "id": "hs-arabic_reading-p105-explain",
+      "type": "explainable_text",
+      "explanation_ref": "exp-r15",
+      "indicator_label": "شرح الدرس",
+      "highlight_color": "rgba(2, 132, 199, 0.12)",
+      "bounds": {
+        "x": 0.3,
+        "y": 0.925,
+        "w": 0.4,
+        "h": 0.045
+      }
+    }
+  ],
+  "arabic_reading-p106": [
+    {
+      "id": "hs-arabic_reading-p106-explain",
+      "type": "explainable_text",
+      "explanation_ref": "exp-r15",
+      "indicator_label": "شرح الدرس",
+      "highlight_color": "rgba(2, 132, 199, 0.12)",
+      "bounds": {
+        "x": 0.3,
+        "y": 0.925,
+        "w": 0.4,
+        "h": 0.045
+      }
+    }
+  ],
+  "arabic_reading-p107": [
+    {
+      "id": "hs-arabic_reading-p107-explain",
+      "type": "explainable_text",
+      "explanation_ref": "exp-r15",
+      "indicator_label": "شرح الدرس",
+      "highlight_color": "rgba(2, 132, 199, 0.12)",
+      "bounds": {
+        "x": 0.3,
+        "y": 0.925,
+        "w": 0.4,
+        "h": 0.045
+      }
+    }
+  ],
+  "arabic_reading-p108": [
+    {
+      "id": "hs-arabic_reading-p108-explain",
+      "type": "explainable_text",
+      "explanation_ref": "exp-r15",
+      "indicator_label": "شرح الدرس",
+      "highlight_color": "rgba(2, 132, 199, 0.12)",
+      "bounds": {
+        "x": 0.3,
+        "y": 0.925,
+        "w": 0.4,
+        "h": 0.045
+      }
+    }
+  ],
+  "arabic_reading-p109": [
+    {
+      "id": "hs-arabic_reading-p109-explain",
+      "type": "explainable_text",
+      "explanation_ref": "exp-r15",
+      "indicator_label": "شرح الدرس",
+      "highlight_color": "rgba(2, 132, 199, 0.12)",
+      "bounds": {
+        "x": 0.3,
+        "y": 0.925,
+        "w": 0.4,
+        "h": 0.045
+      }
+    }
+  ],
+  "arabic_reading-p110": [
+    {
+      "id": "hs-arabic_reading-p110-explain",
+      "type": "explainable_text",
+      "explanation_ref": "exp-r15",
+      "indicator_label": "شرح الدرس",
+      "highlight_color": "rgba(2, 132, 199, 0.12)",
+      "bounds": {
+        "x": 0.3,
+        "y": 0.925,
+        "w": 0.4,
+        "h": 0.045
+      }
+    }
+  ],
+  "arabic_reading-p111": [
+    {
+      "id": "hs-arabic_reading-p111-explain",
+      "type": "explainable_text",
+      "explanation_ref": "exp-r15",
+      "indicator_label": "شرح الدرس",
+      "highlight_color": "rgba(2, 132, 199, 0.12)",
+      "bounds": {
+        "x": 0.3,
+        "y": 0.925,
+        "w": 0.4,
+        "h": 0.045
+      }
+    }
+  ],
+  "arabic_reading-p112": [
+    {
+      "id": "hs-arabic_reading-p112-explain",
+      "type": "explainable_text",
+      "explanation_ref": "exp-r15",
+      "indicator_label": "شرح الدرس",
+      "highlight_color": "rgba(2, 132, 199, 0.12)",
+      "bounds": {
+        "x": 0.3,
+        "y": 0.925,
+        "w": 0.4,
+        "h": 0.045
+      }
+    }
+  ],
+  "arabic_reading-p113": [
+    {
+      "id": "hs-arabic_reading-p113-explain",
+      "type": "explainable_text",
+      "explanation_ref": "exp-r15",
+      "indicator_label": "شرح الدرس",
+      "highlight_color": "rgba(2, 132, 199, 0.12)",
+      "bounds": {
+        "x": 0.3,
+        "y": 0.925,
+        "w": 0.4,
+        "h": 0.045
+      }
+    },
+    {
+      "id": "hs-arabic_reading-p113-quiz",
+      "type": "assessment",
+      "assessment_ref": "quiz-r1",
+      "indicator_label": "اختبر فهمك",
+      "highlight_color": "rgba(16, 185, 129, 0.12)",
+      "bounds": {
+        "x": 0.72,
+        "y": 0.925,
+        "w": 0.24,
+        "h": 0.045
+      }
+    }
+  ]
+}

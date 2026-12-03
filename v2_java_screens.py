@@ -241,6 +241,13 @@ public class MainActivity extends Activity {
             row3.addView(makeSpace(10));
             row3.addView(makeSubjectTile("القرآن الكريم", "188 ص + الحصري + تقويمات", R.drawable.ic_subj_quran, R.drawable.card_mint_tint, "quran", true));
             homeSubjectsContainer.addView(row3);
+
+            LinearLayout row4 = makeRow();
+            row4.setPadding(0, (int) (10 * dp), 0, 0);
+            row4.addView(makeSubjectTile("القراءة", "109 صفحات + 15 نصاً", R.drawable.ic_subj_literature, R.drawable.card_mint_tint, "arabic_reading", true));
+            row4.addView(makeSpace(10));
+            row4.addView(makeSubjectTile("النحو والصرف", "203 صفحات + 31 درساً", R.drawable.ic_subj_literature, R.drawable.card_cream_tint, "arabic_grammar", true));
+            homeSubjectsContainer.addView(row4);
         }
     }
 
@@ -276,6 +283,13 @@ public class MainActivity extends Activity {
         r4.addView(makeSpace(10));
         r4.addView(makeSubjectTile("القرآن الكريم", "188 ص + 120 تلاوة للحصري", R.drawable.ic_subj_quran, R.drawable.card_mint_tint, "quran", true));
         allSubjectsContainer.addView(r4);
+
+        LinearLayout r5 = makeRow();
+        r5.setPadding(0, (int) (10 * dp), 0, 0);
+        r5.addView(makeSubjectTile("القراءة", "109 صفحات · 15 نصاً · فهرس ذكي", R.drawable.ic_subj_literature, R.drawable.card_mint_tint, "arabic_reading", true));
+        r5.addView(makeSpace(10));
+        r5.addView(makeSubjectTile("النحو والصرف", "203 صفحات · 31 درساً · تقويمات", R.drawable.ic_subj_literature, R.drawable.card_cream_tint, "arabic_grammar", true));
+        allSubjectsContainer.addView(r5);
     }
 
     private void buildLibraryTab() {
@@ -299,7 +313,13 @@ public class MainActivity extends Activity {
         addHtmlBookItem("📐 الرياضيات 12 التفاعلي (250 صفحة + حلول)", "الأعداد المركبة، القطوع، الهندسة الفضائية، الاحتمالات، المشتقات والتكامل", "math-12th-book.html");
         addHtmlBookItem("🧊 معمل الرياضيات التفاعلي 3D (13 مجسماً)", "مستوى أرغاند، القطوع، المجسمات، الاحتمالات، المشتقات والتكامل", "math-12th-lab.html");
         addHtmlBookItem("الأدب والنصوص 12 التفاعلي (212 صفحة)", "36 موضوعاً، تحليل جمالي، بطاقات نصوص، وفهرس النقد الأدبي", "arabic-literature-12th-book.html");
+        addHtmlBookItem("📘 القراءة 12 التفاعلية (109 صفحات)", "15 نصاً مقرراً، شروح مستخرجة من الكتاب، نقاط تفاعلية وتقويمات", "arabic-reading-12th-book.html");
+        addHtmlBookItem("📗 النحو والصرف 12 التفاعلي (203 صفحات)", "31 درساً، أمثلة وإعراب، شروح وتقويمات مرتبطة بالصفحات الأصلية", "arabic-grammar-12th-book.html");
         addHtmlBookItem("🕌 القرآن الكريم وعلومه 12 التفاعلي (188 صفحة)", "سورة النور، علوم القرآن، التلاوة والتجويد، 120 تلاوة للحصري", "quran-12th-book.html");
+        addHtmlBookItem("🕋 الإيمان 12 التفاعلي", "أصول الإيمان والغيب واليوم الآخر مع الشروح والتقويمات", "iman-12th-book.html");
+        addHtmlBookItem("📜 الحديث 12 التفاعلي", "الأحاديث المقررة وعلوم الحديث مع الشرح والتطبيق", "hadith-12th-book.html");
+        addHtmlBookItem("⚖️ الفقه 12 التفاعلي", "أحكام المعاملات والأسرة والجنايات مع التقويمات", "fikh-12th-book.html");
+        addHtmlBookItem("🌿 السيرة 12 التفاعلي (86 صفحة)", "12 درساً في السيرة النبوية مع الأهداف والتحليل", "sirah-12th-book.html");
         addHtmlBookItem("⚗️ مختبر الكيمياء 3D (10 تجارب تفاعلية)", "معمل كيمياء ثلاثي الأبعاد مربوط مباشرة بكتاب الكيمياء", "chem-lab-book.html");
         addHtmlBookItem("🔬 المعمل التفاعلي 3D لعلوم التاسع", "13 درساً وتجربة علمية ثلاثية الأبعاد", "science-9th-book.html");
         addHtmlBookItem("📐 كتاب الرياضيات التفاعلي 3D (التاسع)", "نماذج هندسية تفاعلية للمبرهنات والدائرة", "math-9th-book.html");
@@ -665,6 +685,28 @@ public class SubjectActivity extends Activity {
                 ThakerStore.getBookPct(this, "arabic_lit", 20), "212 صفحة تفاعلية", "36 تحليلاً جمالياً + بطاقات نصوص",
                 "افتح كتاب الأدب والنصوص التفاعلي", "html", "arabic-literature-12th-book.html",
                 "تصفح قسم النقد الأدبي", "arabic-literature-12th-book.html");
+        } else if ("arabic_reading".equals(subjectKey)) {
+            tvTitle.setText("القراءة");
+            tvMeta.setText("قسم واحد · 15 نصاً · 109 صفحات");
+            tvGradePill.setText("الثالث الثانوي");
+            ivIcon.setImageResource(R.drawable.ic_subj_literature);
+            quizKey = "arabic_reading";
+
+            addPartCard("كتاب القراءة التفاعلي", "نصوص قرآنية وأدبية واجتماعية وعلمية مع شروح مستخرجة من الكتاب ونقاط تفاعلية",
+                ThakerStore.getBookPct(this, "arabic_reading", 20), "109 صفحات تفاعلية", "15 نصاً + فهرس وتقويمات",
+                "📘 افتح كتاب القراءة التفاعلي", "html", "arabic-reading-12th-book.html",
+                "📖 تصفح النصوص المقررة", "arabic-reading-12th-book.html");
+        } else if ("arabic_grammar".equals(subjectKey)) {
+            tvTitle.setText("النحو والصرف");
+            tvMeta.setText("4 أقسام · 31 درساً · 203 صفحات");
+            tvGradePill.setText("الثالث الثانوي");
+            ivIcon.setImageResource(R.drawable.ic_subj_literature);
+            quizKey = "arabic_grammar";
+
+            addPartCard("كتاب النحو والصرف التفاعلي", "المفاعيل والمستثنى، الحال والتمييز والعدد، الأساليب والتوابع، والجمل والإعراب والمعجم",
+                ThakerStore.getBookPct(this, "arabic_grammar", 20), "203 صفحات تفاعلية", "31 درساً + تقويمات",
+                "📗 افتح كتاب النحو والصرف التفاعلي", "html", "arabic-grammar-12th-book.html",
+                "📖 تصفح دروس النحو والصرف", "arabic-grammar-12th-book.html");
         } else if ("quran".equals(subjectKey)) {
             tvTitle.setText("القرآن الكريم وعلومه");
             tvMeta.setText("3 أقسام · 34 درساً · 188 صفحة");
@@ -1165,6 +1207,8 @@ public class SummaryActivity extends Activity {
         if ("math_p2".equals(s)) return "math_p2";
         if ("math12".equals(s)) return "math_12";
         if ("arabic_lit".equals(s)) return "arabic_lit";
+        if ("arabic_reading".equals(s)) return "arabic_reading";
+        if ("arabic_grammar".equals(s)) return "arabic_grammar";
         if ("quran".equals(s)) return "quran";
         if ("physics".equals(s)) return "phys_12";
         if ("biology".equals(s)) return "bio_12";
@@ -1235,6 +1279,45 @@ public class SummaryActivity extends Activity {
                 "التطبيقات النقدية", "• التجربة الشعرية ص 189.\n• القصة ص 198، والنص المسرحي ص 200، والمقالة ص 202.", "ص 189",
                 "طريقة التطبيق", "طبّق المفهوم النقدي على نص من الكتاب، واربط الحكم بالشاهد النصي.",
                 "خطأ شائع", "اعتبار القصة والنص المسرحي والمقالة نوعاً واحداً؛ لكل منها خصائصه الخاصة."
+            ));
+        } else if ("arabic_reading".equals(subject)) {
+            tvTitle.setText("القراءة · الثالث الثانوي");
+            groups.add(new SummaryGroup(
+                "النصوص المقررة", "القسم الوحيد: من ص 7 إلى ص 113 (15 نصاً)",
+                "خريطة النصوص", "• من آيات الله في الخلق ص 7، النور الذي اتبعوه ص 11، صنعاء في ذاكرة أديب ص 19.\n• لماذا أهوى القراءة ص 29، الإنترنت وثورة المعلومات ص 35، استشراف المستقبل ص 42.", "ص 7",
+                "قراءة تحليلية", "• ابدأ بتحديد نوع النص وفكرته العامة، ثم انتقل إلى الألفاظ والصور والروابط.\n• استعن بالصورة الأصلية والنقاط التفاعلية لفتح شرح النص.", "ص 9",
+                "أنواع النصوص", "• قرآن كريم، مقالة، سيرة ذاتية، مقالة علمية، مقالة أدبية، وشعر.\n• لكل نوع خصائصه في الأسلوب والبناء.",
+                "خطأ شائع", "الاكتفاء بفهم الفكرة العامة دون تتبع الألفاظ والعلاقات التي تحملها."
+            ));
+        } else if ("arabic_grammar".equals(subject)) {
+            tvTitle.setText("النحو والصرف · الثالث الثانوي");
+            groups.add(new SummaryGroup(
+                "المفاعيل والمستثنى", "القسم الأول: من ص 7 إلى ص 58",
+                "المفاعيل", "• المفعول المطلق مصدر منصوب بعد فعله للتوكيد أو بيان النوع أو العدد.\n• المفعول لأجله مصدر قلبي منصوب يبين سبب الفعل، والمفعول فيه ظرف زمان أو مكان.", "ص 7",
+                "المستثنى", "• المستثنى بـ (إلا) قد يكون واجب النصب أو جائزاً حسب نوع الاستثناء.\n• (غير وسوى) يأخذان حكم المستثنى بإلا في الإعراب.", "ص 45",
+                "تطبيقات", "• اضبط المصدر المنصوب وحدد نوعه: مطلق، لأجله، فيه، أو معه.",
+                "خطأ شائع", "الخلط بين المفعول المطلق والمفعول لأجله بسبب اشتراكهما في كون كل منهما مصدراً منصوباً."
+            ));
+            groups.add(new SummaryGroup(
+                "الحال والتمييز والعدد", "القسم الثاني: من ص 59 إلى ص 106",
+                "الحال والتمييز", "• الحال اسم نكرة منصوب يبين هيئة صاحبه عند وقوع الفعل.\n• التمييز اسم نكرة منصوب يزيل إبهام ما قبله.", "ص 59",
+                "العدد", "• يميز العدد 3–10 جمع مجرور، و11–99 مفرد منصوب.\n• يطابق العدد المعدود في 1 و2 ويخالفه في 3–10.", "ص 82",
+                "تطبيقات", "• حدد صاحب الحال، وميّز بين الحال والتمييز من خلال نوع الإبهام.",
+                "خطأ شائع", "جر تمييز الأعداد 11–99 بدلاً من نصبه مفرداً."
+            ));
+            groups.add(new SummaryGroup(
+                "الأساليب والتوابع", "القسم الثالث: من ص 107 إلى ص 169",
+                "الأساليب", "• النداء والندبة والاستغاثة والاختصاص، ولكل أسلوب أداته وحكم المنادى أو المخصوص.", "ص 107",
+                "التوابع", "• النعت يتبع منعوته، وعطف النسق يربط بين المعطوف والمعطوف عليه، والبدل يحل محل متبوعه، والتوكيد يزيل الشك.", "ص 126",
+                "النسب", "• يُنسب إلى الاسم بإضافة ياء مشددة مع ما يطرأ من تغيير أو حذف.",
+                "خطأ شائع", "إعراب النعت بدلاً من المتبوع، أو الخلط بين البدل وعطف النسق."
+            ));
+            groups.add(new SummaryGroup(
+                "الجمل والإعراب والمعجم", "القسم الرابع: من ص 170 إلى ص 209",
+                "أدوات الاستفهام", "• لكل أداة استفهام موقعها الإعرابي بحسب ما بعدها: مبتدأ، مفعول، خبر، أو غير ذلك.", "ص 170",
+                "الجمل", "• الجمل التي لها محل من الإعراب تقع موقع المفرد، والتي لا محل لها لا تقع موقع المفرد.", "ص 180",
+                "المعجمات", "• الكشف في المعجم يكون بالنظر إلى أصل الكلمة وجذرها بعد تجريد الزوائد.",
+                "خطأ شائع", "الحكم على الجملة بأنها لا محل لها لمجرد كونها واقعة بعد فعل، دون التحقق من موقعها الإعرابي."
             ));
         } else if ("quran".equals(subject)) {
             tvTitle.setText("القرآن الكريم وعلومه · الثالث الثانوي");
@@ -1648,6 +1731,46 @@ public class QuizActivity extends Activity {
             "بمن ارتبط عنوان «مسمار جحا» في فهرس الكتاب؟",
             new String[]{"نجيب الكيلاني", "فدوى طوقان", "علي أحمد باكثير", "ميخائيل نعيمة"}, 2,
             "الفهرس يذكر «مسمار جحا / علي أحمد باكثير / نثر» في ص 164.", "arabic-literature-12th-book.html", 164));
+        bank.add(new Question("read_1", "سهل · القراءة 12",
+            "أي نص يبدأ في الصفحة 7 من كتاب القراءة للصف الثالث الثانوي؟",
+            new String[]{"من آيات الله في الخلق", "النور الذي اتبعوه", "العولمة", "البيان"}, 0,
+            "يثبت فهرس كتاب القراءة أن نص «من آيات الله في الخلق» يبدأ في ص 7.", "arabic-reading-12th-book.html", 7));
+        bank.add(new Question("read_2", "سهل · القراءة 12",
+            "أي نص من النصوص الآتية يصنّفه الفهرس ضمن الشعر؟",
+            new String[]{"فتية القدس", "الإيدز", "احترام المرأة", "المقاييس الأدبية"}, 0,
+            "فهرس كتاب القراءة يصنّف «فتية القدس» ضمن الشعر، بينما بقية الخيارات مقالات.", "arabic-reading-12th-book.html", 82));
+        bank.add(new Question("read_3", "متوسط · القراءة 12",
+            "أي نص يعالج أثر التقنية والمعلومات في المجتمع؟",
+            new String[]{"الإنترنت وثورة المعلومات", "سلامة الصدر من الأحقاد", "العولمة", "البيان"}, 0,
+            "نص «الإنترنت وثورة المعلومات» يبدأ في ص 35 ويتناول أثر التقنية والمعلومات.", "arabic-reading-12th-book.html", 35));
+        bank.add(new Question("read_4", "متوسط · القراءة 12",
+            "أي نص يصنّفه الفهرس ضمن السيرة الذاتية؟",
+            new String[]{"صنعاء في ذاكرة أديب", "النور الذي اتبعوه", "استشراف المستقبل", "مكانة العلماء المسلمين"}, 0,
+            "فهرس الكتاب يصنّف «صنعاء في ذاكرة أديب» ضمن السيرة الذاتية، ويبدأ في ص 19.", "arabic-reading-12th-book.html", 19));
+        bank.add(new Question("read_5", "متوسط · القراءة 12",
+            "أي نص يبدأ في الصفحة 105 من كتاب القراءة؟",
+            new String[]{"البيان", "الإيدز", "فتية القدس", "احترام المرأة"}, 0,
+            "يثبت الفهرس أن نص «البيان» يبدأ في ص 105.", "arabic-reading-12th-book.html", 105));
+        bank.add(new Question("gram_1", "سهل · النحو والصرف 12",
+            "المصدر المنصوب الذي يُذكر بعد فعله لتوكيده أو بيان نوعه أو عدده هو:",
+            new String[]{"المفعول المطلق", "المفعول لأجله", "المفعول فيه", "المفعول معه"}, 0,
+            "المفعول المطلق مصدر منصوب يذكر بعد فعله لتوكيده أو بيان نوعه أو عدده، ويبدأ شرحه في ص 12.", "arabic-grammar-12th-book.html", 12));
+        bank.add(new Question("gram_2", "سهل · النحو والصرف 12",
+            "المصدر القلبي المنصوب الذي يبيّن سبب حدوث الفعل هو:",
+            new String[]{"المفعول المطلق", "المفعول لأجله", "المفعول فيه", "التمييز"}, 1,
+            "المفعول لأجله مصدر قلبي منصوب يبيّن سبب حدوث الفعل، مثل: قمت إجلالاً للعلم.", "arabic-grammar-12th-book.html", 19));
+        bank.add(new Question("gram_3", "متوسط · النحو والصرف 12",
+            "الاسم المنصوب الذي يدل على زمان أو مكان وقوع الفعل هو:",
+            new String[]{"المفعول المطلق", "المفعول لأجله", "المفعول فيه", "المفعول معه"}, 2,
+            "المفعول فيه هو اسم منصوب يدل على زمان أو مكان وقوع الفعل، مثل: صمت يوم الخميس.", "arabic-grammar-12th-book.html", 24));
+        bank.add(new Question("gram_4", "متوسط · النحو والصرف 12",
+            "الاسم النكرة المنصوب الذي يبيّن هيئة صاحبه عند وقوع الفعل هو:",
+            new String[]{"الحال", "التمييز", "البدل", "التوكيد"}, 0,
+            "الحال اسم نكرة منصوب يبيّن هيئة صاحبه عند وقوع الفعل، مثل: عاد المسافر مسروراً.", "arabic-grammar-12th-book.html", 69));
+        bank.add(new Question("gram_5", "متوسط · النحو والصرف 12",
+            "التابع الذي يحل محل متبوعه أو جزء منه في الحكم الإعرابي هو:",
+            new String[]{"النعت", "عطف النسق", "البدل", "التوكيد"}, 2,
+            "البدل تابع يحل محل متبوعه أو جزء منه في الحكم الإعرابي، ويُفصّل في ص 146.", "arabic-grammar-12th-book.html", 146));
         bank.add(new Question("p12_1", "متوسط · الفيزياء 12",
             "عند إطلاق مقذوف بنفس السرعة الابتدائية، فإنه يبلغ أقصى مدى أفقي عندما تكون زاوية الإطلاق:",
             new String[]{"30°", "45°", "60°", "90°"}, 1,
@@ -1732,6 +1855,8 @@ public class QuizActivity extends Activity {
             else if ("math_p1".equals(quizSubject) || "math_p2".equals(quizSubject)) prefix = "mp";
             else if ("math_12".equals(quizSubject)) prefix = "m12_";
             else if ("arabic_lit".equals(quizSubject)) prefix = "lit_";
+            else if ("arabic_reading".equals(quizSubject)) prefix = "read_";
+            else if ("arabic_grammar".equals(quizSubject)) prefix = "gram_";
             else if ("quran".equals(quizSubject)) prefix = "qur_";
             else if ("phys_12".equals(quizSubject)) prefix = "p12_";
             else if ("bio_12".equals(quizSubject)) prefix = "b12_";
